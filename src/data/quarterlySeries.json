@@ -10,7 +10,17 @@
       "cet1Pct": 13.7,
       "tier1Pct": 15.45,
       "bisPct": 16.58,
-      "leverageRatioPct": null
+      "leverageRatioPct": null,
+      "netIncomeAttrCumEok": 16973,
+      "netIncomeTotalCumEok": 16991,
+      "netIncomeQuarterEok": 16973,
+      "totalAssetsEok": 7703271,
+      "totalLoansEok": 4951980,
+      "nplAmountEok": 56860,
+      "nplPct": 1.15,
+      "nplCoveragePct": 168.89,
+      "roePct": 11.86,
+      "roaPct": 0.9
     },
     "2025-2Q": {
       "group": "KB",
@@ -22,7 +32,17 @@
       "cet1Pct": 13.77,
       "tier1Pct": 15.39,
       "bisPct": 16.4,
-      "leverageRatioPct": null
+      "leverageRatioPct": null,
+      "netIncomeAttrCumEok": 34357,
+      "netIncomeTotalCumEok": 34467,
+      "netIncomeQuarterEok": 17384,
+      "totalAssetsEok": 7806227,
+      "totalLoansEok": 4987990,
+      "nplAmountEok": 54470,
+      "nplPct": 1.09,
+      "nplCoveragePct": 189.1,
+      "roePct": 11.86,
+      "roaPct": 0.9
     },
     "2025-3Q": {
       "group": "KB",
@@ -34,7 +54,17 @@
       "cet1Pct": 13.83,
       "tier1Pct": 15.32,
       "bisPct": 16.27,
-      "leverageRatioPct": null
+      "leverageRatioPct": null,
+      "netIncomeAttrCumEok": 51217,
+      "netIncomeTotalCumEok": 51019,
+      "netIncomeQuarterEok": 16860,
+      "totalAssetsEok": 7960632,
+      "totalLoansEok": 5034290,
+      "nplAmountEok": 54430,
+      "nplPct": 1.08,
+      "nplCoveragePct": 173.99,
+      "roePct": 11.67,
+      "roaPct": 0.88
     },
     "2025-4Q": {
       "group": "KB",
@@ -58,7 +88,8 @@
       "nplCoveragePct": 115.45,
       "totalAssetsEok": 7979230,
       "roePct": 9.93,
-      "creditRwaEok": 2986409
+      "creditRwaEok": 2986409,
+      "netIncomeQuarterEok": 7115
     },
     "2026-1Q": {
       "group": "KB",
@@ -110,7 +141,24 @@
     },
     "2026-3Q": {
       "group": "KB",
-      "quarter": "2026-3Q"
+      "quarter": "2026-3Q",
+      "netIncomeAttrCumEok": 56435,
+      "netIncomeTotalCumEok": 56916,
+      "netIncomeQuarterEok": 17589,
+      "cet1CapitalEok": 506190,
+      "tier1CapitalEok": 557880,
+      "bisCapitalEok": 587610,
+      "totalRwaEok": 3689770,
+      "cet1Pct": 13.72,
+      "tier1Pct": 15.12,
+      "bisPct": 15.93,
+      "totalAssetsEok": 8514404,
+      "totalLoansEok": 5234740,
+      "nplAmountEok": 51200,
+      "nplPct": 0.98,
+      "nplCoveragePct": 191.39,
+      "roePct": 12.58,
+      "roaPct": 0.91
     }
   },
   "SHINHAN": {
