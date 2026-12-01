@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Building2, Search } from 'lucide-react';
 import { HorizontalBarList } from './components/HorizontalBarList';
+import { MetricsGlossary } from './components/MetricsGlossary';
 import { PeerComparisonTable } from './components/PeerComparisonTable';
 import { SparklineCard } from './components/SparklineCard';
 import { WaterfallChart } from './components/WaterfallChart';
@@ -471,6 +472,8 @@ export function App() {
             <PeerComparisonTable rows={filteredList} selectedId={raw.id} onSelect={handleSelectHolding} />
           )}
         </main>
+
+        <MetricsGlossary />
 
         <footer className="pt-4 pb-8 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-400">
           <span>출처: 각 금융지주회사 2026년 상반기(6월 말) 경영공시 보고서</span>
