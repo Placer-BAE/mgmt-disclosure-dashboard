@@ -255,14 +255,12 @@ export function App() {
                   }
                 />
                 <MetricItem
-                  label="ROE / ROA (연환산)"
+                  label="ROE (연환산)"
                   value={qoq.roePct !== null ? `${qoq.roePct.toFixed(2)}%` : '미제공'}
                   sub={
-                    qoq.roaPct !== null
-                      ? `ROA ${qoq.roaPct.toFixed(2)}%${qoq.roeDiffQoQPp !== null ? ` · ROE ${qoq.roeDiffQoQPp > 0 ? '+' : ''}${qoq.roeDiffQoQPp.toFixed(2)}%p` : ''}`
-                      : qoq.roeDiffQoQPp !== null
-                        ? `전분기 대비 ${qoq.roeDiffQoQPp > 0 ? '+' : ''}${qoq.roeDiffQoQPp.toFixed(2)}%p`
-                        : '공시 미제공'
+                    qoq.roeDiffQoQPp !== null
+                      ? `전분기 대비 ${qoq.roeDiffQoQPp > 0 ? '+' : ''}${qoq.roeDiffQoQPp.toFixed(2)}%p`
+                      : '연환산 기준'
                   }
                   positive={qoq.roeDiffQoQPp !== null ? qoq.roeDiffQoQPp >= 0 : undefined}
                 />
