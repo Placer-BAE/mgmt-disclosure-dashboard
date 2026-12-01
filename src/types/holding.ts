@@ -35,6 +35,21 @@ export interface QuarterlySnapshot {
   nplCoveragePct?: number;
   roaPct?: number;
   roePct?: number;
+  creditBorrowers?: {
+    corpEok: number;
+    retailEok: number;
+    specialEok: number;
+    otherEok: number;
+    totalCreditEok: number;
+  };
+  rwaStructure?: {
+    label: string;
+    items: Array<{
+      name: string;
+      amountEok: number;
+      color: string;
+    }>;
+  };
 }
 
 export interface SubsidiaryProfitRaw {

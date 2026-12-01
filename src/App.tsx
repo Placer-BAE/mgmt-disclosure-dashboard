@@ -356,28 +356,93 @@ export function App() {
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-                <HorizontalBarList
-                  title="신용 RWA 차주·포트폴리오별 분해 (2026년 6월말 기준)"
-                  subtitle={`신용 RWA 합계 ${formatEok(raw.rwaByRisk.creditEok)} 원`}
-                  items={metrics.borrowerShares.map((b) => ({
-                    name: b.name,
-                    detail: b.detail,
-                    valueLabel: formatEok(b.amountEok),
-                    sharePct: b.sharePct,
-                    color: b.color,
-                  }))}
-                />
-                <HorizontalBarList
-                  title="은행 vs 비은행·모형별 RWA 구조 (2026년 6월말 기준)"
-                  subtitle={raw.rwaStructure.label}
-                  items={metrics.rwaStructureShares.map((item) => ({
-                    name: item.name,
-                    detail: item.detail,
-                    valueLabel: formatEok(item.amountEok),
-                    sharePct: item.sharePct,
-                    color: item.color,
-                  }))}
-                />
+                {qoq.current?.creditBorrowers ? (
+                  <HorizontalBarList
+                    title={`신용 RWA 차주·포트폴리오별 분해 (${selectedQuarter})`}
+                    subtitle={`신용 RWA 합계 ${formatEok(qoq.current.creditBorrowers.totalCreditEok)} 원`}
+                    items={[
+                      {
+                        name: '기업 익스포저',
+                        valueLabel: formatEok(qoq.current.creditBorrowers.corpEok),
+                        sharePct:
+                          Math.round(
+                            (qoq.current.creditBorrowers.corpEok /
+                              qoq.current.creditBorrowers.totalCreditEok) *
+                              1000,
+                          ) / 10,
+                        color: '#2962FF',
+                      },
+                      {
+                        name: '기타·집합투자·주식·정부·금융',
+                        valueLabel: formatEok(qoq.current.creditBorrowers.otherEok),
+                        sharePct:
+                          Math.round(
+                            (qoq.current.creditBorrowers.otherEok /
+                              qoq.current.creditBorrowers.totalCreditEok) *
+                              1000,
+                          ) / 10,
+                        color: '#F59E0B',
+                      },
+                      {
+                        name: '소매(가계) 익스포저',
+                        valueLabel: formatEok(qoq.current.creditBorrowers.retailEok),
+                        sharePct:
+                          Math.round(
+                            (qoq.current.creditBorrowers.retailEok /
+                              qoq.current.creditBorrowers.totalCreditEok) *
+                              1000,
+                          ) / 10,
+                        color: '#089981',
+                      },
+                      {
+                        name: '특수금융 익스포저',
+                        valueLabel: formatEok(qoq.current.creditBorrowers.specialEok),
+                        sharePct:
+                          Math.round(
+                            (qoq.current.creditBorrowers.specialEok /
+                              qoq.current.creditBorrowers.totalCreditEok) *
+                              1000,
+                          ) / 10,
+                        color: '#8B5CF6',
+                      },
+                    ]}
+                  />
+                ) : (
+                  <section className="py-1 flex flex-col justify-center">
+                    <div className="pb-3 border-b border-[#E0E3EB]">
+                      <h3 className="text-base font-bold text-[#131722]">
+                        신용 RWA 차주·포트폴리오별 분해 ({selectedQuarter})
+                      </h3>
+                    </div>
+                    <p className="text-xs text-[#787B86] mt-6">
+                      해당 분기 차주별 신용 RWA 공시 표가 제공되지 않았습니다.
+                    </p>
+                  </section>
+                )}
+
+                {qoq.current?.rwaStructure && qoq.totalRwaEok ? (
+                  <HorizontalBarList
+                    title={`은행 vs 비은행·모형별 RWA 구조 (${selectedQuarter})`}
+                    subtitle={qoq.current.rwaStructure.label}
+                    items={qoq.current.rwaStructure.items.map((item) => ({
+                      name: item.name,
+                      valueLabel: formatEok(item.amountEok),
+                      sharePct: Math.round((item.amountEok / qoq.totalRwaEok!) * 1000) / 10,
+                      color: item.color,
+                    }))}
+                  />
+                ) : (
+                  <section className="py-1 flex flex-col justify-center">
+                    <div className="pb-3 border-b border-[#E0E3EB]">
+                      <h3 className="text-base font-bold text-[#131722]">
+                        은행 vs 비은행·모형별 RWA 구조 ({selectedQuarter})
+                      </h3>
+                    </div>
+                    <p className="text-xs text-[#787B86] mt-6">
+                      해당 분기 은행자회사별 RWA 공시 표가 제공되지 않았습니다.
+                    </p>
+                  </section>
+                )}
               </div>
             </>
           )}

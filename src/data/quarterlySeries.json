@@ -89,7 +89,27 @@
       "totalAssetsEok": 7979230,
       "roePct": 9.93,
       "creditRwaEok": 2986409,
-      "netIncomeQuarterEok": 7115
+      "netIncomeQuarterEok": 7115,
+      "rwaStructure": {
+        "label": "주력 은행자회사 vs 비은행·연결조정",
+        "items": [
+          {
+            "name": "KB국민은행",
+            "amountEok": 2407399,
+            "color": "#2962FF"
+          },
+          {
+            "name": "국민은행",
+            "amountEok": 2407399,
+            "color": "#089981"
+          },
+          {
+            "name": "비은행 자회사 및 연결조정",
+            "amountEok": 0,
+            "color": "#6A6D78"
+          }
+        ]
+      }
     },
     "2026-1Q": {
       "group": "KB",
@@ -113,7 +133,34 @@
       "roePct": 12.79,
       "marketRwaEok": 196992,
       "creditRwaEok": 3065550,
-      "netIncomeQuarterEok": 18924
+      "netIncomeQuarterEok": 18924,
+      "rwaStructure": {
+        "label": "주력 은행자회사 vs 비은행·연결조정",
+        "items": [
+          {
+            "name": "KB국민은행",
+            "amountEok": 2470119,
+            "color": "#2962FF"
+          },
+          {
+            "name": "국민은행",
+            "amountEok": 2470119,
+            "color": "#089981"
+          },
+          {
+            "name": "비은행 자회사 및 연결조정",
+            "amountEok": 0,
+            "color": "#6A6D78"
+          }
+        ]
+      },
+      "creditBorrowers": {
+        "corpEok": 1142649,
+        "retailEok": 807943,
+        "specialEok": 42831,
+        "otherEok": 1072127,
+        "totalCreditEok": 3065550
+      }
     },
     "2026-2Q": {
       "group": "KB",
@@ -137,7 +184,34 @@
       "operationalRwaEok": 397916,
       "marketRwaEok": 171330,
       "creditRwaEok": 3127400,
-      "netIncomeQuarterEok": 19922
+      "netIncomeQuarterEok": 19922,
+      "rwaStructure": {
+        "label": "주력 은행자회사 vs 비은행·연결조정",
+        "items": [
+          {
+            "name": "KB국민은행",
+            "amountEok": 2490967,
+            "color": "#2962FF"
+          },
+          {
+            "name": "국민은행",
+            "amountEok": 2490967,
+            "color": "#089981"
+          },
+          {
+            "name": "비은행 자회사 및 연결조정",
+            "amountEok": 0,
+            "color": "#6A6D78"
+          }
+        ]
+      },
+      "creditBorrowers": {
+        "corpEok": 1170444,
+        "retailEok": 817164,
+        "specialEok": 45250,
+        "otherEok": 1094542,
+        "totalCreditEok": 3127400
+      }
     },
     "2026-3Q": {
       "group": "KB",
@@ -185,7 +259,27 @@
       "nplCoveragePct": 124.17,
       "totalAssetsEok": 7462223,
       "creditRwaEok": 2896837,
-      "netIncomeQuarterEok": 14884
+      "netIncomeQuarterEok": 14884,
+      "rwaStructure": {
+        "label": "주력 은행자회사 vs 비은행·연결조정",
+        "items": [
+          {
+            "name": "신한은행",
+            "amountEok": 2208486,
+            "color": "#2962FF"
+          },
+          {
+            "name": "제주은행",
+            "amountEok": 32183,
+            "color": "#089981"
+          },
+          {
+            "name": "비은행 자회사 및 연결조정",
+            "amountEok": 1209258,
+            "color": "#6A6D78"
+          }
+        ]
+      }
     },
     "2025-2Q": {
       "group": "SHINHAN",
@@ -210,7 +304,34 @@
       "nplCoveragePct": 124.04,
       "totalAssetsEok": 7526915,
       "creditRwaEok": 2863144,
-      "netIncomeQuarterEok": 15490
+      "netIncomeQuarterEok": 15490,
+      "creditBorrowers": {
+        "corpEok": 1015761,
+        "retailEok": 691751,
+        "specialEok": 267360,
+        "otherEok": 888272,
+        "totalCreditEok": 2863144
+      },
+      "rwaStructure": {
+        "label": "주력 은행자회사 vs 비은행·연결조정",
+        "items": [
+          {
+            "name": "신한은행",
+            "amountEok": 2176217,
+            "color": "#2962FF"
+          },
+          {
+            "name": "제주은행",
+            "amountEok": 34072,
+            "color": "#089981"
+          },
+          {
+            "name": "비은행 자회사 및 연결조정",
+            "amountEok": 1189726,
+            "color": "#6A6D78"
+          }
+        ]
+      }
     },
     "2025-3Q": {
       "group": "SHINHAN",
@@ -235,7 +356,34 @@
       "nplCoveragePct": 123.61,
       "totalAssetsEok": 7829403,
       "creditRwaEok": 2932011,
-      "netIncomeQuarterEok": 14235
+      "netIncomeQuarterEok": 14235,
+      "creditBorrowers": {
+        "corpEok": 1071669,
+        "retailEok": 697257,
+        "specialEok": 262634,
+        "otherEok": 900451,
+        "totalCreditEok": 2932011
+      },
+      "rwaStructure": {
+        "label": "주력 은행자회사 vs 비은행·연결조정",
+        "items": [
+          {
+            "name": "신한은행",
+            "amountEok": 2262444,
+            "color": "#2962FF"
+          },
+          {
+            "name": "제주은행",
+            "amountEok": 35295,
+            "color": "#089981"
+          },
+          {
+            "name": "비은행 자회사 및 연결조정",
+            "amountEok": 1184270,
+            "color": "#6A6D78"
+          }
+        ]
+      }
     },
     "2025-4Q": {
       "group": "SHINHAN",
@@ -260,7 +408,27 @@
       "nplCoveragePct": 126.55,
       "totalAssetsEok": 7860135,
       "creditRwaEok": 2969455,
-      "netIncomeQuarterEok": 5107
+      "netIncomeQuarterEok": 5107,
+      "rwaStructure": {
+        "label": "주력 은행자회사 vs 비은행·연결조정",
+        "items": [
+          {
+            "name": "신한은행",
+            "amountEok": 2301064,
+            "color": "#2962FF"
+          },
+          {
+            "name": "제주은행",
+            "amountEok": 37027,
+            "color": "#089981"
+          },
+          {
+            "name": "비은행 자회사 및 연결조정",
+            "amountEok": 1190985,
+            "color": "#6A6D78"
+          }
+        ]
+      }
     },
     "2026-1Q": {
       "group": "SHINHAN",
@@ -285,7 +453,34 @@
       "nplCoveragePct": 112.87,
       "totalAssetsEok": 8167185,
       "creditRwaEok": 3078229,
-      "netIncomeQuarterEok": 16226
+      "netIncomeQuarterEok": 16226,
+      "creditBorrowers": {
+        "corpEok": 1175566,
+        "retailEok": 677203,
+        "specialEok": 274010,
+        "otherEok": 951451,
+        "totalCreditEok": 3078230
+      },
+      "rwaStructure": {
+        "label": "주력 은행자회사 vs 비은행·연결조정",
+        "items": [
+          {
+            "name": "신한은행",
+            "amountEok": 2373089,
+            "color": "#2962FF"
+          },
+          {
+            "name": "제주은행",
+            "amountEok": 37812,
+            "color": "#089981"
+          },
+          {
+            "name": "비은행 자회사 및 연결조정",
+            "amountEok": 1207128,
+            "color": "#6A6D78"
+          }
+        ]
+      }
     },
     "2026-2Q": {
       "group": "SHINHAN",
@@ -310,7 +505,34 @@
       "nplCoveragePct": 116.97,
       "totalAssetsEok": 8408943,
       "creditRwaEok": 3100507,
-      "netIncomeQuarterEok": 18201
+      "netIncomeQuarterEok": 18201,
+      "creditBorrowers": {
+        "corpEok": 1170615,
+        "retailEok": 692331,
+        "specialEok": 268783,
+        "otherEok": 968778,
+        "totalCreditEok": 3100507
+      },
+      "rwaStructure": {
+        "label": "주력 은행자회사 vs 비은행·연결조정",
+        "items": [
+          {
+            "name": "신한은행",
+            "amountEok": 2398827,
+            "color": "#2962FF"
+          },
+          {
+            "name": "제주은행",
+            "amountEok": 40284,
+            "color": "#089981"
+          },
+          {
+            "name": "비은행 자회사 및 연결조정",
+            "amountEok": 1217990,
+            "color": "#6A6D78"
+          }
+        ]
+      }
     },
     "2026-3Q": {
       "group": "SHINHAN",
@@ -335,7 +557,34 @@
       "nplCoveragePct": 116.43,
       "totalAssetsEok": 8298952,
       "creditRwaEok": 3047503,
-      "netIncomeQuarterEok": 15847
+      "netIncomeQuarterEok": 15847,
+      "creditBorrowers": {
+        "corpEok": 1125121,
+        "retailEok": 699352,
+        "specialEok": 281866,
+        "otherEok": 941164,
+        "totalCreditEok": 3047503
+      },
+      "rwaStructure": {
+        "label": "주력 은행자회사 vs 비은행·연결조정",
+        "items": [
+          {
+            "name": "신한은행",
+            "amountEok": 2345962,
+            "color": "#2962FF"
+          },
+          {
+            "name": "제주은행",
+            "amountEok": 39798,
+            "color": "#089981"
+          },
+          {
+            "name": "비은행 자회사 및 연결조정",
+            "amountEok": 1209008,
+            "color": "#6A6D78"
+          }
+        ]
+      }
     }
   },
   "HANA": {
@@ -362,7 +611,29 @@
       "nplCoveragePct": 38.71,
       "totalAssetsEok": 6443588,
       "creditRwaEok": 2440742,
-      "netIncomeQuarterEok": 11277
+      "netIncomeQuarterEok": 11277,
+      "creditBorrowers": {
+        "corpEok": 1004342,
+        "retailEok": 550093,
+        "specialEok": 217191,
+        "otherEok": 669115,
+        "totalCreditEok": 2440741
+      },
+      "rwaStructure": {
+        "label": "내부모형(IRB) vs 표준방법(SA)",
+        "items": [
+          {
+            "name": "내부모형(IRB) 적용 RWA",
+            "amountEok": 1057062,
+            "color": "#2962FF"
+          },
+          {
+            "name": "표준방법(SA) 적용 RWA",
+            "amountEok": 1774188,
+            "color": "#131722"
+          }
+        ]
+      }
     },
     "2025-2Q": {
       "group": "HANA",
@@ -387,7 +658,29 @@
       "nplCoveragePct": 37.12,
       "totalAssetsEok": 6420430,
       "creditRwaEok": 2421460,
-      "netIncomeQuarterEok": 11733
+      "netIncomeQuarterEok": 11733,
+      "creditBorrowers": {
+        "corpEok": 976550,
+        "retailEok": 557305,
+        "specialEok": 221081,
+        "otherEok": 666524,
+        "totalCreditEok": 2421460
+      },
+      "rwaStructure": {
+        "label": "내부모형(IRB) vs 표준방법(SA)",
+        "items": [
+          {
+            "name": "내부모형(IRB) 적용 RWA",
+            "amountEok": 1064154,
+            "color": "#2962FF"
+          },
+          {
+            "name": "표준방법(SA) 적용 RWA",
+            "amountEok": 1752622,
+            "color": "#131722"
+          }
+        ]
+      }
     },
     "2025-3Q": {
       "group": "HANA",
@@ -412,7 +705,29 @@
       "nplCoveragePct": 38.71,
       "totalAssetsEok": 6590777,
       "creditRwaEok": 2486393,
-      "netIncomeQuarterEok": 11324
+      "netIncomeQuarterEok": 11324,
+      "creditBorrowers": {
+        "corpEok": 1020481,
+        "retailEok": 558367,
+        "specialEok": 229792,
+        "otherEok": 677752,
+        "totalCreditEok": 2486392
+      },
+      "rwaStructure": {
+        "label": "내부모형(IRB) vs 표준방법(SA)",
+        "items": [
+          {
+            "name": "내부모형(IRB) 적용 RWA",
+            "amountEok": 1090237,
+            "color": "#2962FF"
+          },
+          {
+            "name": "표준방법(SA) 적용 RWA",
+            "amountEok": 1797349,
+            "color": "#131722"
+          }
+        ]
+      }
     },
     "2025-4Q": {
       "group": "HANA",
@@ -437,7 +752,29 @@
       "nplCoveragePct": 40.88,
       "totalAssetsEok": 6745907,
       "creditRwaEok": 2482244,
-      "netIncomeQuarterEok": 5695
+      "netIncomeQuarterEok": 5695,
+      "creditBorrowers": {
+        "corpEok": 1014953,
+        "retailEok": 554905,
+        "specialEok": 228571,
+        "otherEok": 683815,
+        "totalCreditEok": 2482244
+      },
+      "rwaStructure": {
+        "label": "내부모형(IRB) vs 표준방법(SA)",
+        "items": [
+          {
+            "name": "내부모형(IRB) 적용 RWA",
+            "amountEok": 1092525,
+            "color": "#2962FF"
+          },
+          {
+            "name": "표준방법(SA) 적용 RWA",
+            "amountEok": 1796869,
+            "color": "#131722"
+          }
+        ]
+      }
     },
     "2026-1Q": {
       "group": "HANA",
@@ -462,7 +799,29 @@
       "nplCoveragePct": 39.6,
       "totalAssetsEok": 6853676,
       "creditRwaEok": 2591304,
-      "netIncomeQuarterEok": 12100
+      "netIncomeQuarterEok": 12100,
+      "creditBorrowers": {
+        "corpEok": 1068707,
+        "retailEok": 568055,
+        "specialEok": 232398,
+        "otherEok": 722144,
+        "totalCreditEok": 2591304
+      },
+      "rwaStructure": {
+        "label": "내부모형(IRB) vs 표준방법(SA)",
+        "items": [
+          {
+            "name": "내부모형(IRB) 적용 RWA",
+            "amountEok": 1133446,
+            "color": "#2962FF"
+          },
+          {
+            "name": "표준방법(SA) 적용 RWA",
+            "amountEok": 1846784,
+            "color": "#131722"
+          }
+        ]
+      }
     },
     "2026-2Q": {
       "group": "HANA",
@@ -487,7 +846,29 @@
       "nplCoveragePct": 36.7,
       "totalAssetsEok": 7134628,
       "creditRwaEok": 2670772,
-      "netIncomeQuarterEok": 11929
+      "netIncomeQuarterEok": 11929,
+      "creditBorrowers": {
+        "corpEok": 1082073,
+        "retailEok": 577381,
+        "specialEok": 237033,
+        "otherEok": 774275,
+        "totalCreditEok": 2670762
+      },
+      "rwaStructure": {
+        "label": "내부모형(IRB) vs 표준방법(SA)",
+        "items": [
+          {
+            "name": "내부모형(IRB) 적용 RWA",
+            "amountEok": 1161774,
+            "color": "#2962FF"
+          },
+          {
+            "name": "표준방법(SA) 적용 RWA",
+            "amountEok": 1902305,
+            "color": "#131722"
+          }
+        ]
+      }
     },
     "2026-3Q": {
       "group": "HANA",
@@ -512,7 +893,29 @@
       "nplCoveragePct": 36.72,
       "totalAssetsEok": 7056409,
       "creditRwaEok": 2593508,
-      "netIncomeQuarterEok": 12214
+      "netIncomeQuarterEok": 12214,
+      "creditBorrowers": {
+        "corpEok": 1021884,
+        "retailEok": 579300,
+        "specialEok": 230106,
+        "otherEok": 762217,
+        "totalCreditEok": 2593507
+      },
+      "rwaStructure": {
+        "label": "내부모형(IRB) vs 표준방법(SA)",
+        "items": [
+          {
+            "name": "내부모형(IRB) 적용 RWA",
+            "amountEok": 1157208,
+            "color": "#2962FF"
+          },
+          {
+            "name": "표준방법(SA) 적용 RWA",
+            "amountEok": 1796063,
+            "color": "#131722"
+          }
+        ]
+      }
     }
   },
   "WOORI": {
@@ -542,7 +945,29 @@
       "nplPct": 0.71,
       "nplCoveragePct": 126.97,
       "totalAssetsEok": 5341128,
-      "creditRwaEok": 2049509
+      "creditRwaEok": 2049509,
+      "creditBorrowers": {
+        "corpEok": 809257,
+        "retailEok": 546386,
+        "specialEok": 61399,
+        "otherEok": 632467,
+        "totalCreditEok": 2049509
+      },
+      "rwaStructure": {
+        "label": "주력 은행자회사 vs 비은행·연결조정",
+        "items": [
+          {
+            "name": "우리은행",
+            "amountEok": 1860358,
+            "color": "#2962FF"
+          },
+          {
+            "name": "비은행 자회사 및 연결조정",
+            "amountEok": 434278,
+            "color": "#6A6D78"
+          }
+        ]
+      }
     },
     "2025-3Q": {
       "group": "WOORI",
@@ -567,7 +992,29 @@
       "nplCoveragePct": 130.04,
       "totalAssetsEok": 5869564,
       "creditRwaEok": 2111289,
-      "netIncomeQuarterEok": 12439
+      "netIncomeQuarterEok": 12439,
+      "creditBorrowers": {
+        "corpEok": 817974,
+        "retailEok": 543734,
+        "specialEok": 62143,
+        "otherEok": 687438,
+        "totalCreditEok": 2111289
+      },
+      "rwaStructure": {
+        "label": "주력 은행자회사 vs 비은행·연결조정",
+        "items": [
+          {
+            "name": "우리은행",
+            "amountEok": 1866781,
+            "color": "#2962FF"
+          },
+          {
+            "name": "비은행 자회사 및 연결조정",
+            "amountEok": 493452,
+            "color": "#6A6D78"
+          }
+        ]
+      }
     },
     "2025-4Q": {
       "group": "WOORI",
@@ -592,7 +1039,29 @@
       "nplCoveragePct": 129.87,
       "totalAssetsEok": 6014573,
       "creditRwaEok": 2090949,
-      "netIncomeQuarterEok": 3284
+      "netIncomeQuarterEok": 3284,
+      "creditBorrowers": {
+        "corpEok": 824068,
+        "retailEok": 537677,
+        "specialEok": 62983,
+        "otherEok": 666221,
+        "totalCreditEok": 2090949
+      },
+      "rwaStructure": {
+        "label": "주력 은행자회사 vs 비은행·연결조정",
+        "items": [
+          {
+            "name": "우리은행",
+            "amountEok": 1861435,
+            "color": "#2962FF"
+          },
+          {
+            "name": "비은행 자회사 및 연결조정",
+            "amountEok": 483986,
+            "color": "#6A6D78"
+          }
+        ]
+      }
     },
     "2026-1Q": {
       "group": "WOORI",
@@ -617,7 +1086,29 @@
       "nplCoveragePct": 124.76,
       "totalAssetsEok": 6125853,
       "creditRwaEok": 2150506,
-      "netIncomeQuarterEok": 6043
+      "netIncomeQuarterEok": 6043,
+      "creditBorrowers": {
+        "corpEok": 839273,
+        "retailEok": 545075,
+        "specialEok": 63722,
+        "otherEok": 702436,
+        "totalCreditEok": 2150506
+      },
+      "rwaStructure": {
+        "label": "주력 은행자회사 vs 비은행·연결조정",
+        "items": [
+          {
+            "name": "우리은행",
+            "amountEok": 1907756,
+            "color": "#2962FF"
+          },
+          {
+            "name": "비은행 자회사 및 연결조정",
+            "amountEok": 502839,
+            "color": "#6A6D78"
+          }
+        ]
+      }
     },
     "2026-2Q": {
       "group": "WOORI",
@@ -642,7 +1133,29 @@
       "nplCoveragePct": 112.93,
       "totalAssetsEok": 6351795,
       "creditRwaEok": 2181380,
-      "netIncomeQuarterEok": 10046
+      "netIncomeQuarterEok": 10046,
+      "creditBorrowers": {
+        "corpEok": 850077,
+        "retailEok": 546204,
+        "specialEok": 62015,
+        "otherEok": 723084,
+        "totalCreditEok": 2181380
+      },
+      "rwaStructure": {
+        "label": "주력 은행자회사 vs 비은행·연결조정",
+        "items": [
+          {
+            "name": "우리은행",
+            "amountEok": 1902680,
+            "color": "#2962FF"
+          },
+          {
+            "name": "비은행 자회사 및 연결조정",
+            "amountEok": 539728,
+            "color": "#6A6D78"
+          }
+        ]
+      }
     },
     "2026-3Q": {
       "group": "WOORI",
@@ -667,7 +1180,29 @@
       "nplCoveragePct": 112.73,
       "totalAssetsEok": 6360141,
       "creditRwaEok": 2183207,
-      "netIncomeQuarterEok": 10490
+      "netIncomeQuarterEok": 10490,
+      "creditBorrowers": {
+        "corpEok": 841704,
+        "retailEok": 556405,
+        "specialEok": 64159,
+        "otherEok": 720939,
+        "totalCreditEok": 2183207
+      },
+      "rwaStructure": {
+        "label": "주력 은행자회사 vs 비은행·연결조정",
+        "items": [
+          {
+            "name": "우리은행",
+            "amountEok": 1863726,
+            "color": "#2962FF"
+          },
+          {
+            "name": "비은행 자회사 및 연결조정",
+            "amountEok": 555788,
+            "color": "#6A6D78"
+          }
+        ]
+      }
     }
   },
   "NH": {
@@ -694,7 +1229,34 @@
       "marketRwaEok": 108891,
       "operationalRwaEok": 227112,
       "creditRwaEok": 1759713,
-      "netIncomeQuarterEok": 7141
+      "netIncomeQuarterEok": 7141,
+      "rwaStructure": {
+        "label": "주력 은행자회사 vs 비은행·연결조정",
+        "items": [
+          {
+            "name": "NH농협은행",
+            "amountEok": 1759713,
+            "color": "#2962FF"
+          },
+          {
+            "name": "농협은행",
+            "amountEok": 1759713,
+            "color": "#089981"
+          },
+          {
+            "name": "비은행 자회사 및 연결조정",
+            "amountEok": 0,
+            "color": "#6A6D78"
+          }
+        ]
+      },
+      "creditBorrowers": {
+        "corpEok": 552063,
+        "retailEok": 457759,
+        "specialEok": 0,
+        "otherEok": 749891,
+        "totalCreditEok": 1759713
+      }
     },
     "2025-2Q": {
       "group": "NH",
@@ -719,7 +1281,34 @@
       "marketRwaEok": 114808,
       "operationalRwaEok": 231280,
       "creditRwaEok": 1778688,
-      "netIncomeQuarterEok": 9146
+      "netIncomeQuarterEok": 9146,
+      "rwaStructure": {
+        "label": "주력 은행자회사 vs 비은행·연결조정",
+        "items": [
+          {
+            "name": "NH농협은행",
+            "amountEok": 1470449,
+            "color": "#2962FF"
+          },
+          {
+            "name": "농협은행",
+            "amountEok": 1470449,
+            "color": "#089981"
+          },
+          {
+            "name": "비은행 자회사 및 연결조정",
+            "amountEok": 0,
+            "color": "#6A6D78"
+          }
+        ]
+      },
+      "creditBorrowers": {
+        "corpEok": 545781,
+        "retailEok": 467482,
+        "specialEok": 0,
+        "otherEok": 765425,
+        "totalCreditEok": 1778688
+      }
     },
     "2025-3Q": {
       "group": "NH",
@@ -744,7 +1333,34 @@
       "marketRwaEok": 141656,
       "operationalRwaEok": 232810,
       "creditRwaEok": 1812689,
-      "netIncomeQuarterEok": 6312
+      "netIncomeQuarterEok": 6312,
+      "rwaStructure": {
+        "label": "주력 은행자회사 vs 비은행·연결조정",
+        "items": [
+          {
+            "name": "NH농협은행",
+            "amountEok": 1487990,
+            "color": "#2962FF"
+          },
+          {
+            "name": "농협은행",
+            "amountEok": 1487990,
+            "color": "#089981"
+          },
+          {
+            "name": "비은행 자회사 및 연결조정",
+            "amountEok": 0,
+            "color": "#6A6D78"
+          }
+        ]
+      },
+      "creditBorrowers": {
+        "corpEok": 573849,
+        "retailEok": 471625,
+        "specialEok": 0,
+        "otherEok": 767215,
+        "totalCreditEok": 1812689
+      }
     },
     "2025-4Q": {
       "group": "NH",
@@ -767,7 +1383,34 @@
       "operationalRwaEok": 245310,
       "totalAssetsEok": 6027534,
       "creditRwaEok": 1786726,
-      "netIncomeQuarterEok": 2513
+      "netIncomeQuarterEok": 2513,
+      "rwaStructure": {
+        "label": "주력 은행자회사 vs 비은행·연결조정",
+        "items": [
+          {
+            "name": "NH농협은행",
+            "amountEok": 1485726,
+            "color": "#2962FF"
+          },
+          {
+            "name": "농협은행",
+            "amountEok": 1485726,
+            "color": "#089981"
+          },
+          {
+            "name": "비은행 자회사 및 연결조정",
+            "amountEok": 0,
+            "color": "#6A6D78"
+          }
+        ]
+      },
+      "creditBorrowers": {
+        "corpEok": 575433,
+        "retailEok": 457286,
+        "specialEok": 105255,
+        "otherEok": 648752,
+        "totalCreditEok": 1786726
+      }
     },
     "2026-1Q": {
       "group": "NH",
@@ -792,7 +1435,34 @@
       "marketRwaEok": 137449,
       "operationalRwaEok": 246213,
       "creditRwaEok": 1856070,
-      "netIncomeQuarterEok": 8687
+      "netIncomeQuarterEok": 8687,
+      "rwaStructure": {
+        "label": "주력 은행자회사 vs 비은행·연결조정",
+        "items": [
+          {
+            "name": "NH농협은행",
+            "amountEok": 1515886,
+            "color": "#2962FF"
+          },
+          {
+            "name": "농협은행",
+            "amountEok": 1515886,
+            "color": "#089981"
+          },
+          {
+            "name": "비은행 자회사 및 연결조정",
+            "amountEok": 0,
+            "color": "#6A6D78"
+          }
+        ]
+      },
+      "creditBorrowers": {
+        "corpEok": 607985,
+        "retailEok": 457670,
+        "specialEok": 105620,
+        "otherEok": 684795,
+        "totalCreditEok": 1856070
+      }
     },
     "2026-2Q": {
       "group": "NH",
@@ -817,7 +1487,34 @@
       "marketRwaEok": 107210,
       "operationalRwaEok": 249838,
       "creditRwaEok": 1894098,
-      "netIncomeQuarterEok": 9104
+      "netIncomeQuarterEok": 9104,
+      "rwaStructure": {
+        "label": "주력 은행자회사 vs 비은행·연결조정",
+        "items": [
+          {
+            "name": "NH농협은행",
+            "amountEok": 1514210,
+            "color": "#2962FF"
+          },
+          {
+            "name": "농협은행",
+            "amountEok": 1514210,
+            "color": "#089981"
+          },
+          {
+            "name": "비은행 자회사 및 연결조정",
+            "amountEok": 0,
+            "color": "#6A6D78"
+          }
+        ]
+      },
+      "creditBorrowers": {
+        "corpEok": 630268,
+        "retailEok": 454909,
+        "specialEok": 113097,
+        "otherEok": 695824,
+        "totalCreditEok": 1894098
+      }
     },
     "2026-3Q": {
       "group": "NH",
@@ -842,7 +1539,34 @@
       "marketRwaEok": 96762,
       "operationalRwaEok": 259928,
       "creditRwaEok": 1906411,
-      "netIncomeQuarterEok": 7487
+      "netIncomeQuarterEok": 7487,
+      "rwaStructure": {
+        "label": "주력 은행자회사 vs 비은행·연결조정",
+        "items": [
+          {
+            "name": "NH농협은행",
+            "amountEok": 1528382,
+            "color": "#2962FF"
+          },
+          {
+            "name": "농협은행",
+            "amountEok": 1528382,
+            "color": "#089981"
+          },
+          {
+            "name": "비은행 자회사 및 연결조정",
+            "amountEok": 0,
+            "color": "#6A6D78"
+          }
+        ]
+      },
+      "creditBorrowers": {
+        "corpEok": 626414,
+        "retailEok": 452773,
+        "specialEok": 112193,
+        "otherEok": 715031,
+        "totalCreditEok": 1906411
+      }
     }
   }
 }
