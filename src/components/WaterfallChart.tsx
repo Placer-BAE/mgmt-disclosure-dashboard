@@ -9,9 +9,18 @@ interface WaterfallChartProps {
 }
 
 export function WaterfallChart({ items, title, subtitle, onOpenDetail }: WaterfallChartProps) {
+  if (items.length === 0) {
+    return (
+      <div className="rounded-xl border border-gray-200 bg-white p-5 flex flex-col justify-center items-center text-center min-h-[260px]">
+        <h3 className="text-sm font-semibold text-gray-900">{title}</h3>
+        <p className="text-xs text-gray-400 mt-1.5">직전 분기 비교 데이터가 없어 변동 요인을 표시할 수 없습니다.</p>
+      </div>
+    );
+  }
+
   const baseValues = items.filter((i) => i.type === 'base').map((i) => i.valuePct);
-  const minDomain = Math.floor(Math.min(...baseValues) - 1.5);
-  const maxDomain = Math.ceil(Math.max(...baseValues) + 1.2);
+  const minDomain = Math.floor(Math.min(...baseValues) - 1.2);
+  const maxDomain = Math.ceil(Math.max(...baseValues) + 1.0);
   const span = maxDomain - minDomain || 1;
 
   let running = items[0]?.valuePct ?? 0;
@@ -93,7 +102,7 @@ export function WaterfallChart({ items, title, subtitle, onOpenDetail }: Waterfa
             >
               <div className="relative w-full h-full flex items-end justify-center">
                 <div
-                  className="w-full max-w-[38px] flex flex-col items-center transition-transform group-hover:scale-[1.03]"
+                  className="w-full max-w-[44px] flex flex-col items-center transition-transform group-hover:scale-[1.03]"
                   style={{
                     position: 'absolute',
                     bottom: `${Math.max(0, Math.min(82, low))}%`,
@@ -111,7 +120,10 @@ export function WaterfallChart({ items, title, subtitle, onOpenDetail }: Waterfa
         })}
       </div>
 
-      <div className="grid grid-cols-6 gap-1 mt-2.5">
+      <div
+        className="grid gap-1 mt-2.5"
+        style={{ gridTemplateColumns: `repeat(${bars.length}, minmax(0, 1fr))` }}
+      >
         {bars.map((bar, idx) => (
           <button
             key={bar.label}

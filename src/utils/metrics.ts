@@ -1,9 +1,169 @@
-import type { ComputedHoldingMetrics, HoldingRawData } from '../types/holding';
+import quarterlySeriesJson from '../data/quarterlySeries.json';
+import type {
+  CapitalWaterfallItem,
+  ComputedHoldingMetrics,
+  HoldingId,
+  HoldingRawData,
+  QuarterComparisonMetrics,
+  QuarterId,
+  QuarterlySnapshot,
+} from '../types/holding';
+
+export const QUARTER_ORDER: QuarterId[] = [
+  '2025-1Q',
+  '2025-2Q',
+  '2025-3Q',
+  '2025-4Q',
+  '2026-1Q',
+  '2026-2Q',
+  '2026-3Q',
+];
+
+export const QUARTER_LABELS: Record<QuarterId, string> = {
+  '2025-1Q': '2025년 1분기 (3월말)',
+  '2025-2Q': '2025년 2분기 (6월말)',
+  '2025-3Q': '2025년 3분기 (9월말)',
+  '2025-4Q': '2025년 4분기 (12월말)',
+  '2026-1Q': '2026년 1분기 (3월말)',
+  '2026-2Q': '2026년 2분기 (6월말)',
+  '2026-3Q': '2026년 3분기 (9월말)',
+};
+
+const SERIES_DATA = quarterlySeriesJson as unknown as Record<
+  HoldingId,
+  Partial<Record<QuarterId, QuarterlySnapshot>>
+>;
 
 const roundTo = (value: number, decimals: number): number => {
   const factor = 10 ** decimals;
   return Math.round(value * factor) / factor;
 };
+
+export function getPreviousQuarter(quarter: QuarterId): QuarterId | null {
+  const idx = QUARTER_ORDER.indexOf(quarter);
+  return idx > 0 ? QUARTER_ORDER[idx - 1] : null;
+}
+
+export function computeQuarterComparison(
+  holdingId: HoldingId,
+  quarter: QuarterId,
+): QuarterComparisonMetrics {
+  const groupSeries = SERIES_DATA[holdingId] ?? {};
+  const prevQuarter = getPreviousQuarter(quarter);
+  const current = groupSeries[quarter] ?? null;
+  const previous = prevQuarter ? groupSeries[prevQuarter] ?? null : null;
+
+  const cet1Pct = current?.cet1Pct ?? null;
+  const prevCet1 = previous?.cet1Pct ?? null;
+  const cet1DiffQoQBp =
+    cet1Pct !== null && prevCet1 !== null ? Math.round((cet1Pct - prevCet1) * 100) : null;
+
+  const bisPct = current?.bisPct ?? null;
+  const prevBis = previous?.bisPct ?? null;
+  const bisDiffQoQBp =
+    bisPct !== null && prevBis !== null ? Math.round((bisPct - prevBis) * 100) : null;
+
+  const tier1Pct = current?.tier1Pct ?? null;
+
+  const totalRwaEok = current?.totalRwaEok ?? null;
+  const prevRwa = previous?.totalRwaEok ?? null;
+  const rwaDiffQoQEok =
+    totalRwaEok !== null && prevRwa !== null ? Math.round(totalRwaEok - prevRwa) : null;
+  const rwaGrowthQoQPct =
+    rwaDiffQoQEok !== null && prevRwa && prevRwa > 0
+      ? roundTo((rwaDiffQoQEok / prevRwa) * 100, 2)
+      : null;
+
+  const totalAssetsEok = current?.totalAssetsEok ?? null;
+  const prevAssets = previous?.totalAssetsEok ?? null;
+  const rwaDensityPct =
+    totalRwaEok !== null && totalAssetsEok && totalAssetsEok > 0
+      ? roundTo((totalRwaEok / totalAssetsEok) * 100, 2)
+      : null;
+  const prevDensity =
+    prevRwa !== null && prevAssets && prevAssets > 0
+      ? roundTo((prevRwa / prevAssets) * 100, 2)
+      : null;
+  const rwaDensityDiffQoQPp =
+    rwaDensityPct !== null && prevDensity !== null ? roundTo(rwaDensityPct - prevDensity, 2) : null;
+
+  const netIncomeQuarterEok = current?.netIncomeQuarterEok ?? null;
+  const prevNiQ = previous?.netIncomeQuarterEok ?? null;
+  const netIncomeQoQPct =
+    netIncomeQuarterEok !== null && prevNiQ !== null && prevNiQ !== 0
+      ? roundTo(((netIncomeQuarterEok - prevNiQ) / Math.abs(prevNiQ)) * 100, 1)
+      : null;
+
+  const roePct = current?.roePct ?? null;
+  const prevRoe = previous?.roePct ?? null;
+  const roeDiffQoQPp = roePct !== null && prevRoe !== null ? roundTo(roePct - prevRoe, 2) : null;
+
+  const nplPct = current?.nplPct ?? null;
+  const prevNpl = previous?.nplPct ?? null;
+  const nplDiffQoQBp =
+    nplPct !== null && prevNpl !== null ? Math.round((nplPct - prevNpl) * 100) : null;
+
+  // 정확한 수학적 항등식 기반 전분기 대비 CET1 브리지:
+  // (C_t/R_t - C_{t-1}/R_{t-1}) = (C_t - C_{t-1})/R_{t-1} + (C_t/R_t - C_t/R_{t-1})
+  const qoqWaterfall: CapitalWaterfallItem[] = [];
+  if (
+    cet1Pct !== null &&
+    prevCet1 !== null &&
+    current?.cet1CapitalEok &&
+    previous?.cet1CapitalEok &&
+    totalRwaEok &&
+    prevRwa
+  ) {
+    const capEffect = roundTo(((current.cet1CapitalEok - previous.cet1CapitalEok) / prevRwa) * 100, 2);
+    const rwaEffect = roundTo((current.cet1CapitalEok / totalRwaEok - current.cet1CapitalEok / prevRwa) * 100, 2);
+    qoqWaterfall.push(
+      { label: prevQuarter!.replace('20', "'"), valuePct: prevCet1, type: 'base' },
+      { label: '보통주자본', valuePct: capEffect, type: capEffect >= 0 ? 'inc' : 'dec' },
+      { label: 'RWA 변동', valuePct: rwaEffect, type: rwaEffect >= 0 ? 'inc' : 'dec' },
+      { label: quarter.replace('20', "'"), valuePct: cet1Pct, type: 'base' },
+    );
+  }
+
+  const targetIdx = QUARTER_ORDER.indexOf(quarter);
+  const cet1SeriesUpToQuarter = QUARTER_ORDER.slice(0, targetIdx + 1)
+    .map((q) => {
+      const snap = groupSeries[q];
+      return snap?.cet1Pct !== undefined
+        ? { quarter: q.replace('20', ''), cet1Pct: snap.cet1Pct }
+        : null;
+    })
+    .filter((x): x is { quarter: string; cet1Pct: number } => x !== null);
+
+  return {
+    quarter,
+    prevQuarter,
+    current,
+    previous,
+    cet1Pct,
+    cet1DiffQoQBp,
+    bisPct,
+    bisDiffQoQBp,
+    tier1Pct,
+    totalRwaEok,
+    rwaDiffQoQEok,
+    rwaGrowthQoQPct,
+    rwaDensityPct,
+    rwaDensityDiffQoQPp,
+    netIncomeQuarterEok,
+    netIncomeQoQPct,
+    netIncomeCumEok: current?.netIncomeAttrCumEok ?? null,
+    roePct,
+    roeDiffQoQPp,
+    roaPct: current?.roaPct ?? null,
+    nplPct,
+    nplDiffQoQBp,
+    nplCoveragePct: current?.nplCoveragePct ?? null,
+    totalAssetsEok,
+    totalLoansEok: current?.totalLoansEok ?? null,
+    qoqWaterfall,
+    cet1SeriesUpToQuarter,
+  };
+}
 
 export function computeHoldingMetrics(raw: HoldingRawData): ComputedHoldingMetrics {
   const cet1Pct = roundTo((raw.cet1CapitalEok / raw.totalRwaEok) * 100, 2);

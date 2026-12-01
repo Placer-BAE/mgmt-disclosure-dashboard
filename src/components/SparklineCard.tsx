@@ -1,15 +1,15 @@
-import type { ComputedHoldingMetrics, HoldingRawData } from '../types/holding';
+import type { HoldingRawData, QuarterComparisonMetrics } from '../types/holding';
 import { formatSignedBp } from '../utils/metrics';
 
 interface SparklineCardProps {
   raw: HoldingRawData;
-  metrics: ComputedHoldingMetrics;
+  qoq: QuarterComparisonMetrics;
   isSelected: boolean;
   onSelect: () => void;
 }
 
-export function SparklineCard({ raw, metrics, isSelected, onSelect }: SparklineCardProps) {
-  const series = raw.cet1Series;
+export function SparklineCard({ raw, qoq, isSelected, onSelect }: SparklineCardProps) {
+  const series = qoq.cet1SeriesUpToQuarter.length > 0 ? qoq.cet1SeriesUpToQuarter : raw.cet1Series;
   const values = series.map((s) => s.cet1Pct);
   const minVal = Math.min(...values) - 0.12;
   const maxVal = Math.max(...values) + 0.12;
@@ -18,17 +18,22 @@ export function SparklineCard({ raw, metrics, isSelected, onSelect }: SparklineC
   const width = 220;
   const height = 52;
   const points = series.map((pt, idx) => {
-    const x = (idx / Math.max(series.length - 1, 1)) * width;
+    const x = series.length === 1 ? width / 2 : (idx / (series.length - 1)) * width;
     const y = height - ((pt.cet1Pct - minVal) / range) * (height - 8) - 4;
     return { x, y };
   });
 
-  const linePath = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+  const linePath =
+    points.length === 1
+      ? `M0,${points[0].y.toFixed(1)} L${width},${points[0].y.toFixed(1)}`
+      : points.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
   const areaPath = `${linePath} L${width},${height} L0,${height} Z`;
 
-  const isPositive = metrics.cet1DiffQuarterBp >= 0;
-  const strokeColor = isPositive ? '#00A870' : '#E5484D';
-  const fillId = `spark-fill-${raw.id}`;
+  const hasCet1 = qoq.cet1Pct !== null;
+  const diffBp = qoq.cet1DiffQoQBp;
+  const isPositive = diffBp === null ? true : diffBp >= 0;
+  const strokeColor = !hasCet1 ? '#94A3B8' : isPositive ? '#00A870' : '#E5484D';
+  const fillId = `spark-fill-${raw.id}-${qoq.quarter}`;
 
   return (
     <button
@@ -50,24 +55,24 @@ export function SparklineCard({ raw, metrics, isSelected, onSelect }: SparklineC
           </span>
           <div className="min-w-0">
             <div className="text-sm font-semibold text-gray-900 whitespace-nowrap">{raw.shortName}</div>
-            <div className="text-[11px] text-gray-400 whitespace-nowrap">CET1 · {raw.disclosureDate.slice(0, 7)}</div>
+            <div className="text-[11px] text-gray-400 whitespace-nowrap">CET1 · {qoq.quarter}</div>
           </div>
         </div>
 
         <div className="text-right shrink-0">
           <div
             className={`text-sm font-bold tabular-nums whitespace-nowrap ${
-              isPositive ? 'text-emerald-600' : 'text-rose-600'
+              !hasCet1 ? 'text-gray-400' : isPositive ? 'text-emerald-600' : 'text-rose-600'
             }`}
           >
-            {metrics.cet1Pct.toFixed(2)}%
+            {hasCet1 ? `${qoq.cet1Pct!.toFixed(2)}%` : '미제공'}
           </div>
           <div
             className={`text-[11px] font-medium tabular-nums whitespace-nowrap ${
-              isPositive ? 'text-emerald-600' : 'text-rose-600'
+              diffBp === null ? 'text-gray-400' : isPositive ? 'text-emerald-600' : 'text-rose-600'
             }`}
           >
-            {isPositive ? '▲' : '▼'} {formatSignedBp(metrics.cet1DiffQuarterBp)}
+            {diffBp === null ? '전분기 비교없음' : `${isPositive ? '▲' : '▼'} ${formatSignedBp(diffBp)} QoQ`}
           </div>
         </div>
       </div>

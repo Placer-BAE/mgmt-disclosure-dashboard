@@ -1,6 +1,41 @@
 export type HoldingId = 'KB' | 'SHINHAN' | 'HANA' | 'WOORI' | 'NH';
 
+export type QuarterId =
+  | '2025-1Q'
+  | '2025-2Q'
+  | '2025-3Q'
+  | '2025-4Q'
+  | '2026-1Q'
+  | '2026-2Q'
+  | '2026-3Q';
+
 export type DashboardTab = 'overview' | 'capital' | 'profitability' | 'assetQuality' | 'comparison';
+
+export interface QuarterlySnapshot {
+  group: HoldingId;
+  quarter: QuarterId;
+  netIncomeAttrCumEok?: number;
+  netIncomeTotalCumEok?: number;
+  netIncomeQuarterEok?: number;
+  cet1CapitalEok?: number;
+  tier1CapitalEok?: number;
+  bisCapitalEok?: number;
+  totalRwaEok?: number;
+  cet1Pct?: number;
+  tier1Pct?: number;
+  bisPct?: number;
+  leverageRatioPct?: number | null;
+  operationalRwaEok?: number;
+  marketRwaEok?: number;
+  creditRwaEok?: number;
+  totalAssetsEok?: number;
+  totalLoansEok?: number;
+  nplAmountEok?: number;
+  nplPct?: number;
+  nplCoveragePct?: number;
+  roaPct?: number;
+  roePct?: number;
+}
 
 export interface SubsidiaryProfitRaw {
   name: string;
@@ -101,4 +136,34 @@ export interface ComputedHoldingMetrics {
   rwaStructureShares: Array<SubsidiaryRwaRaw & { sharePct: number }>;
   subsidiaryShares: Array<SubsidiaryProfitRaw & { sharePct: number }>;
   nonBankProfitRatioPct: number;
+}
+
+export interface QuarterComparisonMetrics {
+  quarter: QuarterId;
+  prevQuarter: QuarterId | null;
+  current: QuarterlySnapshot | null;
+  previous: QuarterlySnapshot | null;
+  cet1Pct: number | null;
+  cet1DiffQoQBp: number | null;
+  bisPct: number | null;
+  bisDiffQoQBp: number | null;
+  tier1Pct: number | null;
+  totalRwaEok: number | null;
+  rwaDiffQoQEok: number | null;
+  rwaGrowthQoQPct: number | null;
+  rwaDensityPct: number | null;
+  rwaDensityDiffQoQPp: number | null;
+  netIncomeQuarterEok: number | null;
+  netIncomeQoQPct: number | null;
+  netIncomeCumEok: number | null;
+  roePct: number | null;
+  roeDiffQoQPp: number | null;
+  roaPct: number | null;
+  nplPct: number | null;
+  nplDiffQoQBp: number | null;
+  nplCoveragePct: number | null;
+  totalAssetsEok: number | null;
+  totalLoansEok: number | null;
+  qoqWaterfall: CapitalWaterfallItem[];
+  cet1SeriesUpToQuarter: { quarter: string; cet1Pct: number }[];
 }
