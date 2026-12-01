@@ -40,10 +40,10 @@ def main():
             for line in txt.splitlines():
                 l = line.strip()
                 if re.match(r"^1\s+보통주자본\(CET1\)", l):
-                    nums = find_nums(l[2:])
+                    nums = find_nums(re.sub(r"^1\s+보통주자본\(CET1\)", "", l))
                     if nums: record["cet1CapitalEok"] = round(nums[0])
                 elif re.match(r"^2\s+기본자본\(Tier1\)", l):
-                    nums = find_nums(l[2:])
+                    nums = find_nums(re.sub(r"^2\s+기본자본\(Tier1\)", "", l))
                     if nums: record["tier1CapitalEok"] = round(nums[0])
                 elif re.match(r"^3\s+총자본", l):
                     nums = find_nums(l[2:])

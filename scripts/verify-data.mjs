@@ -25,7 +25,21 @@ for (const id of requiredHoldings) {
         process.exit(1);
       }
     }
+    if (rec.cet1CapitalEok && rec.totalRwaEok && rec.cet1Pct) {
+      const calcCet1 = (rec.cet1CapitalEok / rec.totalRwaEok) * 100;
+      if (Math.abs(calcCet1 - rec.cet1Pct) > 0.05) {
+        console.error(`CET1 ratio mismatch for ${id} ${q}: calc=${calcCet1.toFixed(2)}% vs pub=${rec.cet1Pct}%`);
+        process.exit(1);
+      }
+    }
+    if (rec.tier1CapitalEok && rec.totalRwaEok && rec.tier1Pct) {
+      const calcT1 = (rec.tier1CapitalEok / rec.totalRwaEok) * 100;
+      if (Math.abs(calcT1 - rec.tier1Pct) > 0.05) {
+        console.error(`Tier1 ratio mismatch for ${id} ${q}: calc=${calcT1.toFixed(2)}% vs pub=${rec.tier1Pct}%`);
+        process.exit(1);
+      }
+    }
   }
 }
 
-console.log(`Verified 5 holdings and ${checkedQuarters} quarterly snapshots.`);
+console.log(`Verified 5 holdings and ${checkedQuarters} quarterly snapshots (RWA + CET1/Tier1 ratio checks passed).`);
