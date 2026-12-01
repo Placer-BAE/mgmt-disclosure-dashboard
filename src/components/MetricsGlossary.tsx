@@ -51,41 +51,41 @@ const GLOSSARY_ROWS: GlossaryRow[] = [
 ];
 
 export function MetricsGlossary() {
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <section className="rounded-xl border border-gray-200 bg-white overflow-hidden">
+    <section className="border-t border-[#E0E3EB] pt-5">
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="w-full flex items-center justify-between px-5 py-4 border-b border-gray-100 hover:bg-gray-50/70 transition-colors cursor-pointer text-left"
+        className="w-full flex items-center justify-between py-1 hover:opacity-80 transition-opacity cursor-pointer text-left"
       >
         <div>
-          <h3 className="text-sm font-semibold text-gray-900">주요 경영공시 지표 설명표</h3>
-          <p className="text-xs text-gray-500 mt-0.5">금융지주회사 경영공시 산식 및 해석 기준</p>
+          <h3 className="text-base font-bold text-[#131722] tracking-tight">주요 경영공시 지표 설명표</h3>
+          <p className="text-xs text-[#6A6D78] mt-0.5">금융지주회사 경영공시 산식 및 해석 기준</p>
         </div>
-        <span className="inline-flex items-center gap-1 text-xs font-medium text-gray-500">
+        <span className="inline-flex items-center gap-1 text-xs font-medium text-[#6A6D78]">
           {isOpen ? '접기' : '펼치기'}
           {isOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
         </span>
       </button>
 
       {isOpen && (
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto mt-3">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-gray-100 bg-gray-50/70 text-[11px] font-semibold text-gray-500">
-                <th className="py-2.5 px-5 w-48">지표명</th>
-                <th className="py-2.5 px-4 w-72">산출 산식</th>
-                <th className="py-2.5 px-5">설명 및 해석</th>
+              <tr className="border-b border-[#E0E3EB] text-[11px] font-medium text-[#787B86]">
+                <th className="py-2.5 pr-4 w-48">지표명</th>
+                <th className="py-2.5 px-3 w-72">산출 산식</th>
+                <th className="py-2.5 pl-3">설명 및 해석</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100 text-xs">
+            <tbody className="divide-y divide-[#F0F3FA] text-xs">
               {GLOSSARY_ROWS.map((row) => (
-                <tr key={row.term} className="hover:bg-gray-50/50">
-                  <td className="py-3 px-5 font-semibold text-gray-900 whitespace-nowrap">{row.term}</td>
-                  <td className="py-3 px-4 font-medium text-blue-700 tabular-nums">{row.formula}</td>
-                  <td className="py-3 px-5 text-gray-600">{row.meaning}</td>
+                <tr key={row.term} className="hover:bg-[#F8F9FD]">
+                  <td className="py-3 pr-4 font-semibold text-[#131722] whitespace-nowrap">{row.term}</td>
+                  <td className="py-3 px-3 font-medium text-[#2962FF] tabular-nums">{row.formula}</td>
+                  <td className="py-3 pl-3 text-[#6A6D78]">{row.meaning}</td>
                 </tr>
               ))}
             </tbody>

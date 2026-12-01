@@ -1,10 +1,22 @@
 @import "tailwindcss";
 
 @layer base {
+  :root {
+    --tv-ink: #131722;
+    --tv-muted: #6a6d78;
+    --tv-border: #e0e3eb;
+    --tv-surface: #f0f3fa;
+    --tv-surface-soft: #f8f9fd;
+    --tv-green: #089981;
+    --tv-red: #f23645;
+    --tv-blue: #2962ff;
+  }
+
   body {
-    font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Noto Sans KR', 'Trebuchet MS', sans-serif;
     background-color: #ffffff;
-    color: #111827;
+    color: #131722;
+    -webkit-font-smoothing: antialiased;
   }
 }
 

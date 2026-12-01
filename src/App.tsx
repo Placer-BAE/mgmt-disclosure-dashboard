@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Building2, Calendar, Search } from 'lucide-react';
+import { Calendar, Search } from 'lucide-react';
 import { Cet1DetailModal } from './components/Cet1DetailModal';
 import { HorizontalBarList } from './components/HorizontalBarList';
 import { MetricsGlossary } from './components/MetricsGlossary';
 import { PeerComparisonTable } from './components/PeerComparisonTable';
 import { SparklineCard } from './components/SparklineCard';
+import { TrendAreaChart } from './components/TrendAreaChart';
 import { WaterfallChart } from './components/WaterfallChart';
 import { HOLDINGS_RAW } from './data/holdingsRaw';
 import { fetchHoldingDisclosures } from './services/disclosureApi';
@@ -90,7 +91,6 @@ export function App() {
     setCet1DetailIdx(null);
   };
 
-  // 선택 분기의 리스크별 RWA (해당 분기 데이터 우선, 미제공 시 최신 상세 데이터)
   const rwaCreditEok = qoq.current?.creditRwaEok ?? (selectedQuarter === '2026-2Q' ? raw.rwaByRisk.creditEok : null);
   const rwaOpEok = qoq.current?.operationalRwaEok ?? (selectedQuarter === '2026-2Q' ? raw.rwaByRisk.operationalEok : null);
   const rwaMktEok = qoq.current?.marketRwaEok ?? (selectedQuarter === '2026-2Q' ? raw.rwaByRisk.marketEok : null);
@@ -103,61 +103,52 @@ export function App() {
             name: '신용리스크 RWA',
             valueLabel: formatEok(rwaCreditEok),
             sharePct: Math.round((rwaCreditEok / rwaTotalForShare) * 1000) / 10,
-            color: '#2563EB',
+            color: '#2962FF',
           },
           {
             name: '운영리스크 RWA',
             valueLabel: formatEok(rwaOpEok),
             sharePct: Math.round((rwaOpEok / rwaTotalForShare) * 1000) / 10,
-            color: '#F59E0B',
+            color: '#131722',
           },
           {
             name: '시장리스크 RWA',
             valueLabel: formatEok(rwaMktEok),
             sharePct: Math.round((rwaMktEok / rwaTotalForShare) * 1000) / 10,
-            color: '#10B981',
+            color: '#089981',
           },
         ]
       : [];
 
   return (
-    <div className="min-h-screen bg-white text-gray-900">
-      {/* 1단: 최상단 글로벌 네비게이션 */}
-      <header className="border-b border-gray-200 bg-white sticky top-0 z-30">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-8">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white">
-                <Building2 className="h-4 w-4" />
-              </div>
-              <span className="text-base font-bold tracking-tight text-gray-900 whitespace-nowrap">금융지주 경영공시</span>
-            </div>
+    <div className="min-h-screen bg-white text-[#131722]">
+      {/* TradingView-style minimal flat top bar */}
+      <header className="border-b border-[#E0E3EB] bg-white sticky top-0 z-30">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-8 h-14 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-6">
+            <span className="text-[17px] font-extrabold tracking-tight text-[#131722] whitespace-nowrap">
+              금융지주 경영공시
+            </span>
 
-            <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-gray-600">
-              {TABS.map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => handleSelectTab(tab.id)}
-                  className={`py-4 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
-                    activeTab === tab.id
-                      ? 'border-blue-600 text-blue-600 font-semibold'
-                      : 'border-transparent hover:text-gray-900'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </nav>
+            <div className="relative hidden md:block w-64">
+              <Search className="h-3.5 w-3.5 text-[#787B86] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="금융지주 · 자회사 검색"
+                className="w-full rounded-full bg-[#F0F3FA] pl-9 pr-4 py-1.5 text-xs text-[#131722] placeholder:text-[#787B86] focus:outline-none focus:ring-1 focus:ring-[#131722]"
+              />
+            </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <label className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-medium text-gray-700 hover:border-gray-300">
-              <Calendar className="h-3.5 w-3.5 text-blue-600" />
+          <div className="flex items-center gap-2.5">
+            <label className="inline-flex items-center gap-1.5 rounded-full bg-[#F0F3FA] px-3.5 py-1.5 text-xs font-medium text-[#131722] hover:bg-[#E0E3EB]/70 transition-colors">
+              <Calendar className="h-3.5 w-3.5 text-[#6A6D78]" />
               <select
                 value={selectedQuarter}
                 onChange={(e) => handleSelectQuarter(e.target.value as QuarterId)}
-                className="bg-transparent text-xs font-semibold text-gray-800 focus:outline-none cursor-pointer"
+                className="bg-transparent text-xs font-semibold text-[#131722] focus:outline-none cursor-pointer"
                 aria-label="기준 분기 선택"
               >
                 {QUARTER_OPTIONS.map((q) => (
@@ -167,81 +158,64 @@ export function App() {
                 ))}
               </select>
             </label>
-            <span className="hidden sm:inline-flex rounded-full bg-blue-600 px-3.5 py-1 text-xs font-semibold text-white whitespace-nowrap">
-              바젤Ⅲ 연결
-            </span>
           </div>
         </div>
+      </header>
 
-        {/* 2단: 서브 네비게이션 + 검색바 */}
-        <div className="border-t border-gray-100 bg-gray-50/50">
-          <div className="mx-auto max-w-[1320px] px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2 overflow-x-auto">
-              <span className="shrink-0 rounded-full bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white">
-                5대 금융지주
-              </span>
-              <div className="h-4 w-px bg-gray-200 mx-1" />
-              {computedList.map(({ raw: item }) => {
-                const isActive = item.id === raw.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => handleSelectHolding(item.id)}
-                    className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
-                      isActive
-                        ? 'text-blue-600 bg-blue-50 font-semibold'
-                        : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
-                    }`}
-                  >
-                    {item.name}
-                  </button>
-                );
-              })}
-            </div>
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-8 py-8 space-y-10">
+        {/* Editorial Hero Title + TradingView Pill Navigation */}
+        <section className="space-y-4">
+          <div className="text-xs font-medium text-[#787B86]">
+            경영공시 <span className="mx-1">/</span> 5대 금융지주 <span className="mx-1">/</span> {QUARTER_LABELS[selectedQuarter]}
+          </div>
 
-            <div className="relative w-full sm:w-64">
-              <Search className="h-3.5 w-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h1 className="text-[32px] sm:text-[36px] font-bold tracking-tight text-[#131722] leading-tight">
+              국내 금융지주 경영공시
+            </h1>
+            <div className="relative md:hidden w-full">
+              <Search className="h-3.5 w-3.5 text-[#787B86] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="금융지주 · 자회사 검색"
-                className="w-full rounded-full border border-gray-200 bg-white pl-8 pr-3.5 py-1.5 text-xs text-gray-800 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none"
+                className="w-full rounded-full bg-[#F0F3FA] pl-9 pr-4 py-2 text-xs text-[#131722] placeholder:text-[#787B86] focus:outline-none"
               />
             </div>
           </div>
-        </div>
-      </header>
 
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-6 py-6 space-y-6">
-        {/* 모바일 탭 선택 */}
-        <div className="flex md:hidden items-center gap-1.5 overflow-x-auto pb-1 border-b border-gray-100">
-          {TABS.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => handleSelectTab(tab.id)}
-              className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer ${
-                activeTab === tab.id ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-600'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
+          <nav className="flex items-center gap-1.5 overflow-x-auto pb-1">
+            {TABS.map((tab) => {
+              const active = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => handleSelectTab(tab.id)}
+                  className={`shrink-0 rounded-full px-4 py-1.5 text-[13px] font-semibold transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-[#131722] text-white'
+                      : 'text-[#131722] hover:bg-[#F0F3FA]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </nav>
+        </section>
 
-        {/* 인덱스 카드 스트립 */}
-        <section>
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h2 className="text-base font-bold text-gray-900">
-              보통주자본비율(CET1) 추이 · {QUARTER_LABELS[selectedQuarter]}
-            </h2>
-            <span className="text-xs text-gray-400">
-              {qoq.prevQuarter ? `직전 분기(${qoq.prevQuarter}) 대비 변동폭 표시` : '최초 기준 분기'}
+        {/* Major Holding Ticker Strip + Main TradingView Trend Chart */}
+        <section className="space-y-4">
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 className="text-xl font-bold text-[#131722] tracking-tight">주요 금융지주 CET1 추이</h2>
+            <span className="text-xs text-[#787B86]">
+              {qoq.prevQuarter ? `${qoq.prevQuarter} 대비 변동(QoQ)` : '최초 기준 분기'}
             </span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
             {filteredList.map((item) => (
               <SparklineCard
                 key={`${item.raw.id}-${selectedQuarter}`}
@@ -252,59 +226,21 @@ export function App() {
               />
             ))}
           </div>
+
+          <TrendAreaChart
+            raw={raw}
+            selectedQuarter={selectedQuarter}
+            onSelectQuarter={handleSelectQuarter}
+          />
         </section>
 
-        {/* 선택 지주사 헤더 */}
-        <section className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-200 bg-gray-50/50 px-5 py-3.5">
-          <div className="flex items-center gap-3">
-            <span
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
-              style={{ backgroundColor: raw.brandColor }}
-            >
-              {raw.ticker}
-            </span>
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-base font-bold text-gray-900">{raw.name}</h1>
-                <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700">
-                  {selectedQuarter} · CET1 {qoq.cet1Pct !== null ? `${qoq.cet1Pct.toFixed(2)}%` : '미제공'}
-                </span>
-                {qoq.cet1DiffQoQBp !== null && (
-                  <span
-                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold tabular-nums ${
-                      qoq.cet1DiffQoQBp >= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'
-                    }`}
-                  >
-                    QoQ {formatSignedBp(qoq.cet1DiffQoQBp)}
-                  </span>
-                )}
-              </div>
-              <p className="text-xs text-gray-500 mt-0.5">
-                {QUARTER_LABELS[selectedQuarter]} 경영공시 기준
-                {qoq.totalAssetsEok ? ` · 연결총자산 ${formatEok(qoq.totalAssetsEok)} 원` : ''}
-              </p>
-            </div>
-          </div>
-
-          <div className="text-right text-xs text-gray-500 tabular-nums">
-            <div>
-              총 위험가중자산 {qoq.totalRwaEok ? `${formatEok(qoq.totalRwaEok)} 원` : '미제공'}
-            </div>
-            <div className="text-[11px] text-gray-400 mt-0.5">
-              {qoq.rwaDiffQoQEok !== null
-                ? `전분기 대비 ${qoq.rwaDiffQoQEok >= 0 ? '+' : ''}${formatEok(qoq.rwaDiffQoQEok)} 원 (${qoq.rwaGrowthQoQPct! > 0 ? '+' : ''}${qoq.rwaGrowthQoQPct}%)`
-                : raw.capitalNotes.highlight}
-            </div>
-          </div>
-        </section>
-
-        {/* 메인 콘텐츠 */}
-        <main key={`${raw.id}-${selectedQuarter}-${activeTab}`} className="space-y-6">
+        {/* Tab Content */}
+        <main key={`${raw.id}-${selectedQuarter}-${activeTab}`} className="space-y-10">
           {activeTab === 'overview' && (
             <>
-              {/* 핵심 KPI 4종 (그룹 규모 및 수익성 요약) */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
-                <KpiCard
+              {/* Hairline-divided clean metric strip */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:divide-x md:divide-[#E0E3EB] py-2 border-b border-[#E0E3EB]">
+                <MetricItem
                   label="지배주주 연결순이익"
                   value={qoq.netIncomeCumEok !== null ? formatEok(qoq.netIncomeCumEok) : '미제공'}
                   sub={
@@ -318,7 +254,7 @@ export function App() {
                   }
                   positive={qoq.netIncomeCumEok !== null ? qoq.netIncomeCumEok >= 0 : undefined}
                 />
-                <KpiCard
+                <MetricItem
                   label="연결 총자산"
                   value={qoq.totalAssetsEok !== null ? formatEok(qoq.totalAssetsEok) : '미제공'}
                   sub={
@@ -327,7 +263,7 @@ export function App() {
                       : '연결재무상태표 기준'
                   }
                 />
-                <KpiCard
+                <MetricItem
                   label="연결 총여신"
                   value={qoq.totalLoansEok !== null ? formatEok(qoq.totalLoansEok) : '미제공'}
                   sub={
@@ -336,7 +272,7 @@ export function App() {
                       : '무수익여신 산정대상 기준'
                   }
                 />
-                <KpiCard
+                <MetricItem
                   label="ROE (연환산)"
                   value={qoq.roePct !== null ? `${qoq.roePct.toFixed(2)}%` : '미제공'}
                   sub={
@@ -351,7 +287,7 @@ export function App() {
               </div>
 
               <HorizontalBarList
-                title="주요 자회사 당기순이익"
+                title={`${raw.name} 주요 자회사 당기순이익`}
                 subtitle="2026년 상반기(6월 말) 별도 기준 · 은행·카드·증권·생보·손보·캐피탈 순"
                 badgeText={`비은행 비중 ${metrics.nonBankProfitRatioPct}%`}
                 items={metrics.subsidiaryShares.map((sub) => ({
@@ -369,39 +305,35 @@ export function App() {
 
           {activeTab === 'capital' && (
             <>
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-3.5">
-                <KpiCard
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:divide-x md:divide-[#E0E3EB] py-2 border-b border-[#E0E3EB]">
+                <MetricItem
                   label={`보통주자본 (${selectedQuarter})`}
                   value={qoq.current?.cet1CapitalEok ? formatEok(qoq.current.cet1CapitalEok) : '미제공'}
-                  sub={qoq.cet1Pct !== null ? `비율 ${qoq.cet1Pct.toFixed(2)}%` : '-'}
+                  sub={qoq.cet1Pct !== null ? `CET1 비율 ${qoq.cet1Pct.toFixed(2)}%` : '-'}
                   positive
                 />
-                <KpiCard
+                <MetricItem
                   label="기본자본 (Tier 1)"
                   value={qoq.current?.tier1CapitalEok ? formatEok(qoq.current.tier1CapitalEok) : '미제공'}
-                  sub={qoq.tier1Pct !== null ? `비율 ${qoq.tier1Pct.toFixed(2)}%` : '-'}
+                  sub={qoq.tier1Pct !== null ? `기본자본비율 ${qoq.tier1Pct.toFixed(2)}%` : '-'}
                 />
-                <KpiCard
+                <MetricItem
                   label="총자본 (BIS)"
                   value={qoq.current?.bisCapitalEok ? formatEok(qoq.current.bisCapitalEok) : '미제공'}
-                  sub={qoq.bisPct !== null ? `비율 ${qoq.bisPct.toFixed(2)}%` : '-'}
+                  sub={qoq.bisPct !== null ? `총자본비율 ${qoq.bisPct.toFixed(2)}%` : '-'}
                 />
-                <KpiCard
+                <MetricItem
                   label="바젤Ⅲ 레버리지비율"
                   value={
                     qoq.current?.leverageRatioPct !== undefined && qoq.current?.leverageRatioPct !== null
                       ? `${qoq.current.leverageRatioPct.toFixed(2)}%`
                       : '미제공'
                   }
-                  sub={
-                    qoq.rwaDensityPct !== null
-                      ? `RWA 밀도 ${qoq.rwaDensityPct.toFixed(2)}%`
-                      : '-'
-                  }
+                  sub={qoq.rwaDensityPct !== null ? `RWA 밀도 ${qoq.rwaDensityPct.toFixed(2)}%` : '-'}
                 />
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
                 <WaterfallChart
                   title="전분기 대비 CET1 브리지"
                   subtitle={qoq.prevQuarter ? `${qoq.prevQuarter} → ${selectedQuarter} 변동` : '최초 분기'}
@@ -416,14 +348,16 @@ export function App() {
                     items={riskBarItems}
                   />
                 ) : (
-                  <div className="rounded-xl border border-gray-200 bg-white p-5 flex flex-col justify-center items-center text-center">
-                    <h3 className="text-sm font-semibold text-gray-900">리스크 유형별 RWA ({selectedQuarter})</h3>
-                    <p className="text-xs text-gray-400 mt-1.5">해당 분기 리스크별 세부 RWA가 추출되지 않았습니다.</p>
-                  </div>
+                  <section className="py-1 flex flex-col justify-center">
+                    <div className="pb-3 border-b border-[#E0E3EB]">
+                      <h3 className="text-base font-bold text-[#131722]">리스크 유형별 RWA ({selectedQuarter})</h3>
+                    </div>
+                    <p className="text-xs text-[#787B86] mt-6">해당 분기 리스크별 세부 RWA가 추출되지 않았습니다.</p>
+                  </section>
                 )}
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
                 <HorizontalBarList
                   title="신용 RWA 차주·포트폴리오별 분해 (2026년 6월말 기준)"
                   subtitle={`신용 RWA 합계 ${formatEok(raw.rwaByRisk.creditEok)} 원`}
@@ -452,8 +386,8 @@ export function App() {
 
           {activeTab === 'profitability' && (
             <>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
-                <KpiCard
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:divide-x md:divide-[#E0E3EB] py-2 border-b border-[#E0E3EB]">
+                <MetricItem
                   label="지배주주 연결순이익"
                   value={qoq.netIncomeCumEok !== null ? formatEok(qoq.netIncomeCumEok) : '미제공'}
                   sub={
@@ -467,7 +401,7 @@ export function App() {
                   }
                   positive
                 />
-                <KpiCard
+                <MetricItem
                   label="자기자본순이익률 (ROE)"
                   value={qoq.roePct !== null ? `${qoq.roePct.toFixed(2)}%` : '미제공'}
                   sub={
@@ -477,12 +411,12 @@ export function App() {
                   }
                   positive={qoq.roeDiffQoQPp !== null ? qoq.roeDiffQoQPp >= 0 : undefined}
                 />
-                <KpiCard
+                <MetricItem
                   label="총자산순이익률 (ROA)"
                   value={qoq.roaPct !== null ? `${qoq.roaPct.toFixed(2)}%` : '미제공'}
                   sub="연환산 기준"
                 />
-                <KpiCard
+                <MetricItem
                   label="비은행 이익 기여도 (상반기)"
                   value={`${metrics.nonBankProfitRatioPct.toFixed(1)}%`}
                   sub="주요 흑자 자회사 별도 합산 기준"
@@ -491,7 +425,7 @@ export function App() {
 
               <HorizontalBarList
                 title={`${raw.name} 자회사별 당기순이익 (2026년 상반기 기준)`}
-                subtitle="2026년 상반기 별도 기준 경영공시 실적"
+                subtitle="2026년 상반기 별도 기준 · 은행·카드·증권·생보·손보·캐피탈 순"
                 badgeText={`지배순익 ${formatEok(raw.netIncomeAttrEok)}`}
                 items={metrics.subsidiaryShares.map((sub) => ({
                   name: sub.name,
@@ -506,13 +440,13 @@ export function App() {
 
           {activeTab === 'assetQuality' && (
             <>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
-                <KpiCard
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:divide-x md:divide-[#E0E3EB] py-2 border-b border-[#E0E3EB]">
+                <MetricItem
                   label={`연결 총자산 (${selectedQuarter})`}
                   value={qoq.totalAssetsEok !== null ? formatEok(qoq.totalAssetsEok) : '미제공'}
                   sub={qoq.totalLoansEok ? `총여신 ${formatEok(qoq.totalLoansEok)}` : '-'}
                 />
-                <KpiCard
+                <MetricItem
                   label="고정이하여신비율 (NPL)"
                   value={qoq.nplPct !== null ? `${qoq.nplPct.toFixed(2)}%` : '미제공'}
                   sub={
@@ -522,13 +456,13 @@ export function App() {
                   }
                   positive={qoq.nplDiffQoQBp !== null ? qoq.nplDiffQoQBp <= 0 : undefined}
                 />
-                <KpiCard
+                <MetricItem
                   label="대손충당금 적립률"
                   value={qoq.nplCoveragePct !== null ? `${qoq.nplCoveragePct.toFixed(2)}%` : '미제공'}
                   sub={qoq.current?.nplAmountEok ? `NPL ${formatEok(qoq.current.nplAmountEok)}` : '-'}
                   positive={qoq.nplCoveragePct !== null ? qoq.nplCoveragePct >= 100 : undefined}
                 />
-                <KpiCard
+                <MetricItem
                   label="RWA 밀도"
                   value={qoq.rwaDensityPct !== null ? `${qoq.rwaDensityPct.toFixed(2)}%` : '미제공'}
                   sub={
@@ -550,8 +484,8 @@ export function App() {
 
         <MetricsGlossary />
 
-        <footer className="pt-4 pb-8 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-400">
-          <span>출처: 각 금융지주회사 분기별 경영공시 보고서 (2025.1Q ~ 2026.3Q)</span>
+        <footer className="pt-4 pb-8 border-t border-[#E0E3EB] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#787B86]">
+          <span>출처: 각 금융지주회사 분기별 경영공시 및 DART 정기보고서 (2025.1Q ~ 2026.3Q)</span>
           <span>단위: 원, 억원, 조원, %, bp</span>
         </footer>
       </div>
@@ -569,21 +503,21 @@ export function App() {
   );
 }
 
-interface KpiCardProps {
+interface MetricItemProps {
   label: string;
   value: string;
   sub: string;
   positive?: boolean;
 }
 
-function KpiCard({ label, value, sub, positive }: KpiCardProps) {
+function MetricItem({ label, value, sub, positive }: MetricItemProps) {
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-4">
-      <div className="text-xs font-medium text-gray-500">{label}</div>
-      <div className="mt-1.5 text-lg font-bold tabular-nums text-gray-900">{value}</div>
+    <div className="px-0 md:px-5 first:md:pl-0 last:md:pr-0">
+      <div className="text-xs font-medium text-[#6A6D78]">{label}</div>
+      <div className="mt-1.5 text-[22px] font-bold tabular-nums text-[#131722] tracking-tight">{value}</div>
       <div
-        className={`mt-1 text-[11px] font-medium tabular-nums ${
-          positive === true ? 'text-emerald-600' : positive === false ? 'text-rose-600' : 'text-gray-400'
+        className={`mt-1 text-xs font-medium tabular-nums ${
+          positive === true ? 'text-[#089981]' : positive === false ? 'text-[#F23645]' : 'text-[#787B86]'
         }`}
       >
         {sub}
