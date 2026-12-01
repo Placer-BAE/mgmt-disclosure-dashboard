@@ -306,16 +306,18 @@ export function App() {
               {/* 핵심 KPI 6종 (전분기 대비 QoQ 중심) */}
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
                 <KpiCard
-                  label={`${selectedQuarter.slice(2)} 단독 순이익`}
-                  value={qoq.netIncomeQuarterEok !== null ? formatEok(qoq.netIncomeQuarterEok) : '미제공'}
+                  label="지배주주 연결순이익"
+                  value={qoq.netIncomeCumEok !== null ? formatEok(qoq.netIncomeCumEok) : '미제공'}
                   sub={
-                    qoq.netIncomeQoQPct !== null
-                      ? `전분기 대비 ${qoq.netIncomeQoQPct >= 0 ? '+' : ''}${qoq.netIncomeQoQPct}%`
-                      : qoq.netIncomeCumEok !== null
-                        ? `누적 ${formatEok(qoq.netIncomeCumEok)}`
-                        : '공시 미제공'
+                    selectedQuarter.endsWith('-1Q')
+                      ? qoq.current?.netIncomeTotalCumEok
+                        ? `연결 총순익 ${formatEok(qoq.current.netIncomeTotalCumEok)}`
+                        : '1분기 연결 누적'
+                      : qoq.netIncomeQuarterEok !== null
+                        ? `당분기 연결 순증 +${formatEok(qoq.netIncomeQuarterEok)}`
+                        : '공시 기준 누적'
                   }
-                  positive={qoq.netIncomeQoQPct !== null ? qoq.netIncomeQoQPct >= 0 : undefined}
+                  positive={qoq.netIncomeCumEok !== null ? qoq.netIncomeCumEok >= 0 : undefined}
                 />
                 <KpiCard
                   label="보통주자본비율 (CET1)"
@@ -489,12 +491,16 @@ export function App() {
             <>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
                 <KpiCard
-                  label={`${selectedQuarter} 단독 순이익`}
-                  value={qoq.netIncomeQuarterEok !== null ? formatEok(qoq.netIncomeQuarterEok) : '미제공'}
+                  label="지배주주 연결순이익"
+                  value={qoq.netIncomeCumEok !== null ? formatEok(qoq.netIncomeCumEok) : '미제공'}
                   sub={
-                    qoq.netIncomeCumEok !== null
-                      ? `연간 누적 ${formatEok(qoq.netIncomeCumEok)}`
-                      : '공시 미제공'
+                    selectedQuarter.endsWith('-1Q')
+                      ? qoq.current?.netIncomeTotalCumEok
+                        ? `연결 총순익 ${formatEok(qoq.current.netIncomeTotalCumEok)}`
+                        : '1분기 연결 기준'
+                      : qoq.netIncomeQuarterEok !== null
+                        ? `당분기 연결 순증 +${formatEok(qoq.netIncomeQuarterEok)}`
+                        : '그룹 연결 누적'
                   }
                   positive
                 />

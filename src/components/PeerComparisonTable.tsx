@@ -33,7 +33,7 @@ export function PeerComparisonTable({ rows, selectedId, onSelect }: PeerComparis
           <thead>
             <tr className="border-b border-gray-100 bg-gray-50/70 text-[11px] font-semibold text-gray-500">
               <th className="py-3 px-5">금융지주</th>
-              <th className="py-3 px-4 text-right">분기 순이익 (QoQ)</th>
+              <th className="py-3 px-4 text-right">연결 순이익 (지배주주)</th>
               <th className="py-3 px-4 text-right">CET1 비율 (QoQ)</th>
               <th className="py-3 px-4 text-right">총자본(BIS)</th>
               <th className="py-3 px-4 text-right">총 RWA (QoQ)</th>
@@ -71,16 +71,11 @@ export function PeerComparisonTable({ rows, selectedId, onSelect }: PeerComparis
                   </td>
                   <td className="py-3.5 px-4 text-right tabular-nums whitespace-nowrap">
                     <div className="font-medium text-gray-900">
-                      {qoq.netIncomeQuarterEok !== null ? formatEok(qoq.netIncomeQuarterEok) : '-'}
+                      {qoq.netIncomeCumEok !== null ? formatEok(qoq.netIncomeCumEok) : '-'}
                     </div>
-                    {qoq.netIncomeQoQPct !== null && (
-                      <div
-                        className={`text-[10.5px] font-medium ${
-                          qoq.netIncomeQoQPct >= 0 ? 'text-emerald-600' : 'text-rose-600'
-                        }`}
-                      >
-                        {qoq.netIncomeQoQPct >= 0 ? '▲' : '▼'} {qoq.netIncomeQoQPct > 0 ? '+' : ''}
-                        {qoq.netIncomeQoQPct}%
+                    {!qoq.quarter.endsWith('-1Q') && qoq.netIncomeQuarterEok !== null && (
+                      <div className="text-[10.5px] font-medium text-emerald-600">
+                        당분기 +{formatEok(qoq.netIncomeQuarterEok)}
                       </div>
                     )}
                   </td>
