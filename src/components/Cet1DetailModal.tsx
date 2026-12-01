@@ -62,14 +62,32 @@ export function Cet1DetailModal({ raw, qoq, initialIndex, onClose }: Cet1DetailM
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onClose]);
 
+  const currCap = qoq.current?.cet1CapitalEok ?? 0;
+  const prevCap = qoq.previous?.cet1CapitalEok ?? 0;
+  const capDiff = currCap - prevCap;
+  const currRwa = qoq.totalRwaEok ?? 0;
+  const prevRwa = qoq.previous?.totalRwaEok ?? 0;
+  const rwaDiff = currRwa - prevRwa;
+
   let running = items[0]?.valuePct ?? 0;
   const bridgeRows = items.map((item, idx) => {
+    let amountLabel = '-';
+    if (idx === 0) {
+      amountLabel = `자본 ${formatEok(prevCap)} · RWA ${formatEok(prevRwa)}`;
+    } else if (item.type === 'base') {
+      amountLabel = `자본 ${formatEok(currCap)} · RWA ${formatEok(currRwa)}`;
+    } else if (item.label.includes('보통주자본')) {
+      amountLabel = `자본 ${capDiff >= 0 ? '+' : ''}${formatEok(capDiff)}`;
+    } else {
+      amountLabel = `RWA ${rwaDiff >= 0 ? '+' : ''}${formatEok(rwaDiff)}`;
+    }
+
     if (item.type === 'base') {
       if (idx === 0) running = item.valuePct;
-      return { ...item, cumulativePct: item.valuePct };
+      return { ...item, amountLabel, cumulativePct: item.valuePct };
     }
     running = Math.round((running + item.valuePct) * 100) / 100;
-    return { ...item, cumulativePct: running };
+    return { ...item, amountLabel, cumulativePct: running };
   });
 
   const activeItem = items[activeIdx] ?? items[0];
@@ -185,7 +203,8 @@ export function Cet1DetailModal({ raw, qoq, initialIndex, onClose }: Cet1DetailM
                   <thead>
                     <tr className="border-b border-gray-100 bg-gray-50 text-[11px] font-semibold text-gray-500">
                       <th className="py-2.5 px-4">구분</th>
-                      <th className="py-2.5 px-4 text-right">변동폭</th>
+                      <th className="py-2.5 px-4 text-right">금액 · 변동액</th>
+                      <th className="py-2.5 px-4 text-right">비율 변동폭</th>
                       <th className="py-2.5 px-4 text-right">누적 CET1 비율</th>
                     </tr>
                   </thead>
@@ -198,9 +217,12 @@ export function Cet1DetailModal({ raw, qoq, initialIndex, onClose }: Cet1DetailM
                           idx === activeIdx ? 'bg-blue-50/70' : 'hover:bg-gray-50'
                         }`}
                       >
-                        <td className="py-2.5 px-4 font-medium text-gray-900">{row.label}</td>
+                        <td className="py-2.5 px-4 font-medium text-gray-900 whitespace-nowrap">{row.label}</td>
+                        <td className="py-2.5 px-4 text-right tabular-nums text-gray-700 whitespace-nowrap">
+                          {row.amountLabel}
+                        </td>
                         <td
-                          className={`py-2.5 px-4 text-right tabular-nums font-semibold ${
+                          className={`py-2.5 px-4 text-right tabular-nums font-semibold whitespace-nowrap ${
                             row.type === 'base'
                               ? 'text-blue-600'
                               : row.type === 'inc'
@@ -212,7 +234,7 @@ export function Cet1DetailModal({ raw, qoq, initialIndex, onClose }: Cet1DetailM
                             ? `${row.valuePct.toFixed(2)}%`
                             : `${row.valuePct > 0 ? '+' : ''}${row.valuePct.toFixed(2)}%p`}
                         </td>
-                        <td className="py-2.5 px-4 text-right tabular-nums font-semibold text-gray-800">
+                        <td className="py-2.5 px-4 text-right tabular-nums font-semibold text-gray-800 whitespace-nowrap">
                           {row.cumulativePct.toFixed(2)}%
                         </td>
                       </tr>
