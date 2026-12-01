@@ -13,7 +13,6 @@ import {
   computeHoldingMetrics,
   computeQuarterComparison,
   formatEok,
-  formatJo,
   formatSignedBp,
   QUARTER_LABELS,
   QUARTER_ORDER,
@@ -303,8 +302,8 @@ export function App() {
         <main key={`${raw.id}-${selectedQuarter}-${activeTab}`} className="space-y-6">
           {activeTab === 'overview' && (
             <>
-              {/* 핵심 KPI 6종 (전분기 대비 QoQ 중심) */}
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
+              {/* 핵심 KPI 4종 (그룹 규모 및 수익성 요약) */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
                 <KpiCard
                   label="지배주주 연결순이익"
                   value={qoq.netIncomeCumEok !== null ? formatEok(qoq.netIncomeCumEok) : '미제공'}
@@ -312,7 +311,7 @@ export function App() {
                     selectedQuarter.endsWith('-1Q')
                       ? qoq.current?.netIncomeTotalCumEok
                         ? `연결 총순익 ${formatEok(qoq.current.netIncomeTotalCumEok)}`
-                        : '1분기 연결 누적'
+                        : '1분기 연결 기준'
                       : qoq.netIncomeQuarterEok !== null
                         ? `당분기 연결 순증 +${formatEok(qoq.netIncomeQuarterEok)}`
                         : '공시 기준 누적'
@@ -320,22 +319,21 @@ export function App() {
                   positive={qoq.netIncomeCumEok !== null ? qoq.netIncomeCumEok >= 0 : undefined}
                 />
                 <KpiCard
-                  label="보통주자본비율 (CET1)"
-                  value={qoq.cet1Pct !== null ? `${qoq.cet1Pct.toFixed(2)}%` : '미제공'}
+                  label="연결 총자산"
+                  value={qoq.totalAssetsEok !== null ? formatEok(qoq.totalAssetsEok) : '미제공'}
                   sub={
-                    qoq.cet1DiffQoQBp !== null
-                      ? `전분기 대비 ${formatSignedBp(qoq.cet1DiffQoQBp)}`
-                      : '전분기 비교없음'
+                    qoq.totalAssetsEok !== null && qoq.previous?.totalAssetsEok
+                      ? `전분기 대비 ${qoq.totalAssetsEok - qoq.previous.totalAssetsEok >= 0 ? '+' : ''}${formatEok(qoq.totalAssetsEok - qoq.previous.totalAssetsEok)}`
+                      : '연결재무상태표 기준'
                   }
-                  positive={qoq.cet1DiffQoQBp !== null ? qoq.cet1DiffQoQBp >= 0 : undefined}
                 />
                 <KpiCard
-                  label="총 위험가중자산 (RWA)"
-                  value={qoq.totalRwaEok !== null ? formatJo(qoq.totalRwaEok, 1) : '미제공'}
+                  label="연결 총여신"
+                  value={qoq.totalLoansEok !== null ? formatEok(qoq.totalLoansEok) : '미제공'}
                   sub={
-                    qoq.rwaGrowthQoQPct !== null
-                      ? `QoQ ${qoq.rwaGrowthQoQPct > 0 ? '+' : ''}${qoq.rwaGrowthQoQPct.toFixed(2)}%`
-                      : '전분기 비교없음'
+                    qoq.totalLoansEok !== null && qoq.totalAssetsEok
+                      ? `총자산 대비 ${((qoq.totalLoansEok / qoq.totalAssetsEok) * 100).toFixed(1)}%`
+                      : '무수익여신 산정대상 기준'
                   }
                 />
                 <KpiCard
@@ -350,70 +348,20 @@ export function App() {
                   }
                   positive={qoq.roeDiffQoQPp !== null ? qoq.roeDiffQoQPp >= 0 : undefined}
                 />
-                <KpiCard
-                  label="고정이하여신비율 (NPL)"
-                  value={qoq.nplPct !== null ? `${qoq.nplPct.toFixed(2)}%` : '미제공'}
-                  sub={
-                    qoq.nplDiffQoQBp !== null
-                      ? `전분기 대비 ${formatSignedBp(qoq.nplDiffQoQBp)}`
-                      : qoq.nplCoveragePct !== null
-                        ? `적립률 ${qoq.nplCoveragePct.toFixed(1)}%`
-                        : '공시 미제공'
-                  }
-                  positive={qoq.nplDiffQoQBp !== null ? qoq.nplDiffQoQBp <= 0 : undefined}
-                />
-                <KpiCard
-                  label="총자본비율 (BIS)"
-                  value={qoq.bisPct !== null ? `${qoq.bisPct.toFixed(2)}%` : '미제공'}
-                  sub={
-                    qoq.bisDiffQoQBp !== null
-                      ? `QoQ ${formatSignedBp(qoq.bisDiffQoQBp)} · Tier1 ${qoq.tier1Pct?.toFixed(2) ?? '-'}%`
-                      : `기본자본 ${qoq.tier1Pct?.toFixed(2) ?? '-'}%`
-                  }
-                  positive={qoq.bisDiffQoQBp !== null ? qoq.bisDiffQoQBp >= 0 : undefined}
-                />
               </div>
 
-              {/* 자본변동 + RWA 분해 + 자회사 순익 */}
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-                <WaterfallChart
-                  title="전분기 대비 CET1 변동 요인"
-                  subtitle={
-                    qoq.prevQuarter
-                      ? `${qoq.prevQuarter} → ${selectedQuarter} 보통주자본·RWA 기여도 (%p)`
-                      : '전분기 비교 기준 없음'
-                  }
-                  items={qoq.qoqWaterfall}
-                  onOpenDetail={(idx) => setCet1DetailIdx(idx ?? 0)}
-                />
-
-                {riskBarItems.length > 0 ? (
-                  <HorizontalBarList
-                    title={`리스크 유형별 RWA (${selectedQuarter})`}
-                    subtitle={`총 RWA ${formatEok(rwaTotalForShare)} 원${qoq.rwaDensityPct ? ` · 밀도 ${qoq.rwaDensityPct.toFixed(2)}%` : ''}`}
-                    badgeText="바젤Ⅲ"
-                    items={riskBarItems}
-                  />
-                ) : (
-                  <div className="rounded-xl border border-gray-200 bg-white p-5 flex flex-col justify-center items-center text-center">
-                    <h3 className="text-sm font-semibold text-gray-900">리스크 유형별 RWA ({selectedQuarter})</h3>
-                    <p className="text-xs text-gray-400 mt-1.5">해당 분기 리스크별 세부 RWA가 추출되지 않았습니다.</p>
-                  </div>
-                )}
-
-                <HorizontalBarList
-                  title="주요 자회사 당기순이익"
-                  subtitle="2026년 상반기(6월 말) 별도 기준 세부 내역"
-                  badgeText={`비은행 비중 ${metrics.nonBankProfitRatioPct}%`}
-                  items={metrics.subsidiaryShares.slice(0, 5).map((sub) => ({
-                    name: sub.name,
-                    detail: sub.note,
-                    valueLabel: formatEok(sub.profitEok),
-                    sharePct: sub.sharePct,
-                    color: sub.color,
-                  }))}
-                />
-              </div>
+              <HorizontalBarList
+                title="주요 자회사 당기순이익"
+                subtitle="2026년 상반기(6월 말) 별도 기준 세부 내역"
+                badgeText={`비은행 비중 ${metrics.nonBankProfitRatioPct}%`}
+                items={metrics.subsidiaryShares.slice(0, 5).map((sub) => ({
+                  name: sub.name,
+                  detail: sub.note,
+                  valueLabel: formatEok(sub.profitEok),
+                  sharePct: sub.sharePct,
+                  color: sub.color,
+                }))}
+              />
 
               <PeerComparisonTable rows={filteredList} selectedId={raw.id} onSelect={handleSelectHolding} />
             </>
@@ -460,6 +408,22 @@ export function App() {
                   items={qoq.qoqWaterfall}
                   onOpenDetail={(idx) => setCet1DetailIdx(idx ?? 0)}
                 />
+                {riskBarItems.length > 0 ? (
+                  <HorizontalBarList
+                    title={`리스크 유형별 RWA (${selectedQuarter})`}
+                    subtitle={`총 RWA ${formatEok(rwaTotalForShare)} 원${qoq.rwaDensityPct ? ` · 밀도 ${qoq.rwaDensityPct.toFixed(2)}%` : ''}`}
+                    badgeText="바젤Ⅲ"
+                    items={riskBarItems}
+                  />
+                ) : (
+                  <div className="rounded-xl border border-gray-200 bg-white p-5 flex flex-col justify-center items-center text-center">
+                    <h3 className="text-sm font-semibold text-gray-900">리스크 유형별 RWA ({selectedQuarter})</h3>
+                    <p className="text-xs text-gray-400 mt-1.5">해당 분기 리스크별 세부 RWA가 추출되지 않았습니다.</p>
+                  </div>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 <HorizontalBarList
                   title="신용 RWA 차주·포트폴리오별 분해 (2026년 6월말 기준)"
                   subtitle={`신용 RWA 합계 ${formatEok(raw.rwaByRisk.creditEok)} 원`}
@@ -471,19 +435,18 @@ export function App() {
                     color: b.color,
                   }))}
                 />
+                <HorizontalBarList
+                  title="은행 vs 비은행·모형별 RWA 구조 (2026년 6월말 기준)"
+                  subtitle={raw.rwaStructure.label}
+                  items={metrics.rwaStructureShares.map((item) => ({
+                    name: item.name,
+                    detail: item.detail,
+                    valueLabel: formatEok(item.amountEok),
+                    sharePct: item.sharePct,
+                    color: item.color,
+                  }))}
+                />
               </div>
-
-              <HorizontalBarList
-                title="은행 vs 비은행·모형별 RWA 구조 (2026년 6월말 기준)"
-                subtitle={raw.rwaStructure.label}
-                items={metrics.rwaStructureShares.map((item) => ({
-                  name: item.name,
-                  detail: item.detail,
-                  valueLabel: formatEok(item.amountEok),
-                  sharePct: item.sharePct,
-                  color: item.color,
-                }))}
-              />
             </>
           )}
 
