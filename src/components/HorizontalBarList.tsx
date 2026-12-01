@@ -22,7 +22,7 @@ export function HorizontalBarList({ title, subtitle, badgeText, items }: Horizon
           {subtitle && <p className="text-xs text-gray-500 mt-0.5">{subtitle}</p>}
         </div>
         {badgeText && (
-          <span className="shrink-0 rounded-full bg-gray-100 px-2.5 py-1 text-[11px] font-medium text-gray-600">
+          <span className="shrink-0 rounded-full bg-gray-100 px-2.5 py-1 text-[11px] font-medium text-gray-600 whitespace-nowrap">
             {badgeText}
           </span>
         )}
@@ -31,14 +31,14 @@ export function HorizontalBarList({ title, subtitle, badgeText, items }: Horizon
       <div className="space-y-3.5">
         {items.map((item) => (
           <div key={item.name}>
-            <div className="flex items-baseline justify-between gap-2 text-xs mb-1.5">
+            <div className="flex items-start justify-between gap-2 text-xs mb-1.5">
               <div className="min-w-0">
-                <span className="font-semibold text-gray-800">{item.name}</span>
-                {item.detail && <span className="ml-1.5 text-[11px] text-gray-400">{item.detail}</span>}
+                <div className="font-semibold text-gray-800">{item.name}</div>
+                {item.detail && <div className="text-[11px] text-gray-400 mt-0.5 leading-snug">{item.detail}</div>}
               </div>
-              <div className="shrink-0 tabular-nums font-semibold text-gray-900">
+              <div className="shrink-0 tabular-nums font-semibold text-gray-900 whitespace-nowrap text-right">
                 {item.valueLabel}
-                <span className="ml-1.5 text-[11px] font-normal text-gray-500">({item.sharePct.toFixed(1)}%)</span>
+                <span className="ml-1 text-[11px] font-normal text-gray-500">({item.sharePct.toFixed(1)}%)</span>
               </div>
             </div>
             <div className="h-2 w-full rounded-full bg-gray-100 overflow-hidden">

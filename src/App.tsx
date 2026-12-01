@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Building2, Search } from 'lucide-react';
+import { Cet1DetailModal } from './components/Cet1DetailModal';
 import { HorizontalBarList } from './components/HorizontalBarList';
 import { MetricsGlossary } from './components/MetricsGlossary';
 import { PeerComparisonTable } from './components/PeerComparisonTable';
@@ -24,6 +25,7 @@ export function App() {
   const [selectedId, setSelectedId] = useState<HoldingId>('KB');
   const [activeTab, setActiveTab] = useState<DashboardTab>('overview');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [cet1DetailIdx, setCet1DetailIdx] = useState<number | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -66,6 +68,12 @@ export function App() {
 
   const handleSelectHolding = (id: HoldingId) => {
     setSelectedId(id);
+    setCet1DetailIdx(null);
+  };
+
+  const handleSelectTab = (tab: DashboardTab) => {
+    setActiveTab(tab);
+    setCet1DetailIdx(null);
   };
 
   return (
@@ -86,7 +94,7 @@ export function App() {
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => setActiveTab(tab.id)}
+                  onClick={() => handleSelectTab(tab.id)}
                   className={`py-4 border-b-2 transition-colors cursor-pointer ${
                     activeTab === tab.id
                       ? 'border-blue-600 text-blue-600 font-semibold'
@@ -157,7 +165,7 @@ export function App() {
             <button
               key={tab.id}
               type="button"
-              onClick={() => setActiveTab(tab.id)}
+              onClick={() => handleSelectTab(tab.id)}
               className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer ${
                 activeTab === tab.id ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-600'
               }`}
@@ -262,6 +270,7 @@ export function App() {
                   title="CET1 비율 변동 요인"
                   subtitle="전년 말 대비 2026년 6월 말 변동 (%p)"
                   items={raw.waterfall}
+                  onOpenDetail={(idx) => setCet1DetailIdx(idx ?? 0)}
                 />
 
                 <HorizontalBarList
@@ -340,6 +349,7 @@ export function App() {
                   title="CET1 비율 브리지"
                   subtitle={raw.capitalNotes.bufferInfo}
                   items={raw.waterfall}
+                  onOpenDetail={(idx) => setCet1DetailIdx(idx ?? 0)}
                 />
                 <HorizontalBarList
                   title="신용 RWA 차주·포트폴리오별 분해"
@@ -480,6 +490,16 @@ export function App() {
           <span>단위: 원, 억원, 조원, %</span>
         </footer>
       </div>
+
+      {cet1DetailIdx !== null && (
+        <Cet1DetailModal
+          key={`${raw.id}-${cet1DetailIdx}`}
+          raw={raw}
+          metrics={metrics}
+          initialIndex={cet1DetailIdx}
+          onClose={() => setCet1DetailIdx(null)}
+        />
+      )}
     </div>
   );
 }

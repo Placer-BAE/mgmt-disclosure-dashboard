@@ -16,7 +16,7 @@ export function SparklineCard({ raw, metrics, isSelected, onSelect }: SparklineC
   const range = maxVal - minVal || 1;
 
   const width = 220;
-  const height = 56;
+  const height = 52;
   const points = series.map((pt, idx) => {
     const x = (idx / Math.max(series.length - 1, 1)) * width;
     const y = height - ((pt.cet1Pct - minVal) / range) * (height - 8) - 4;
@@ -41,39 +41,39 @@ export function SparklineCard({ raw, metrics, isSelected, onSelect }: SparklineC
       }`}
     >
       <div className="flex items-start justify-between gap-2 mb-3">
-        <div className="flex items-center gap-2.5 min-w-0">
+        <div className="flex items-center gap-2 min-w-0">
           <span
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
+            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white"
             style={{ backgroundColor: raw.brandColor }}
           >
             {raw.ticker}
           </span>
           <div className="min-w-0">
-            <div className="text-sm font-semibold text-gray-900 truncate">{raw.shortName}</div>
-            <div className="text-[11px] text-gray-400">CET1 추이 · {raw.disclosureDate.slice(0, 7)}</div>
+            <div className="text-sm font-semibold text-gray-900 whitespace-nowrap">{raw.shortName}</div>
+            <div className="text-[11px] text-gray-400 whitespace-nowrap">CET1 · {raw.disclosureDate.slice(0, 7)}</div>
           </div>
         </div>
 
         <div className="text-right shrink-0">
           <div
-            className={`text-sm font-bold tabular-nums ${
+            className={`text-sm font-bold tabular-nums whitespace-nowrap ${
               isPositive ? 'text-emerald-600' : 'text-rose-600'
             }`}
           >
             {metrics.cet1Pct.toFixed(2)}%
           </div>
           <div
-            className={`text-[11px] font-medium tabular-nums ${
+            className={`text-[11px] font-medium tabular-nums whitespace-nowrap ${
               isPositive ? 'text-emerald-600' : 'text-rose-600'
             }`}
           >
-            {isPositive ? '▲' : '▼'} {formatSignedBp(metrics.cet1DiffQuarterBp)} QoQ
+            {isPositive ? '▲' : '▼'} {formatSignedBp(metrics.cet1DiffQuarterBp)}
           </div>
         </div>
       </div>
 
-      <div className="w-full h-14 overflow-hidden">
-        <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-full preserve-3d" preserveAspectRatio="none">
+      <div className="w-full h-13 overflow-hidden">
+        <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-full" preserveAspectRatio="none">
           <defs>
             <linearGradient id={fillId} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor={strokeColor} stopOpacity="0.22" />
