@@ -39,8 +39,7 @@ export function AssetQualityTable({ rows, selectedId, onSelect }: AssetQualityTa
               <th className="py-2.5 px-3 text-right">고정이하여신 (NPL)</th>
               <th className="py-2.5 px-3 text-right">NPL 비율</th>
               <th className="py-2.5 px-3 text-right">NPL 변동</th>
-              <th className="py-2.5 px-3 text-right">대손충당금 적립률</th>
-              <th className="py-2.5 pl-3 text-right">RWA 밀도 (QoQ)</th>
+              <th className="py-2.5 pl-3 text-right">대손충당금 적립률</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[#F0F3FA] text-[13px]">
@@ -83,19 +82,8 @@ export function AssetQualityTable({ rows, selectedId, onSelect }: AssetQualityTa
                       <span className="text-[#787B86]">-</span>
                     )}
                   </td>
-                  <td className="py-3.5 px-3 text-right tabular-nums font-semibold text-[#131722] whitespace-nowrap">
+                  <td className="py-3.5 pl-3 text-right tabular-nums font-semibold text-[#131722] whitespace-nowrap">
                     {qoq.nplCoveragePct !== null ? `${qoq.nplCoveragePct.toFixed(2)}%` : '-'}
-                  </td>
-                  <td className="py-3.5 pl-3 text-right tabular-nums whitespace-nowrap">
-                    <div className="font-medium text-[#131722]">
-                      {qoq.rwaDensityPct !== null ? `${qoq.rwaDensityPct.toFixed(2)}%` : '-'}
-                    </div>
-                    {qoq.rwaDensityDiffQoQPp !== null && (
-                      <div className="text-[11px] text-[#787B86]">
-                        {qoq.rwaDensityDiffQoQPp > 0 ? '+' : ''}
-                        {qoq.rwaDensityDiffQoQPp.toFixed(2)}%p
-                      </div>
-                    )}
                   </td>
                 </tr>
               );

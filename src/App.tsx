@@ -294,7 +294,7 @@ export function App() {
                 onSelectQuarter={handleSelectQuarter}
               />
 
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:divide-x md:divide-[#E0E3EB] py-3 border-b border-[#E0E3EB]">
+              <div className="grid grid-cols-2 md:grid-cols-5 gap-y-6 md:divide-x md:divide-[#E0E3EB] py-3 border-b border-[#E0E3EB]">
                 <MetricItem
                   label={`보통주자본 (${selectedQuarter})`}
                   value={qoq.current?.cet1CapitalEok ? formatEok(qoq.current.cet1CapitalEok) : '미제공'}
@@ -318,7 +318,16 @@ export function App() {
                       ? `${qoq.current.leverageRatioPct.toFixed(2)}%`
                       : '미제공'
                   }
-                  sub={qoq.rwaDensityPct !== null ? `RWA 밀도 ${qoq.rwaDensityPct.toFixed(2)}%` : '-'}
+                  sub="기본자본 ÷ 총익스포저"
+                />
+                <MetricItem
+                  label="RWA 밀도"
+                  value={qoq.rwaDensityPct !== null ? `${qoq.rwaDensityPct.toFixed(2)}%` : '미제공'}
+                  sub={
+                    qoq.rwaDensityDiffQoQPp !== null
+                      ? `총RWA ÷ 연결총자산 (QoQ ${qoq.rwaDensityDiffQoQPp > 0 ? '+' : ''}${qoq.rwaDensityDiffQoQPp.toFixed(2)}%p)`
+                      : '총RWA ÷ 연결총자산'
+                  }
                 />
               </div>
 
@@ -375,7 +384,7 @@ export function App() {
 
           {activeTab === 'assetQuality' && (
             <>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:divide-x md:divide-[#E0E3EB] py-3 border-y border-[#E0E3EB]">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-y-6 sm:divide-x sm:divide-[#E0E3EB] py-3 border-y border-[#E0E3EB]">
                 <MetricItem
                   label={`연결 총여신 (${selectedQuarter})`}
                   value={qoq.totalLoansEok !== null ? formatEok(qoq.totalLoansEok) : '미제공'}
@@ -400,15 +409,6 @@ export function App() {
                   value={qoq.nplCoveragePct !== null ? `${qoq.nplCoveragePct.toFixed(2)}%` : '미제공'}
                   sub={qoq.current?.nplAmountEok ? `NPL ${formatEok(qoq.current.nplAmountEok)}` : '-'}
                   positive={qoq.nplCoveragePct !== null ? qoq.nplCoveragePct >= 100 : undefined}
-                />
-                <MetricItem
-                  label="RWA 밀도"
-                  value={qoq.rwaDensityPct !== null ? `${qoq.rwaDensityPct.toFixed(2)}%` : '미제공'}
-                  sub={
-                    qoq.rwaDensityDiffQoQPp !== null
-                      ? `QoQ ${qoq.rwaDensityDiffQoQPp > 0 ? '+' : ''}${qoq.rwaDensityDiffQoQPp.toFixed(2)}%p`
-                      : '-'
-                  }
                 />
               </div>
 
