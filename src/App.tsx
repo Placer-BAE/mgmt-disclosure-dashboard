@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Calendar, Search } from 'lucide-react';
+import { AssetQualityTable } from './components/AssetQualityTable';
 import { Cet1DetailModal } from './components/Cet1DetailModal';
 import { HorizontalBarList } from './components/HorizontalBarList';
 import { MetricsGlossary } from './components/MetricsGlossary';
@@ -22,7 +23,6 @@ import {
 const TABS: { id: DashboardTab; label: string }[] = [
   { id: 'overview', label: '경영개요' },
   { id: 'capital', label: '자본·RWA' },
-  { id: 'profitability', label: '자회사·수익성' },
   { id: 'assetQuality', label: '자산건전성' },
   { id: 'comparison', label: '5대 지주 비교' },
 ];
@@ -162,8 +162,8 @@ export function App() {
         </div>
       </header>
 
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-8 py-8 space-y-10">
-        {/* Editorial Hero Title + TradingView Pill Navigation */}
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-8 py-8 space-y-8">
+        {/* Editorial Hero Title + 4-Tab Pill Navigation */}
         <section className="space-y-4">
           <div className="text-xs font-medium text-[#787B86]">
             경영공시 <span className="mx-1">/</span> 5대 금융지주 <span className="mx-1">/</span> {QUARTER_LABELS[selectedQuarter]}
@@ -194,9 +194,7 @@ export function App() {
                   type="button"
                   onClick={() => handleSelectTab(tab.id)}
                   className={`shrink-0 rounded-full px-4 py-1.5 text-[13px] font-semibold transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-[#131722] text-white'
-                      : 'text-[#131722] hover:bg-[#F0F3FA]'
+                    active ? 'bg-[#131722] text-white' : 'text-[#131722] hover:bg-[#F0F3FA]'
                   }`}
                 >
                   {tab.label}
@@ -206,12 +204,12 @@ export function App() {
           </nav>
         </section>
 
-        {/* Major Holding Ticker Strip + Main TradingView Trend Chart */}
-        <section className="space-y-4">
+        {/* Compact 5-Holding Ticker Strip (공통 선택 바) */}
+        <section className="space-y-3">
           <div className="flex items-baseline justify-between gap-2">
-            <h2 className="text-xl font-bold text-[#131722] tracking-tight">주요 금융지주 CET1 추이</h2>
+            <h2 className="text-sm font-semibold text-[#6A6D78]">금융지주 선택 (CET1 · QoQ)</h2>
             <span className="text-xs text-[#787B86]">
-              {qoq.prevQuarter ? `${qoq.prevQuarter} 대비 변동(QoQ)` : '최초 기준 분기'}
+              {qoq.prevQuarter ? `${qoq.prevQuarter} 대비 변동` : '최초 기준 분기'}
             </span>
           </div>
 
@@ -226,20 +224,13 @@ export function App() {
               />
             ))}
           </div>
-
-          <TrendAreaChart
-            raw={raw}
-            selectedQuarter={selectedQuarter}
-            onSelectQuarter={handleSelectQuarter}
-          />
         </section>
 
-        {/* Tab Content */}
+        {/* Tab Content (중복 0%) */}
         <main key={`${raw.id}-${selectedQuarter}-${activeTab}`} className="space-y-10">
           {activeTab === 'overview' && (
             <>
-              {/* Hairline-divided clean metric strip */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:divide-x md:divide-[#E0E3EB] py-2 border-b border-[#E0E3EB]">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:divide-x md:divide-[#E0E3EB] py-3 border-y border-[#E0E3EB]">
                 <MetricItem
                   label="지배주주 연결순이익"
                   value={qoq.netIncomeCumEok !== null ? formatEok(qoq.netIncomeCumEok) : '미제공'}
@@ -264,32 +255,28 @@ export function App() {
                   }
                 />
                 <MetricItem
-                  label="연결 총여신"
-                  value={qoq.totalLoansEok !== null ? formatEok(qoq.totalLoansEok) : '미제공'}
-                  sub={
-                    qoq.totalLoansEok !== null && qoq.totalAssetsEok
-                      ? `총자산 대비 ${((qoq.totalLoansEok / qoq.totalAssetsEok) * 100).toFixed(1)}%`
-                      : '무수익여신 산정대상 기준'
-                  }
-                />
-                <MetricItem
-                  label="ROE (연환산)"
+                  label="ROE / ROA (연환산)"
                   value={qoq.roePct !== null ? `${qoq.roePct.toFixed(2)}%` : '미제공'}
                   sub={
-                    qoq.roeDiffQoQPp !== null
-                      ? `전분기 대비 ${qoq.roeDiffQoQPp > 0 ? '+' : ''}${qoq.roeDiffQoQPp.toFixed(2)}%p`
-                      : qoq.roaPct !== null
-                        ? `ROA ${qoq.roaPct.toFixed(2)}%`
+                    qoq.roaPct !== null
+                      ? `ROA ${qoq.roaPct.toFixed(2)}%${qoq.roeDiffQoQPp !== null ? ` · ROE ${qoq.roeDiffQoQPp > 0 ? '+' : ''}${qoq.roeDiffQoQPp.toFixed(2)}%p` : ''}`
+                      : qoq.roeDiffQoQPp !== null
+                        ? `전분기 대비 ${qoq.roeDiffQoQPp > 0 ? '+' : ''}${qoq.roeDiffQoQPp.toFixed(2)}%p`
                         : '공시 미제공'
                   }
                   positive={qoq.roeDiffQoQPp !== null ? qoq.roeDiffQoQPp >= 0 : undefined}
                 />
+                <MetricItem
+                  label="비은행 이익 기여도"
+                  value={`${metrics.nonBankProfitRatioPct.toFixed(1)}%`}
+                  sub="2026년 상반기 흑자 자회사 기준"
+                />
               </div>
 
               <HorizontalBarList
-                title={`${raw.name} 주요 자회사 당기순이익`}
+                title={`${raw.name} 자회사별 당기순이익`}
                 subtitle="2026년 상반기(6월 말) 별도 기준 · 은행·카드·증권·생보·손보·캐피탈 순"
-                badgeText={`비은행 비중 ${metrics.nonBankProfitRatioPct}%`}
+                badgeText={`지배순익 ${formatEok(raw.netIncomeAttrEok)}`}
                 items={metrics.subsidiaryShares.map((sub) => ({
                   name: sub.name,
                   detail: sub.note,
@@ -298,14 +285,18 @@ export function App() {
                   color: sub.color,
                 }))}
               />
-
-              <PeerComparisonTable rows={filteredList} selectedId={raw.id} onSelect={handleSelectHolding} />
             </>
           )}
 
           {activeTab === 'capital' && (
             <>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:divide-x md:divide-[#E0E3EB] py-2 border-b border-[#E0E3EB]">
+              <TrendAreaChart
+                raw={raw}
+                selectedQuarter={selectedQuarter}
+                onSelectQuarter={handleSelectQuarter}
+              />
+
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:divide-x md:divide-[#E0E3EB] py-3 border-b border-[#E0E3EB]">
                 <MetricItem
                   label={`보통주자본 (${selectedQuarter})`}
                   value={qoq.current?.cet1CapitalEok ? formatEok(qoq.current.cet1CapitalEok) : '미제공'}
@@ -384,67 +375,17 @@ export function App() {
             </>
           )}
 
-          {activeTab === 'profitability' && (
-            <>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:divide-x md:divide-[#E0E3EB] py-2 border-b border-[#E0E3EB]">
-                <MetricItem
-                  label="지배주주 연결순이익"
-                  value={qoq.netIncomeCumEok !== null ? formatEok(qoq.netIncomeCumEok) : '미제공'}
-                  sub={
-                    selectedQuarter.endsWith('-1Q')
-                      ? qoq.current?.netIncomeTotalCumEok
-                        ? `연결 총순익 ${formatEok(qoq.current.netIncomeTotalCumEok)}`
-                        : '1분기 연결 기준'
-                      : qoq.netIncomeQuarterEok !== null
-                        ? `당분기 연결 순증 +${formatEok(qoq.netIncomeQuarterEok)}`
-                        : '그룹 연결 누적'
-                  }
-                  positive
-                />
-                <MetricItem
-                  label="자기자본순이익률 (ROE)"
-                  value={qoq.roePct !== null ? `${qoq.roePct.toFixed(2)}%` : '미제공'}
-                  sub={
-                    qoq.roeDiffQoQPp !== null
-                      ? `QoQ ${qoq.roeDiffQoQPp > 0 ? '+' : ''}${qoq.roeDiffQoQPp.toFixed(2)}%p`
-                      : '연환산 기준'
-                  }
-                  positive={qoq.roeDiffQoQPp !== null ? qoq.roeDiffQoQPp >= 0 : undefined}
-                />
-                <MetricItem
-                  label="총자산순이익률 (ROA)"
-                  value={qoq.roaPct !== null ? `${qoq.roaPct.toFixed(2)}%` : '미제공'}
-                  sub="연환산 기준"
-                />
-                <MetricItem
-                  label="비은행 이익 기여도 (상반기)"
-                  value={`${metrics.nonBankProfitRatioPct.toFixed(1)}%`}
-                  sub="주요 흑자 자회사 별도 합산 기준"
-                />
-              </div>
-
-              <HorizontalBarList
-                title={`${raw.name} 자회사별 당기순이익 (2026년 상반기 기준)`}
-                subtitle="2026년 상반기 별도 기준 · 은행·카드·증권·생보·손보·캐피탈 순"
-                badgeText={`지배순익 ${formatEok(raw.netIncomeAttrEok)}`}
-                items={metrics.subsidiaryShares.map((sub) => ({
-                  name: sub.name,
-                  detail: sub.note,
-                  valueLabel: formatEok(sub.profitEok),
-                  sharePct: sub.sharePct,
-                  color: sub.color,
-                }))}
-              />
-            </>
-          )}
-
           {activeTab === 'assetQuality' && (
             <>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:divide-x md:divide-[#E0E3EB] py-2 border-b border-[#E0E3EB]">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:divide-x md:divide-[#E0E3EB] py-3 border-y border-[#E0E3EB]">
                 <MetricItem
-                  label={`연결 총자산 (${selectedQuarter})`}
-                  value={qoq.totalAssetsEok !== null ? formatEok(qoq.totalAssetsEok) : '미제공'}
-                  sub={qoq.totalLoansEok ? `총여신 ${formatEok(qoq.totalLoansEok)}` : '-'}
+                  label={`연결 총여신 (${selectedQuarter})`}
+                  value={qoq.totalLoansEok !== null ? formatEok(qoq.totalLoansEok) : '미제공'}
+                  sub={
+                    qoq.totalLoansEok !== null && qoq.totalAssetsEok
+                      ? `총자산 대비 ${((qoq.totalLoansEok / qoq.totalAssetsEok) * 100).toFixed(1)}%`
+                      : '-'
+                  }
                 />
                 <MetricItem
                   label="고정이하여신비율 (NPL)"
@@ -473,7 +414,7 @@ export function App() {
                 />
               </div>
 
-              <PeerComparisonTable rows={filteredList} selectedId={raw.id} onSelect={handleSelectHolding} />
+              <AssetQualityTable rows={filteredList} selectedId={raw.id} onSelect={handleSelectHolding} />
             </>
           )}
 
