@@ -352,9 +352,9 @@ export function App() {
 
               <HorizontalBarList
                 title="주요 자회사 당기순이익"
-                subtitle="2026년 상반기(6월 말) 별도 기준 세부 내역"
+                subtitle="2026년 상반기(6월 말) 별도 기준 · 은행·증권·생보·손보·캐피탈 순"
                 badgeText={`비은행 비중 ${metrics.nonBankProfitRatioPct}%`}
-                items={metrics.subsidiaryShares.slice(0, 5).map((sub) => ({
+                items={metrics.subsidiaryShares.map((sub) => ({
                   name: sub.name,
                   detail: sub.note,
                   valueLabel: formatEok(sub.profitEok),
