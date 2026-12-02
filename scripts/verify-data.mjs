@@ -45,6 +45,13 @@ for (const id of requiredHoldings) {
         process.exit(1);
       }
     }
+    if (rec.rwaStructure && rec.rwaStructure.items && rec.totalRwaEok) {
+      const structSum = rec.rwaStructure.items.reduce((acc, it) => acc + (it.amountEok || 0), 0);
+      if (Math.abs(structSum - rec.totalRwaEok) > 15) {
+        console.error(`rwaStructure sum mismatch for ${id} ${q}: sum=${structSum} vs totalRwaEok=${rec.totalRwaEok}`);
+        process.exit(1);
+      }
+    }
     if (rec.ov1 && rec.creditRwaEok) {
       const ov1Sum =
         (rec.ov1.creditPureEok || 0) +
