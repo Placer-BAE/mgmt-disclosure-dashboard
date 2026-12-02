@@ -73,7 +73,6 @@ export function AssetQualityDetailView({
                   연결 총여신 대비 고정이하여신·무수익여신 규모 및 주력 은행(별도) 대비 그룹 NPL 격차 비교
                 </p>
               </div>
-              <span className="text-[11px] text-[#787B86]">단위: 억원, 조원, %, %p</span>
             </div>
 
             <div className="overflow-x-auto">
@@ -225,7 +224,6 @@ export function AssetQualityDetailView({
                 연환산 대손비용률(CCR) = (누적 신용손실충당금전입액 × 연환산배수) ÷ 연결 총여신 (bp)
               </p>
             </div>
-            <span className="text-[11px] text-[#787B86]">단위: 억원, 조원, %, bp</span>
           </div>
 
           <div className="overflow-x-auto">
@@ -312,7 +310,6 @@ export function AssetQualityDetailView({
                   2025년 1분기 ~ 2026년 3분기 5대 지주 연결 NPL 비율 시계열 비교 (선택 분기 강조)
                 </p>
               </div>
-              <span className="text-[11px] text-[#787B86]">단위: %</span>
             </div>
 
             <div className="overflow-x-auto">
@@ -395,7 +392,6 @@ export function AssetQualityDetailView({
                   5대 지주 분기별 NPL 커버리지 비율 추이 (총 대손충당금 ÷ 고정이하여신)
                 </p>
               </div>
-              <span className="text-[11px] text-[#787B86]">단위: %</span>
             </div>
 
             <div className="overflow-x-auto">

@@ -46,7 +46,6 @@ export function CapitalDetailView({
                 보통주자본(CET1) · 기타기본자본(AT1 = Tier1 - CET1) · 보완자본(Tier2 = BIS - Tier1)
               </p>
             </div>
-            <span className="text-[11px] text-[#787B86]">단위: 억원, 조원, %</span>
           </div>
 
           <div className="overflow-x-auto">
@@ -134,7 +133,6 @@ export function CapitalDetailView({
                 바젤Ⅲ OV1 공시 서식 기준 · 신용(표준/IRB) · CCR · CVA · 주식 · 집합투자증권 · 250% 적용 · 시장 · 운영
               </p>
             </div>
-            <span className="text-[11px] text-[#787B86]">단위: 억원, 조원</span>
           </div>
 
           <div className="overflow-x-auto">

@@ -28,7 +28,6 @@ export function PeerComparisonTable({ rows, selectedId, onSelect }: PeerComparis
             {prevLabel ? `직전 분기(${prevLabel}) 대비 변동폭(QoQ) 기준 · 행 클릭 시 전환` : '행 클릭 시 전환'}
           </p>
         </div>
-        <span className="text-[11px] font-medium text-[#787B86]">단위: 억원, 조원, %, bp</span>
       </div>
 
       <div className="overflow-x-auto">

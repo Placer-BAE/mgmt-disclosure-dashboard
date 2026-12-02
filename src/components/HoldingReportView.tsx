@@ -278,7 +278,6 @@ export function HoldingReportView({
               선택 분기({selectedQuarter}) 강조 표시 · 분기별 수익성·자본·유동성·건전성 시계열 요약
             </p>
           </div>
-          <span className="text-[11px] text-[#787B86]">단위: 억원, 조원, %</span>
         </div>
 
         <div className="overflow-x-auto">

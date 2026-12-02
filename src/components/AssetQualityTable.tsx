@@ -39,7 +39,6 @@ export function AssetQualityTable({ rows, selectedId, onSelect }: AssetQualityTa
             {prevLabel ? `총여신·부실채권(NPL)·충당금 적립률 및 ${prevLabel} 대비 변동폭` : '총여신·부실채권(NPL)·충당금 적립률'}
           </p>
         </div>
-        <span className="text-[11px] font-medium text-[#787B86]">단위: 억원, 조원, %, bp</span>
       </div>
 
       <div className="overflow-x-auto">

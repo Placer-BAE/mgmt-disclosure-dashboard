@@ -861,7 +861,6 @@ export function App() {
                             ]}
                           />
                         </div>
-                        <span className="text-[11px] text-[#787B86]">단위: %, 억원</span>
                       </div>
 
                       <div className="space-y-3">
@@ -997,7 +996,6 @@ export function App() {
         <footer className="pt-4 pb-8 border-t border-[#E0E3EB] space-y-1.5 text-[11px] text-[#787B86]">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span>출처: 각 금융지주회사 분기별 경영공시 및 DART 정기보고서 (2025.1Q ~ 2026.3Q)</span>
-            <span>단위: 원, 억원, 조원, %, bp</span>
           </div>
           <p className="text-[#9598A1]">
             본 대시보드는 각 금융지주 공식 경영공시·DART 보고서 기반의 참고용 자료이며, 투자 권유나 법적 효력을 갖지 않습니다. 공식 수치 확인은 원문 공시를 우선합니다.

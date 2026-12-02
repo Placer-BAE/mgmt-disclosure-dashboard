@@ -58,7 +58,6 @@ export function LiquidityDetailView({
                 고유동성자산 · 순현금유출 · LCR · 안정자금가용(ASF) · 조달필요(RSF) · NSFR 5대 지주 비교
               </p>
             </div>
-            <span className="text-[11px] text-[#787B86]">단위: 억원, 조원, %, %p</span>
           </div>
 
           <div className="overflow-x-auto">
@@ -172,7 +171,6 @@ export function LiquidityDetailView({
                   연결재무상태표 기말 기준 · 예수부채 · 차입/사채 · 예수금 조달 비중 · 연결 예대비율 비교
                 </p>
               </div>
-              <span className="text-[11px] text-[#787B86]">단위: 억원, 조원, %</span>
             </div>
 
             <div className="overflow-x-auto">
@@ -258,7 +256,6 @@ export function LiquidityDetailView({
                   2025년 1분기 ~ 2026년 3분기 5대 지주 LCR 시계열 비교 (규제 하한 100%)
                 </p>
               </div>
-              <span className="text-[11px] text-[#787B86]">단위: %</span>
             </div>
 
             <div className="overflow-x-auto">
@@ -331,7 +328,6 @@ export function LiquidityDetailView({
                   2025년 1분기 ~ 2026년 3분기 5대 지주 NSFR 시계열 비교 (규제 하한 100%)
                 </p>
               </div>
-              <span className="text-[11px] text-[#787B86]">단위: %</span>
             </div>
 
             <div className="overflow-x-auto">

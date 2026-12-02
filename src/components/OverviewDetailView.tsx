@@ -69,7 +69,6 @@ export function OverviewDetailView({
                   연결포괄손익계산서 누적 기준 · 총영업이익(이자+비이자) − 일반관리비 − 충당금전입 = 영업이익 · CIR = 일반관리비 ÷ 총영업이익
                 </p>
               </div>
-              <span className="text-[11px] text-[#787B86]">단위: 억원, 조원, %</span>
             </div>
 
             <div className="overflow-x-auto">
@@ -235,7 +234,6 @@ export function OverviewDetailView({
                 연결재무상태표 기말 기준 · 자기자본비율 = 자본총계 ÷ 자산총계 · 부채비율 = 부채총계 ÷ 자본총계
               </p>
             </div>
-            <span className="text-[11px] text-[#787B86]">단위: 억원, 조원, %</span>
           </div>
 
           <div className="overflow-x-auto">
@@ -328,7 +326,6 @@ export function OverviewDetailView({
                 2026년 상반기(6월 말) 별도 기준 · 은행·카드·증권·생명보험·손해보험·캐피탈 업권 합산 비교
               </p>
             </div>
-            <span className="text-[11px] text-[#787B86]">단위: 억원, 조원, %</span>
           </div>
 
           <div className="overflow-x-auto">
