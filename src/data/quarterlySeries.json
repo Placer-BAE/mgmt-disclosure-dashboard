@@ -31,6 +31,14 @@
         "operatingIncomeEok": 22930,
         "cirPct": 35.26,
         "nonInterestSharePct": 28.37
+      },
+      "liquidity": {
+        "hqlaEok": 809113,
+        "netOutflowEok": 752266,
+        "lcrPct": 107.61,
+        "asfEok": 3644355,
+        "rsfEok": 3162065,
+        "nsfrPct": 115.25
       }
     },
     "2025-2Q": {
@@ -64,6 +72,14 @@
         "operatingIncomeEok": 44260,
         "cirPct": 36.9,
         "nonInterestSharePct": 29.95
+      },
+      "liquidity": {
+        "hqlaEok": 781918,
+        "netOutflowEok": 738616,
+        "lcrPct": 105.91,
+        "asfEok": 3655706,
+        "rsfEok": 3211601,
+        "nsfrPct": 113.83
       }
     },
     "2025-3Q": {
@@ -97,6 +113,14 @@
         "operatingIncomeEok": 67610,
         "cirPct": 37.25,
         "nonInterestSharePct": 27.81
+      },
+      "liquidity": {
+        "hqlaEok": 782359,
+        "netOutflowEok": 754062,
+        "lcrPct": 103.78,
+        "asfEok": 3766549,
+        "rsfEok": 3184059,
+        "nsfrPct": 118.29
       }
     },
     "2025-4Q": {
@@ -138,6 +162,8 @@
         ]
       },
       "liquidity": {
+        "hqlaEok": 830171,
+        "netOutflowEok": 790043,
         "lcrPct": 105.09,
         "asfEok": 3850182,
         "rsfEok": 3243207,
@@ -443,6 +469,8 @@
         "threshold250Eok": 125230
       },
       "liquidity": {
+        "hqlaEok": 907173,
+        "netOutflowEok": 865113,
         "lcrPct": 104.86,
         "asfEok": 3328391,
         "rsfEok": 2987931,
@@ -526,6 +554,8 @@
         "threshold250Eok": 122633
       },
       "liquidity": {
+        "hqlaEok": 915596,
+        "netOutflowEok": 874092,
         "lcrPct": 104.78,
         "asfEok": 3301665,
         "rsfEok": 2976675,
@@ -620,6 +650,8 @@
         "threshold250Eok": 125454
       },
       "liquidity": {
+        "hqlaEok": 941369,
+        "netOutflowEok": 900166,
         "lcrPct": 104.59,
         "asfEok": 3375648,
         "rsfEok": 3097004,
@@ -707,6 +739,8 @@
         "threshold250Eok": 130851
       },
       "liquidity": {
+        "hqlaEok": 995514,
+        "netOutflowEok": 950168,
         "lcrPct": 104.78,
         "asfEok": 3435538,
         "rsfEok": 3113016,
@@ -782,6 +816,8 @@
         "threshold250Eok": 130356
       },
       "liquidity": {
+        "hqlaEok": 985041,
+        "netOutflowEok": 930028,
         "lcrPct": 106.0,
         "asfEok": 3451763,
         "rsfEok": 3215254,
@@ -876,6 +912,8 @@
         "threshold250Eok": 132872
       },
       "liquidity": {
+        "hqlaEok": 1028912,
+        "netOutflowEok": 980774,
         "lcrPct": 104.95,
         "asfEok": 3402623,
         "rsfEok": 3236059,
@@ -970,6 +1008,8 @@
         "threshold250Eok": 133424
       },
       "liquidity": {
+        "hqlaEok": 1064875,
+        "netOutflowEok": 1021324,
         "lcrPct": 104.28,
         "asfEok": 3403552,
         "rsfEok": 3195771,
@@ -1651,7 +1691,15 @@
     "2025-1Q": {
       "group": "WOORI",
       "quarter": "2025-1Q",
-      "leverageRatioPct": 5.56
+      "leverageRatioPct": 5.56,
+      "liquidity": {
+        "hqlaEok": 763788,
+        "netOutflowEok": 703839,
+        "lcrPct": 108.56,
+        "asfEok": 2862536,
+        "rsfEok": 2524263,
+        "nsfrPct": 113.4
+      }
     },
     "2025-2Q": {
       "group": "WOORI",

@@ -46,14 +46,14 @@ export function LiquidityDetailView({
                 <InfoPopover
                   title="LCR · NSFR 규제 기준"
                   items={[
-                    'LCR(유동성커버리지비율) = 고유동성자산(HQLA) ÷ 30일간 순현금유출액 (규제 하한 100%).',
+                    'LCR(유동성커버리지비율) = 고유동성자산 ÷ 30일간 순현금유출액 (규제 하한 100%).',
                     'NSFR(순안정자금조달비율) = 안정자금가용금액(ASF) ÷ 안정자금조달필요금액(RSF) (규제 하한 100%).',
                     'KM1 공식 공시 기준이며, 규제 여유분은 100% 초과 여력(%p)입니다.',
                   ]}
                 />
               </div>
               <p className="text-xs text-[#6A6D78] mt-0.5">
-                고유동성자산(HQLA) · 순현금유출 · LCR · 안정자금가용(ASF) · 조달필요(RSF) · NSFR 5대 지주 비교
+                고유동성자산 · 순현금유출 · LCR · 안정자금가용(ASF) · 조달필요(RSF) · NSFR 5대 지주 비교
               </p>
             </div>
             <span className="text-[11px] text-[#787B86]">단위: 억원, 조원, %, %p</span>
@@ -64,7 +64,7 @@ export function LiquidityDetailView({
               <thead>
                 <tr className="border-b border-[#E0E3EB] text-[11px] font-medium text-[#787B86]">
                   <th className="py-2.5 pr-4">금융지주</th>
-                  <th className="py-2.5 px-2.5 text-right">고유동성자산 (HQLA)</th>
+                  <th className="py-2.5 px-2.5 text-right">고유동성자산</th>
                   <th className="py-2.5 px-2.5 text-right">순현금유출</th>
                   <th className="py-2.5 px-2.5 text-right">LCR (QoQ)</th>
                   <th className="py-2.5 px-2.5 text-right">안정자금가용 (ASF)</th>

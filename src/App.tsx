@@ -632,7 +632,7 @@ export function App() {
                             title="유동성 · 조달 구조 안내"
                             items={[
                               '예수부채는 핵심 저원가·안정 조달원이며, 차입·사채는 시장성 자금조달 비중을 나타냅니다.',
-                              'LCR 잉여자산 = 고유동성자산(HQLA) − 순현금유출액, NSFR 잉여액 = 안정자금가용(ASF) − 조달필요(RSF).',
+                              'LCR 잉여자산 = 고유동성자산 − 순현금유출액, NSFR 잉여액 = 안정자금가용(ASF) − 조달필요(RSF).',
                             ]}
                           />
                         </div>
@@ -674,7 +674,7 @@ export function App() {
 
                             <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#F0F3FA] text-xs">
                               <div>
-                                <div className="text-[#787B86]">고유동성자산 (HQLA)</div>
+                                <div className="text-[#787B86]">고유동성자산</div>
                                 <div className="mt-0.5 font-bold tabular-nums text-[#131722]">
                                   {qoq.current?.liquidity?.hqlaEok
                                     ? formatEok(qoq.current.liquidity.hqlaEok)
@@ -709,7 +709,7 @@ export function App() {
                               <th className="py-1.5">분기</th>
                               <th className="py-1.5 text-right">LCR</th>
                               <th className="py-1.5 text-right">NSFR</th>
-                              <th className="py-1.5 text-right">HQLA</th>
+                              <th className="py-1.5 text-right">고유동성자산</th>
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-[#F0F3FA]">
