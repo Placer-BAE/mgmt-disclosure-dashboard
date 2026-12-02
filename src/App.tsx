@@ -6,6 +6,7 @@ import { Cet1DetailModal } from './components/Cet1DetailModal';
 import { HoldingReportView } from './components/HoldingReportView';
 import { HorizontalBarList } from './components/HorizontalBarList';
 import { InfoPopover } from './components/InfoPopover';
+import { LiquidityDetailView } from './components/LiquidityDetailView';
 import { MetricsGlossary } from './components/MetricsGlossary';
 import { OverviewDetailView } from './components/OverviewDetailView';
 import { PeerComparisonTable } from './components/PeerComparisonTable';
@@ -21,6 +22,7 @@ import type {
   DashboardTab,
   HoldingId,
   HoldingRawData,
+  LiquidityDetailSection,
   OverviewDetailSection,
   QuarterId,
   QuarterlySnapshot,
@@ -39,7 +41,8 @@ const QUARTERLY_SERIES = quarterlySeriesData as unknown as QuarterlySeriesMap;
 
 const TABS: { id: DashboardTab; label: string }[] = [
   { id: 'overview', label: '경영개요' },
-  { id: 'capital', label: '자본적정성 및 유동성' },
+  { id: 'capital', label: '자본적정성' },
+  { id: 'liquidity', label: '유동성' },
   { id: 'assetQuality', label: '자산건전성' },
   { id: 'comparison', label: '5대 지주 비교' },
   { id: 'report', label: '지주별 리포트' },
@@ -54,6 +57,7 @@ export function App() {
   const [activeTab, setActiveTab] = useState<DashboardTab>('overview');
   const [overviewDetail, setOverviewDetail] = useState<OverviewDetailSection | null>(null);
   const [capitalDetail, setCapitalDetail] = useState<CapitalDetailSection | null>(null);
+  const [liquidityDetail, setLiquidityDetail] = useState<LiquidityDetailSection | null>(null);
   const [assetQualityDetail, setAssetQualityDetail] = useState<AssetQualityDetailSection | null>(null);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [cet1DetailIdx, setCet1DetailIdx] = useState<number | null>(null);
@@ -106,6 +110,7 @@ export function App() {
     setActiveTab(tab);
     setOverviewDetail(null);
     setCapitalDetail(null);
+    setLiquidityDetail(null);
     setAssetQualityDetail(null);
     setCet1DetailIdx(null);
   };
@@ -340,7 +345,6 @@ export function App() {
                   { id: 'main', label: `개요 (${raw.shortName})` },
                   { id: 'tiers', label: '자본 계층 (CC1)' },
                   { id: 'ov1', label: 'RWA 세부 (OV1)' },
-                  { id: 'liquidity', label: '유동성 (LCR · NSFR)' },
                 ]}
                 activeId={capitalDetail ?? 'main'}
                 onChange={(id) => setCapitalDetail(id === 'main' ? null : (id as CapitalDetailSection))}
@@ -362,90 +366,41 @@ export function App() {
                     onSelectQuarter={handleSelectQuarter}
                   />
 
-                <div className="divide-y divide-[#E0E3EB] border-b border-[#E0E3EB]">
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:divide-x md:divide-[#E0E3EB] py-3">
-                    <MetricItem
-                      label={`보통주자본 (${selectedQuarter})`}
-                      value={qoq.current?.cet1CapitalEok ? formatEok(qoq.current.cet1CapitalEok) : '미제공'}
-                      sub={qoq.cet1Pct !== null ? `CET1 비율 ${qoq.cet1Pct.toFixed(2)}%` : '-'}
-                      positive
-                    />
-                    <MetricItem
-                      label="기본자본 (Tier 1)"
-                      value={qoq.current?.tier1CapitalEok ? formatEok(qoq.current.tier1CapitalEok) : '미제공'}
-                      sub={qoq.tier1Pct !== null ? `기본자본비율 ${qoq.tier1Pct.toFixed(2)}%` : '-'}
-                    />
-                    <MetricItem
-                      label="총자본 (BIS)"
-                      value={qoq.current?.bisCapitalEok ? formatEok(qoq.current.bisCapitalEok) : '미제공'}
-                      sub={qoq.bisPct !== null ? `총자본비율 ${qoq.bisPct.toFixed(2)}%` : '-'}
-                    />
-                    <MetricItem
-                      label="바젤Ⅲ 레버리지비율"
-                      value={
-                        qoq.current?.leverageRatioPct !== undefined && qoq.current?.leverageRatioPct !== null
-                          ? `${qoq.current.leverageRatioPct.toFixed(2)}%`
-                          : '미제공'
-                      }
-                      sub="기본자본 ÷ 총익스포저"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-y-6 sm:divide-x sm:divide-[#E0E3EB] py-3">
-                    <MetricItem
-                      label="RWA 밀도"
-                      value={qoq.rwaDensityPct !== null ? `${qoq.rwaDensityPct.toFixed(2)}%` : '미제공'}
-                      sub={
-                        qoq.rwaDensityDiffQoQPp !== null
-                          ? `총RWA ÷ 연결총자산 (QoQ ${qoq.rwaDensityDiffQoQPp > 0 ? '+' : ''}${qoq.rwaDensityDiffQoQPp.toFixed(2)}%p)`
-                          : '총RWA ÷ 연결총자산'
-                      }
-                    />
-                    <MetricItem
-                      label="유동성커버리지비율 (LCR)"
-                      value={
-                        qoq.current?.liquidity?.lcrPct !== undefined
-                          ? `${qoq.current.liquidity.lcrPct.toFixed(2)}%`
-                          : '미제공'
-                      }
-                      sub={(() => {
-                        const cur = qoq.current?.liquidity?.lcrPct;
-                        const prev = qoq.previous?.liquidity?.lcrPct;
-                        if (cur !== undefined && prev !== undefined) {
-                          const d = cur - prev;
-                          return `규제 100% · QoQ ${d > 0 ? '+' : ''}${d.toFixed(2)}%p`;
-                        }
-                        return '고유동성자산 ÷ 순유출 (규제 100%)';
-                      })()}
-                      positive={
-                        qoq.current?.liquidity?.lcrPct !== undefined
-                          ? qoq.current.liquidity.lcrPct >= 100
-                          : undefined
-                      }
-                    />
-                    <MetricItem
-                      label="순안정자금조달비율 (NSFR)"
-                      value={
-                        qoq.current?.liquidity?.nsfrPct !== undefined
-                          ? `${qoq.current.liquidity.nsfrPct.toFixed(2)}%`
-                          : '미제공'
-                      }
-                      sub={(() => {
-                        const cur = qoq.current?.liquidity?.nsfrPct;
-                        const prev = qoq.previous?.liquidity?.nsfrPct;
-                        if (cur !== undefined && prev !== undefined) {
-                          const d = cur - prev;
-                          return `규제 100% · QoQ ${d > 0 ? '+' : ''}${d.toFixed(2)}%p`;
-                        }
-                        return '안정자금가용 ÷ 조달필요 (규제 100%)';
-                      })()}
-                      positive={
-                        qoq.current?.liquidity?.nsfrPct !== undefined
-                          ? qoq.current.liquidity.nsfrPct >= 100
-                          : undefined
-                      }
-                    />
-                  </div>
+                <div className="grid grid-cols-2 md:grid-cols-5 gap-y-6 md:divide-x md:divide-[#E0E3EB] py-3 border-b border-[#E0E3EB]">
+                  <MetricItem
+                    label={`보통주자본 (${selectedQuarter})`}
+                    value={qoq.current?.cet1CapitalEok ? formatEok(qoq.current.cet1CapitalEok) : '미제공'}
+                    sub={qoq.cet1Pct !== null ? `CET1 비율 ${qoq.cet1Pct.toFixed(2)}%` : '-'}
+                    positive
+                  />
+                  <MetricItem
+                    label="기본자본 (Tier 1)"
+                    value={qoq.current?.tier1CapitalEok ? formatEok(qoq.current.tier1CapitalEok) : '미제공'}
+                    sub={qoq.tier1Pct !== null ? `기본자본비율 ${qoq.tier1Pct.toFixed(2)}%` : '-'}
+                  />
+                  <MetricItem
+                    label="총자본 (BIS)"
+                    value={qoq.current?.bisCapitalEok ? formatEok(qoq.current.bisCapitalEok) : '미제공'}
+                    sub={qoq.bisPct !== null ? `총자본비율 ${qoq.bisPct.toFixed(2)}%` : '-'}
+                  />
+                  <MetricItem
+                    label="바젤Ⅲ 레버리지비율"
+                    value={
+                      qoq.current?.leverageRatioPct !== undefined && qoq.current?.leverageRatioPct !== null
+                        ? `${qoq.current.leverageRatioPct.toFixed(2)}%`
+                        : '미제공'
+                    }
+                    sub="기본자본 ÷ 총익스포저"
+                  />
+                  <MetricItem
+                    label="RWA 밀도"
+                    value={qoq.rwaDensityPct !== null ? `${qoq.rwaDensityPct.toFixed(2)}%` : '미제공'}
+                    sub={
+                      qoq.rwaDensityDiffQoQPp !== null
+                        ? `총RWA ÷ 연결총자산 (QoQ ${qoq.rwaDensityDiffQoQPp > 0 ? '+' : ''}${qoq.rwaDensityDiffQoQPp.toFixed(2)}%p)`
+                        : '총RWA ÷ 연결총자산'
+                    }
+                  />
                 </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
@@ -562,6 +517,232 @@ export function App() {
                 )}
               </div>
               </>
+              )}
+            </div>
+          )}
+
+          {activeTab === 'liquidity' && (
+            <div className="space-y-8">
+              <SubTabBar
+                items={[
+                  { id: 'main', label: `개요 (${raw.shortName})` },
+                  { id: 'ratios', label: 'LCR · NSFR 비교' },
+                  { id: 'funding', label: '자금조달 · 예대비율' },
+                  { id: 'trend', label: '7분기 추이' },
+                ]}
+                activeId={liquidityDetail ?? 'main'}
+                onChange={(id) =>
+                  setLiquidityDetail(id === 'main' ? null : (id as LiquidityDetailSection))
+                }
+              />
+
+              {liquidityDetail !== null ? (
+                <LiquidityDetailView
+                  key={`${selectedQuarter}-${liquidityDetail}`}
+                  section={liquidityDetail}
+                  rows={filteredList}
+                  selectedId={raw.id}
+                  selectedQuarter={selectedQuarter}
+                  onSelectHolding={handleSelectHolding}
+                />
+              ) : (
+                <>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:divide-x md:divide-[#E0E3EB] py-3 border-y border-[#E0E3EB]">
+                    <MetricItem
+                      label="유동성커버리지비율 (LCR)"
+                      value={
+                        qoq.current?.liquidity?.lcrPct !== undefined
+                          ? `${qoq.current.liquidity.lcrPct.toFixed(2)}%`
+                          : '미제공'
+                      }
+                      sub={(() => {
+                        const cur = qoq.current?.liquidity?.lcrPct;
+                        const prev = qoq.previous?.liquidity?.lcrPct;
+                        if (cur !== undefined && prev !== undefined) {
+                          const d = cur - prev;
+                          return `규제 100% · QoQ ${d > 0 ? '+' : ''}${d.toFixed(2)}%p`;
+                        }
+                        return '고유동성자산 ÷ 순유출 (규제 100%)';
+                      })()}
+                      positive={
+                        qoq.current?.liquidity?.lcrPct !== undefined
+                          ? qoq.current.liquidity.lcrPct >= 100
+                          : undefined
+                      }
+                    />
+                    <MetricItem
+                      label="순안정자금조달비율 (NSFR)"
+                      value={
+                        qoq.current?.liquidity?.nsfrPct !== undefined
+                          ? `${qoq.current.liquidity.nsfrPct.toFixed(2)}%`
+                          : '미제공'
+                      }
+                      sub={(() => {
+                        const cur = qoq.current?.liquidity?.nsfrPct;
+                        const prev = qoq.previous?.liquidity?.nsfrPct;
+                        if (cur !== undefined && prev !== undefined) {
+                          const d = cur - prev;
+                          return `규제 100% · QoQ ${d > 0 ? '+' : ''}${d.toFixed(2)}%p`;
+                        }
+                        return '안정자금가용 ÷ 조달필요 (규제 100%)';
+                      })()}
+                      positive={
+                        qoq.current?.liquidity?.nsfrPct !== undefined
+                          ? qoq.current.liquidity.nsfrPct >= 100
+                          : undefined
+                      }
+                    />
+                    <MetricItem
+                      label="예수금 조달 비중"
+                      value={(() => {
+                        const bs = qoq.current?.balanceSheet;
+                        if (bs?.depositsEok && bs.totalLiabilitiesEok > 0) {
+                          return `${((bs.depositsEok / bs.totalLiabilitiesEok) * 100).toFixed(1)}%`;
+                        }
+                        return '미제공';
+                      })()}
+                      sub={
+                        qoq.current?.balanceSheet?.depositsEok
+                          ? `예수부채 ${formatEok(qoq.current.balanceSheet.depositsEok)}`
+                          : '예수부채 ÷ 연결 총부채'
+                      }
+                    />
+                    <MetricItem
+                      label="연결 예대비율"
+                      value={(() => {
+                        const dep = qoq.current?.balanceSheet?.depositsEok;
+                        if (qoq.totalLoansEok && dep && dep > 0) {
+                          return `${((qoq.totalLoansEok / dep) * 100).toFixed(1)}%`;
+                        }
+                        return '미제공';
+                      })()}
+                      sub="연결 총여신 ÷ 예수부채"
+                    />
+                  </div>
+
+                  {/* 선택 지주 단일 심층: 자금조달 구조 + 7분기 유동성 추이 */}
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <section className="rounded-lg border border-[#E0E3EB] p-5 space-y-4">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-1.5">
+                          <h3 className="text-sm font-bold text-[#131722]">
+                            {raw.shortName} 자금조달 및 유동성 버퍼 ({selectedQuarter})
+                          </h3>
+                          <InfoPopover
+                            title="유동성 · 조달 구조 안내"
+                            items={[
+                              '예수부채는 핵심 저원가·안정 조달원이며, 차입·사채는 시장성 자금조달 비중을 나타냅니다.',
+                              'LCR 잉여자산 = 고유동성자산(HQLA) − 순현금유출액, NSFR 잉여액 = 안정자금가용(ASF) − 조달필요(RSF).',
+                            ]}
+                          />
+                        </div>
+                        <span className="text-[11px] text-[#787B86]">연결 기준</span>
+                      </div>
+
+                      {(() => {
+                        const bs = qoq.current?.balanceSheet;
+                        const liab = bs?.totalLiabilitiesEok ?? 0;
+                        const dep = bs?.depositsEok ?? 0;
+                        const mkt = bs?.borrowingsAndBondsEok ?? 0;
+                        const other = Math.max(0, liab - dep - mkt);
+                        const depPct = liab > 0 ? (dep / liab) * 100 : 0;
+                        const mktPct = liab > 0 ? (mkt / liab) * 100 : 0;
+                        const otherPct = liab > 0 ? (other / liab) * 100 : 0;
+
+                        return (
+                          <div className="space-y-3">
+                            {[
+                              { label: '예수부채 (핵심 예금)', val: dep, pct: depPct, color: '#089981' },
+                              { label: '차입부채 · 사채 (시장성)', val: mkt, pct: mktPct, color: '#2962FF' },
+                              { label: '보험계약 · 기타부채', val: other, pct: otherPct, color: '#94A3B8' },
+                            ].map((item) => (
+                              <div key={item.label} className="space-y-1">
+                                <div className="flex justify-between text-xs">
+                                  <span className="text-[#6A6D78]">{item.label}</span>
+                                  <span className="tabular-nums font-semibold text-[#131722]">
+                                    {item.val > 0 ? `${formatEok(item.val)} (${item.pct.toFixed(1)}%)` : '미제공'}
+                                  </span>
+                                </div>
+                                <div className="h-2 w-full rounded-full bg-[#F0F3FA] overflow-hidden">
+                                  <div
+                                    className="h-full rounded-full"
+                                    style={{ width: `${item.pct}%`, backgroundColor: item.color }}
+                                  />
+                                </div>
+                              </div>
+                            ))}
+
+                            <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#F0F3FA] text-xs">
+                              <div>
+                                <div className="text-[#787B86]">고유동성자산 (HQLA)</div>
+                                <div className="mt-0.5 font-bold tabular-nums text-[#131722]">
+                                  {qoq.current?.liquidity?.hqlaEok
+                                    ? formatEok(qoq.current.liquidity.hqlaEok)
+                                    : '미제공'}
+                                </div>
+                              </div>
+                              <div>
+                                <div className="text-[#787B86]">안정자금가용 (ASF)</div>
+                                <div className="mt-0.5 font-bold tabular-nums text-[#131722]">
+                                  {qoq.current?.liquidity?.asfEok
+                                    ? formatEok(qoq.current.liquidity.asfEok)
+                                    : '미제공'}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })()}
+                    </section>
+
+                    <section className="rounded-lg border border-[#E0E3EB] p-5 space-y-3">
+                      <div className="flex items-baseline justify-between">
+                        <h3 className="text-sm font-bold text-[#131722]">
+                          {raw.shortName} 분기별 유동성 추이 (7개 분기)
+                        </h3>
+                        <span className="text-[11px] text-[#787B86]">LCR · NSFR · 규제 100%</span>
+                      </div>
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-left border-collapse text-xs">
+                          <thead>
+                            <tr className="border-b border-[#E0E3EB] text-[11px] text-[#787B86]">
+                              <th className="py-1.5">분기</th>
+                              <th className="py-1.5 text-right">LCR</th>
+                              <th className="py-1.5 text-right">NSFR</th>
+                              <th className="py-1.5 text-right">HQLA</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-[#F0F3FA]">
+                            {QUARTER_ORDER.map((q) => {
+                              const liq = QUARTERLY_SERIES[raw.id]?.[q]?.liquidity;
+                              const isSel = q === selectedQuarter;
+                              return (
+                                <tr
+                                  key={q}
+                                  onClick={() => handleSelectQuarter(q)}
+                                  className={`cursor-pointer ${
+                                    isSel ? 'bg-[#F0F3FA]/80 font-bold text-[#131722]' : 'hover:bg-[#F8F9FD] text-[#434651]'
+                                  }`}
+                                >
+                                  <td className="py-1.5 tabular-nums">{q}</td>
+                                  <td className="py-1.5 text-right tabular-nums">
+                                    {liq?.lcrPct !== undefined ? `${liq.lcrPct.toFixed(2)}%` : '-'}
+                                  </td>
+                                  <td className="py-1.5 text-right tabular-nums">
+                                    {liq?.nsfrPct !== undefined ? `${liq.nsfrPct.toFixed(2)}%` : '-'}
+                                  </td>
+                                  <td className="py-1.5 text-right tabular-nums">
+                                    {liq?.hqlaEok ? formatEok(liq.hqlaEok) : '-'}
+                                  </td>
+                                </tr>
+                              );
+                            })}
+                          </tbody>
+                        </table>
+                      </div>
+                    </section>
+                  </div>
+                </>
               )}
             </div>
           )}
