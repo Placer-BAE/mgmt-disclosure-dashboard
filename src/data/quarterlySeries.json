@@ -1022,7 +1022,7 @@
       "totalLoansEok": 4107620,
       "nplAmountEok": 24255,
       "nplPct": 0.59,
-      "nplCoveragePct": 38.71,
+      "nplCoveragePct": 136.62,
       "totalAssetsEok": 6443588,
       "creditRwaEok": 2440742,
       "netIncomeQuarterEok": 11277,
@@ -1090,7 +1090,8 @@
       "assetQualityDetail": {
         "nonAccrualEok": 22482,
         "nonAccrualPct": 0.55,
-        "bankNplPct": 0.29
+        "bankNplPct": 0.29,
+        "totalAllowanceEok": 33136
       }
     },
     "2025-2Q": {
@@ -1113,7 +1114,7 @@
       "totalLoansEok": 4166878,
       "nplAmountEok": 26137,
       "nplPct": 0.63,
-      "nplCoveragePct": 37.12,
+      "nplCoveragePct": 128.32,
       "totalAssetsEok": 6420430,
       "creditRwaEok": 2421460,
       "netIncomeQuarterEok": 11733,
@@ -1181,7 +1182,8 @@
       "assetQualityDetail": {
         "nonAccrualEok": 24376,
         "nonAccrualPct": 0.58,
-        "bankNplPct": 0.35
+        "bankNplPct": 0.35,
+        "totalAllowanceEok": 33538
       }
     },
     "2025-3Q": {
@@ -1204,7 +1206,7 @@
       "totalLoansEok": 4275151,
       "nplAmountEok": 26753,
       "nplPct": 0.63,
-      "nplCoveragePct": 38.71,
+      "nplCoveragePct": 125.43,
       "totalAssetsEok": 6590777,
       "creditRwaEok": 2486393,
       "netIncomeQuarterEok": 11324,
@@ -1272,7 +1274,8 @@
       "assetQualityDetail": {
         "nonAccrualEok": 24944,
         "nonAccrualPct": 0.58,
-        "bankNplPct": 0.35
+        "bankNplPct": 0.35,
+        "totalAllowanceEok": 33555
       }
     },
     "2025-4Q": {
@@ -1295,7 +1298,7 @@
       "totalLoansEok": 4302573,
       "nplAmountEok": 25379,
       "nplPct": 0.59,
-      "nplCoveragePct": 40.88,
+      "nplCoveragePct": 134.95,
       "totalAssetsEok": 6745907,
       "creditRwaEok": 2482244,
       "netIncomeQuarterEok": 5695,
@@ -1363,7 +1366,8 @@
       "assetQualityDetail": {
         "nonAccrualEok": 23208,
         "nonAccrualPct": 0.54,
-        "bankNplPct": 0.35
+        "bankNplPct": 0.35,
+        "totalAllowanceEok": 34248
       }
     },
     "2026-1Q": {
@@ -1386,7 +1390,7 @@
       "totalLoansEok": 4398402,
       "nplAmountEok": 27358,
       "nplPct": 0.62,
-      "nplCoveragePct": 39.6,
+      "nplCoveragePct": 125.19,
       "totalAssetsEok": 6853676,
       "creditRwaEok": 2591304,
       "netIncomeQuarterEok": 12100,
@@ -1454,7 +1458,8 @@
       "assetQualityDetail": {
         "nonAccrualEok": 25135,
         "nonAccrualPct": 0.57,
-        "bankNplPct": 0.37
+        "bankNplPct": 0.37,
+        "totalAllowanceEok": 34249
       }
     },
     "2026-2Q": {
@@ -1477,7 +1482,7 @@
       "totalLoansEok": 4452520,
       "nplAmountEok": 34009,
       "nplPct": 0.76,
-      "nplCoveragePct": 36.7,
+      "nplCoveragePct": 106.2,
       "totalAssetsEok": 7134628,
       "creditRwaEok": 2670772,
       "netIncomeQuarterEok": 11929,
@@ -1545,7 +1550,8 @@
       "assetQualityDetail": {
         "nonAccrualEok": 31964,
         "nonAccrualPct": 0.72,
-        "bankNplPct": 0.48
+        "bankNplPct": 0.48,
+        "totalAllowanceEok": 36119
       }
     },
     "2026-3Q": {
@@ -1568,7 +1574,7 @@
       "totalLoansEok": 4418468,
       "nplAmountEok": 33822,
       "nplPct": 0.77,
-      "nplCoveragePct": 36.72,
+      "nplCoveragePct": 109.33,
       "totalAssetsEok": 7056409,
       "creditRwaEok": 2593508,
       "netIncomeQuarterEok": 12214,
@@ -1636,7 +1642,8 @@
       "assetQualityDetail": {
         "nonAccrualEok": 32024,
         "nonAccrualPct": 0.72,
-        "bankNplPct": 0.48
+        "bankNplPct": 0.48,
+        "totalAllowanceEok": 36978
       }
     }
   },

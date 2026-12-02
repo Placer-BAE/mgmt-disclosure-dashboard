@@ -10,6 +10,7 @@ import type {
 } from '../types/holding';
 import { formatEok, QUARTER_LABELS, QUARTER_ORDER } from '../utils/metrics';
 import { HoldingLogo } from './HoldingLogo';
+import { InfoPopover } from './InfoPopover';
 
 type QuarterlySeriesMap = Record<HoldingId, Record<QuarterId, QuarterlySnapshot>>;
 const QUARTERLY_SERIES = quarterlySeriesData as unknown as QuarterlySeriesMap;
@@ -245,7 +246,17 @@ export function AssetQualityDetailView({
         <section>
           <div className="flex items-baseline justify-between mb-3">
             <div>
-              <h3 className="text-base font-bold text-[#131722]">대손충당금 적립 및 연환산 대손비용률 (CCR) 비교</h3>
+              <div className="flex items-center gap-1.5">
+                <h3 className="text-base font-bold text-[#131722]">대손충당금 적립 및 연환산 대손비용률 (CCR) 비교</h3>
+                <InfoPopover
+                  title="대손충당금 적립률 산출 기준"
+                  items={[
+                    '5대 지주 공통으로 대손준비금을 제외한 회계상 총 대손충당금 ÷ 고정이하여신(NPL) 기준으로 비교합니다.',
+                    '하나금융 경영공시 표는 고정이하여신 전용 충당금 기준(예: 26.2Q 36.70%)으로 기재되어 있어, 동일 비교를 위해 공시 내 연결 총 대손충당금 잔액(3조 6,119억) ÷ NPL 기준으로 보정했습니다.',
+                    'KB금융 2025.1Q~3Q 및 2026.3Q는 경영공시 원문이 이미지 파일이어서 DART 분기보고서 요약 기준 수치가 반영되어 있습니다.',
+                  ]}
+                />
+              </div>
               <p className="text-xs text-[#6A6D78] mt-0.5">
                 연환산 대손비용률(CCR) = (누적 신용손실충당금전입액 × 연환산배수) ÷ 연결 총여신 (bp)
               </p>
@@ -323,9 +334,6 @@ export function AssetQualityDetailView({
               </tbody>
             </table>
           </div>
-          <p className="text-[11px] text-[#787B86] mt-3">
-            * 하나금융의 공시 적립률은 '고정이하여신에 대한 대손충당금 적립률'(정상·요주의 충당금 제외) 기준이므로 타 지주(총 대손충당금 ÷ NPL)와 단순 수평 비교 시 유의가 필요합니다.
-          </p>
         </section>
       )}
 
@@ -408,9 +416,19 @@ export function AssetQualityDetailView({
           <div>
             <div className="flex items-baseline justify-between mb-3">
               <div>
-                <h3 className="text-base font-bold text-[#131722]">분기별 대손충당금 적립률 추이</h3>
+                <div className="flex items-center gap-1.5">
+                  <h3 className="text-base font-bold text-[#131722]">분기별 대손충당금 적립률 추이</h3>
+                  <InfoPopover
+                    title="적립률 시계열 기준 안내"
+                    items={[
+                      'KB·신한·우리·농협은 「은행감독업무시행세칙」 기준(대손준비금 제외, 총 대손충당금 ÷ NPL)입니다.',
+                      '하나금융은 공시 내 연결 총 대손충당금 잔액 ÷ NPL 기준으로 타 지주와 동일 기준 보정했습니다.',
+                      'KB금융 2025.1Q~3Q 및 2026.3Q는 DART 보고서 기준 수치가 반영되어 경영공시 분기(25.4Q~26.2Q)와 기준 차이가 있습니다.',
+                    ]}
+                  />
+                </div>
                 <p className="text-xs text-[#6A6D78] mt-0.5">
-                  각 지주 경영공시(및 DART 요약) 기준 분기별 NPL 커버리지 비율 추이
+                  5대 지주 분기별 NPL 커버리지 비율 추이 (총 대손충당금 ÷ 고정이하여신)
                 </p>
               </div>
               <span className="text-[11px] text-[#787B86]">단위: %</span>

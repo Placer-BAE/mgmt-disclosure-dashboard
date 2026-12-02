@@ -9,6 +9,7 @@ import type {
 } from '../types/holding';
 import { formatEok, QUARTER_LABELS } from '../utils/metrics';
 import { HoldingLogo } from './HoldingLogo';
+import { InfoPopover } from './InfoPopover';
 
 interface OverviewDetailRow {
   raw: HoldingRawData;
@@ -256,7 +257,16 @@ export function OverviewDetailView({
         <section>
           <div className="flex items-baseline justify-between mb-3">
             <div>
-              <h3 className="text-base font-bold text-[#131722]">연결 재무상태표 및 자본구조 비교</h3>
+              <div className="flex items-center gap-1.5">
+                <h3 className="text-base font-bold text-[#131722]">연결 재무상태표 및 자본구조 비교</h3>
+                <InfoPopover
+                  title="재무상태표 공시 안내"
+                  items={[
+                    '일부 분기(KB DART 요약보고서 등)는 연결재무상태표 세부 부채·자본 항목이 미제공되어 하이픈(-)으로 표기됩니다.',
+                    '자기자본비율 = 연결 자본총계 ÷ 연결 총자산, 부채비율 = 연결 총부채 ÷ 연결 자본총계 기준입니다.',
+                  ]}
+                />
+              </div>
               <p className="text-xs text-[#6A6D78] mt-0.5">
                 연결재무상태표 기말 기준 · 자기자본비율 = 자본총계 ÷ 자산총계 · 부채비율 = 부채총계 ÷ 자본총계
               </p>
@@ -332,9 +342,6 @@ export function OverviewDetailView({
               </tbody>
             </table>
           </div>
-          <p className="text-[11px] text-[#787B86] mt-3">
-            * 일부 분기(KB DART 요약보고서 등)는 연결재무상태표 세부 부채·자본 항목이 미제공되어 하이픈(-)으로 표기됩니다.
-          </p>
         </section>
       )}
 
@@ -343,7 +350,16 @@ export function OverviewDetailView({
         <section>
           <div className="flex items-baseline justify-between mb-3">
             <div>
-              <h3 className="text-base font-bold text-[#131722]">5대 지주 업권별 핵심 자회사 순이익 비교</h3>
+              <div className="flex items-center gap-1.5">
+                <h3 className="text-base font-bold text-[#131722]">5대 지주 업권별 핵심 자회사 순이익 비교</h3>
+                <InfoPopover
+                  title="업권별 집계 기준 안내"
+                  items={[
+                    '우리금융 생명보험은 동양생명·ABL생명 합산 기준입니다.',
+                    'NH농협금융은 카드 부문이 NH농협은행 내 사업부로 포함되어 있어 카드 열이 하이픈(-)으로 표기됩니다.',
+                  ]}
+                />
+              </div>
               <p className="text-xs text-[#6A6D78] mt-0.5">
                 2026년 상반기(6월 말) 별도 기준 · 은행·카드·증권·생명보험·손해보험·캐피탈 업권 합산 비교
               </p>
@@ -415,9 +431,6 @@ export function OverviewDetailView({
               </tbody>
             </table>
           </div>
-          <p className="text-[11px] text-[#787B86] mt-3">
-            * 우리금융 생명보험은 동양생명·ABL생명 합산, NH농협금융은 카드 부문이 NH농협은행 내 사업부로 포함되어 카드 열이 하이픈(-) 표기됩니다.
-          </p>
         </section>
       )}
     </div>
