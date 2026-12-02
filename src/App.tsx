@@ -364,8 +364,8 @@ export function App() {
               <SubTabBar
                 items={[
                   { id: 'main', label: `개요 (${raw.shortName})` },
-                  { id: 'tiers', label: '자본 계층 (CC1)' },
-                  { id: 'ov1', label: 'RWA 세부 (OV1)' },
+                  { id: 'tiers', label: '자본 계층 구성' },
+                  { id: 'ov1', label: 'RWA 세부 산출' },
                   { id: 'kics', label: '보험 K-ICS' },
                 ]}
                 activeId={capitalDetail ?? 'main'}

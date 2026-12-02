@@ -129,16 +129,16 @@ export function CapitalDetailView({
           <div className="flex items-baseline justify-between mb-3">
             <div>
               <div className="flex items-center gap-1.5">
-                <h3 className="text-base font-bold text-[#131722]">위험가중자산(RWA) 세부 산출 내역 비교 (OV1)</h3>
+                <h3 className="text-base font-bold text-[#131722]">위험가중자산(RWA) 세부 산출 내역 비교</h3>
                 <InfoPopover
-                  title="공시 출처 (위험가중자산 개황 OV1)"
+                  title="공시 출처 (위험가중자산 개황)"
                   items={rows.map(
                     ({ raw, qoq }) => `${raw.shortName}: ${qoq.current?.sources?.ov1 ?? '해당 분기 미제공'}`,
                   )}
                 />
               </div>
               <p className="text-xs text-[#6A6D78] mt-0.5">
-                바젤Ⅲ OV1 공시 서식 기준 · 신용(표준/IRB) · CCR · CVA · 주식 · 집합투자증권 · 250% 적용 · 시장 · 운영
+                바젤Ⅲ 위험가중자산 공시 기준 · 신용(표준/IRB) · CCR · CVA · 주식 · 집합투자증권 · 250% 적용 · 시장 · 운영
               </p>
             </div>
           </div>
