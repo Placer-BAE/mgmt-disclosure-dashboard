@@ -315,41 +315,90 @@ export function App() {
                   onSelectQuarter={handleSelectQuarter}
                 />
 
-                <div className="grid grid-cols-2 md:grid-cols-5 gap-y-6 md:divide-x md:divide-[#E0E3EB] py-3 border-b border-[#E0E3EB]">
-                  <MetricItem
-                    label={`보통주자본 (${selectedQuarter})`}
-                    value={qoq.current?.cet1CapitalEok ? formatEok(qoq.current.cet1CapitalEok) : '미제공'}
-                    sub={qoq.cet1Pct !== null ? `CET1 비율 ${qoq.cet1Pct.toFixed(2)}%` : '-'}
-                    positive
-                  />
-                  <MetricItem
-                    label="기본자본 (Tier 1)"
-                    value={qoq.current?.tier1CapitalEok ? formatEok(qoq.current.tier1CapitalEok) : '미제공'}
-                    sub={qoq.tier1Pct !== null ? `기본자본비율 ${qoq.tier1Pct.toFixed(2)}%` : '-'}
-                  />
-                  <MetricItem
-                    label="총자본 (BIS)"
-                    value={qoq.current?.bisCapitalEok ? formatEok(qoq.current.bisCapitalEok) : '미제공'}
-                    sub={qoq.bisPct !== null ? `총자본비율 ${qoq.bisPct.toFixed(2)}%` : '-'}
-                  />
-                  <MetricItem
-                    label="바젤Ⅲ 레버리지비율"
-                    value={
-                      qoq.current?.leverageRatioPct !== undefined && qoq.current?.leverageRatioPct !== null
-                        ? `${qoq.current.leverageRatioPct.toFixed(2)}%`
-                        : '미제공'
-                    }
-                    sub="기본자본 ÷ 총익스포저"
-                  />
-                  <MetricItem
-                    label="RWA 밀도"
-                    value={qoq.rwaDensityPct !== null ? `${qoq.rwaDensityPct.toFixed(2)}%` : '미제공'}
-                    sub={
-                      qoq.rwaDensityDiffQoQPp !== null
-                        ? `총RWA ÷ 연결총자산 (QoQ ${qoq.rwaDensityDiffQoQPp > 0 ? '+' : ''}${qoq.rwaDensityDiffQoQPp.toFixed(2)}%p)`
-                        : '총RWA ÷ 연결총자산'
-                    }
-                  />
+                <div className="divide-y divide-[#E0E3EB] border-b border-[#E0E3EB]">
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:divide-x md:divide-[#E0E3EB] py-3">
+                    <MetricItem
+                      label={`보통주자본 (${selectedQuarter})`}
+                      value={qoq.current?.cet1CapitalEok ? formatEok(qoq.current.cet1CapitalEok) : '미제공'}
+                      sub={qoq.cet1Pct !== null ? `CET1 비율 ${qoq.cet1Pct.toFixed(2)}%` : '-'}
+                      positive
+                    />
+                    <MetricItem
+                      label="기본자본 (Tier 1)"
+                      value={qoq.current?.tier1CapitalEok ? formatEok(qoq.current.tier1CapitalEok) : '미제공'}
+                      sub={qoq.tier1Pct !== null ? `기본자본비율 ${qoq.tier1Pct.toFixed(2)}%` : '-'}
+                    />
+                    <MetricItem
+                      label="총자본 (BIS)"
+                      value={qoq.current?.bisCapitalEok ? formatEok(qoq.current.bisCapitalEok) : '미제공'}
+                      sub={qoq.bisPct !== null ? `총자본비율 ${qoq.bisPct.toFixed(2)}%` : '-'}
+                    />
+                    <MetricItem
+                      label="바젤Ⅲ 레버리지비율"
+                      value={
+                        qoq.current?.leverageRatioPct !== undefined && qoq.current?.leverageRatioPct !== null
+                          ? `${qoq.current.leverageRatioPct.toFixed(2)}%`
+                          : '미제공'
+                      }
+                      sub="기본자본 ÷ 총익스포저"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-y-6 sm:divide-x sm:divide-[#E0E3EB] py-3">
+                    <MetricItem
+                      label="RWA 밀도"
+                      value={qoq.rwaDensityPct !== null ? `${qoq.rwaDensityPct.toFixed(2)}%` : '미제공'}
+                      sub={
+                        qoq.rwaDensityDiffQoQPp !== null
+                          ? `총RWA ÷ 연결총자산 (QoQ ${qoq.rwaDensityDiffQoQPp > 0 ? '+' : ''}${qoq.rwaDensityDiffQoQPp.toFixed(2)}%p)`
+                          : '총RWA ÷ 연결총자산'
+                      }
+                    />
+                    <MetricItem
+                      label="유동성커버리지비율 (LCR)"
+                      value={
+                        qoq.current?.liquidity?.lcrPct !== undefined
+                          ? `${qoq.current.liquidity.lcrPct.toFixed(2)}%`
+                          : '미제공'
+                      }
+                      sub={(() => {
+                        const cur = qoq.current?.liquidity?.lcrPct;
+                        const prev = qoq.previous?.liquidity?.lcrPct;
+                        if (cur !== undefined && prev !== undefined) {
+                          const d = cur - prev;
+                          return `규제 100% · QoQ ${d > 0 ? '+' : ''}${d.toFixed(2)}%p`;
+                        }
+                        return '고유동성자산 ÷ 순유출 (규제 100%)';
+                      })()}
+                      positive={
+                        qoq.current?.liquidity?.lcrPct !== undefined
+                          ? qoq.current.liquidity.lcrPct >= 100
+                          : undefined
+                      }
+                    />
+                    <MetricItem
+                      label="순안정자금조달비율 (NSFR)"
+                      value={
+                        qoq.current?.liquidity?.nsfrPct !== undefined
+                          ? `${qoq.current.liquidity.nsfrPct.toFixed(2)}%`
+                          : '미제공'
+                      }
+                      sub={(() => {
+                        const cur = qoq.current?.liquidity?.nsfrPct;
+                        const prev = qoq.previous?.liquidity?.nsfrPct;
+                        if (cur !== undefined && prev !== undefined) {
+                          const d = cur - prev;
+                          return `규제 100% · QoQ ${d > 0 ? '+' : ''}${d.toFixed(2)}%p`;
+                        }
+                        return '안정자금가용 ÷ 조달필요 (규제 100%)';
+                      })()}
+                      positive={
+                        qoq.current?.liquidity?.nsfrPct !== undefined
+                          ? qoq.current.liquidity.nsfrPct >= 100
+                          : undefined
+                      }
+                    />
+                  </div>
                 </div>
 
                 {/* 상세 비교 장표 드릴다운 진입 카드 3종 */}
