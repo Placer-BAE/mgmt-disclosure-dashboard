@@ -1,4 +1,3 @@
-import { ArrowLeft } from 'lucide-react';
 import quarterlySeriesData from '../data/quarterlySeries.json';
 import type {
   AssetQualityDetailSection,
@@ -8,7 +7,7 @@ import type {
   QuarterId,
   QuarterlySnapshot,
 } from '../types/holding';
-import { formatEok, QUARTER_LABELS, QUARTER_ORDER } from '../utils/metrics';
+import { formatEok, QUARTER_ORDER } from '../utils/metrics';
 import { HoldingLogo } from './HoldingLogo';
 import { InfoPopover } from './InfoPopover';
 
@@ -22,19 +21,11 @@ interface AssetQualityDetailRow {
 
 interface AssetQualityDetailViewProps {
   section: AssetQualityDetailSection;
-  onChangeSection: (sec: AssetQualityDetailSection) => void;
-  onBack: () => void;
   rows: AssetQualityDetailRow[];
   selectedId: HoldingId;
   selectedQuarter: QuarterId;
   onSelectHolding: (id: HoldingId) => void;
 }
-
-const SUB_TABS: { id: AssetQualityDetailSection; label: string }[] = [
-  { id: 'npl', label: 'NPL · 무수익여신 · 은행 비교' },
-  { id: 'creditCost', label: '충당금 적립 · 대손비용률 (CCR)' },
-  { id: 'trend', label: '분기별 건전성 추이 (7개 분기)' },
-];
 
 const FLAGSHIP_BANK: Record<HoldingId, string> = {
   KB: 'KB국민은행',
@@ -53,8 +44,6 @@ function annualizeFactor(q: QuarterId): number {
 
 export function AssetQualityDetailView({
   section,
-  onChangeSection,
-  onBack,
   rows,
   selectedId,
   selectedQuarter,
@@ -64,40 +53,6 @@ export function AssetQualityDetailView({
 
   return (
     <div className="space-y-6">
-      {/* Drill-down top bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E0E3EB]">
-        <div className="space-y-1">
-          <button
-            type="button"
-            onClick={onBack}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2962FF] hover:underline cursor-pointer"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            자산건전성으로 돌아가기
-          </button>
-          <h2 className="text-xl font-bold text-[#131722] tracking-tight">
-            자산건전성 상세 비교 · {QUARTER_LABELS[selectedQuarter]}
-          </h2>
-        </div>
-
-        <div className="flex items-center gap-1.5 overflow-x-auto">
-          {SUB_TABS.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => onChangeSection(t.id)}
-              className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                section === t.id
-                  ? 'bg-[#131722] text-white'
-                  : 'bg-[#F0F3FA] text-[#131722] hover:bg-[#E0E3EB]'
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
       {/* Section 1: NPL · 무수익여신 · 주력 은행 vs 그룹 비교 */}
       {section === 'npl' && (
         <section className="space-y-6">

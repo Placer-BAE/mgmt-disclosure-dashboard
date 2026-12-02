@@ -1,13 +1,11 @@
-import { ArrowLeft } from 'lucide-react';
 import type {
   ComputedHoldingMetrics,
   HoldingId,
   HoldingRawData,
   OverviewDetailSection,
   QuarterComparisonMetrics,
-  QuarterId,
 } from '../types/holding';
-import { formatEok, QUARTER_LABELS } from '../utils/metrics';
+import { formatEok } from '../utils/metrics';
 import { HoldingLogo } from './HoldingLogo';
 import { InfoPopover } from './InfoPopover';
 
@@ -19,19 +17,10 @@ interface OverviewDetailRow {
 
 interface OverviewDetailViewProps {
   section: OverviewDetailSection;
-  onChangeSection: (sec: OverviewDetailSection) => void;
-  onBack: () => void;
   rows: OverviewDetailRow[];
   selectedId: HoldingId;
-  selectedQuarter: QuarterId;
   onSelectHolding: (id: HoldingId) => void;
 }
-
-const SUB_TABS: { id: OverviewDetailSection; label: string }[] = [
-  { id: 'income', label: '연결 손익 · 수익성 (IS · CIR)' },
-  { id: 'balance', label: '연결 재무상태표 (BS · 자본구조)' },
-  { id: 'subsidiaries', label: '업권별 자회사 순이익 비교' },
-];
 
 type SectorKey = 'bank' | 'card' | 'sec' | 'life' | 'nonlife' | 'capital';
 
@@ -54,49 +43,12 @@ function sumSectorProfit(raw: HoldingRawData, sector: SectorKey): number | null 
 
 export function OverviewDetailView({
   section,
-  onChangeSection,
-  onBack,
   rows,
   selectedId,
-  selectedQuarter,
   onSelectHolding,
 }: OverviewDetailViewProps) {
   return (
     <div className="space-y-6">
-      {/* Drill-down top bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E0E3EB]">
-        <div className="space-y-1">
-          <button
-            type="button"
-            onClick={onBack}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2962FF] hover:underline cursor-pointer"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            경영개요로 돌아가기
-          </button>
-          <h2 className="text-xl font-bold text-[#131722] tracking-tight">
-            경영개요 상세 비교 · {QUARTER_LABELS[selectedQuarter]}
-          </h2>
-        </div>
-
-        <div className="flex items-center gap-1.5 overflow-x-auto">
-          {SUB_TABS.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => onChangeSection(t.id)}
-              className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                section === t.id
-                  ? 'bg-[#131722] text-white'
-                  : 'bg-[#F0F3FA] text-[#131722] hover:bg-[#E0E3EB]'
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
       {/* Section 1: 연결 손익계산서 · 수익성 비교 */}
       {section === 'income' && (
         <section className="space-y-6">

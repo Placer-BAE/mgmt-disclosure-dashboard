@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Calendar, ChevronRight, Search } from 'lucide-react';
+import { Calendar, Search } from 'lucide-react';
 import { AssetQualityDetailView } from './components/AssetQualityDetailView';
-import { AssetQualityTable } from './components/AssetQualityTable';
 import { CapitalDetailView } from './components/CapitalDetailView';
 import { Cet1DetailModal } from './components/Cet1DetailModal';
+import { HoldingReportView } from './components/HoldingReportView';
 import { HorizontalBarList } from './components/HorizontalBarList';
+import { InfoPopover } from './components/InfoPopover';
 import { MetricsGlossary } from './components/MetricsGlossary';
 import { OverviewDetailView } from './components/OverviewDetailView';
 import { PeerComparisonTable } from './components/PeerComparisonTable';
@@ -12,6 +13,7 @@ import { SparklineCard } from './components/SparklineCard';
 import { TrendAreaChart } from './components/TrendAreaChart';
 import { WaterfallChart } from './components/WaterfallChart';
 import { HOLDINGS_RAW } from './data/holdingsRaw';
+import quarterlySeriesData from './data/quarterlySeries.json';
 import { fetchHoldingDisclosures } from './services/disclosureApi';
 import type {
   AssetQualityDetailSection,
@@ -21,6 +23,7 @@ import type {
   HoldingRawData,
   OverviewDetailSection,
   QuarterId,
+  QuarterlySnapshot,
 } from './types/holding';
 import {
   computeHoldingMetrics,
@@ -31,11 +34,15 @@ import {
   QUARTER_ORDER,
 } from './utils/metrics';
 
+type QuarterlySeriesMap = Record<HoldingId, Record<QuarterId, QuarterlySnapshot>>;
+const QUARTERLY_SERIES = quarterlySeriesData as unknown as QuarterlySeriesMap;
+
 const TABS: { id: DashboardTab; label: string }[] = [
   { id: 'overview', label: '경영개요' },
   { id: 'capital', label: '자본적정성 및 유동성' },
   { id: 'assetQuality', label: '자산건전성' },
   { id: 'comparison', label: '5대 지주 비교' },
+  { id: 'report', label: '지주별 리포트' },
 ];
 
 const QUARTER_OPTIONS = [...QUARTER_ORDER].reverse();
@@ -245,146 +252,115 @@ export function App() {
 
         {/* Tab Content (중복 0%) */}
         <main key={`${raw.id}-${selectedQuarter}-${activeTab}`} className="space-y-10">
-          {activeTab === 'overview' &&
-            (overviewDetail !== null ? (
-              <OverviewDetailView
-                key={`${selectedQuarter}-${overviewDetail}`}
-                section={overviewDetail}
-                onChangeSection={setOverviewDetail}
-                onBack={() => setOverviewDetail(null)}
-                rows={filteredList}
-                selectedId={raw.id}
-                selectedQuarter={selectedQuarter}
-                onSelectHolding={handleSelectHolding}
+          {activeTab === 'overview' && (
+            <div className="space-y-8">
+              <SubTabBar
+                items={[
+                  { id: 'main', label: `개요 (${raw.shortName})` },
+                  { id: 'income', label: '연결 손익 · CIR' },
+                  { id: 'balance', label: '연결 재무상태표' },
+                  { id: 'subsidiaries', label: '업권별 자회사 비교' },
+                ]}
+                activeId={overviewDetail ?? 'main'}
+                onChange={(id) => setOverviewDetail(id === 'main' ? null : (id as OverviewDetailSection))}
               />
-            ) : (
-              <>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:divide-x md:divide-[#E0E3EB] py-3 border-y border-[#E0E3EB]">
-                  <MetricItem
-                    label="지배주주 연결순이익"
-                    value={qoq.netIncomeCumEok !== null ? formatEok(qoq.netIncomeCumEok) : '미제공'}
-                    sub={
-                      selectedQuarter.endsWith('-1Q')
-                        ? qoq.current?.netIncomeTotalCumEok
-                          ? `연결 총순익 ${formatEok(qoq.current.netIncomeTotalCumEok)}`
-                          : '1분기 연결 기준'
-                        : qoq.netIncomeQuarterEok !== null
-                          ? `당분기 연결 순증 +${formatEok(qoq.netIncomeQuarterEok)}`
-                          : '공시 기준 누적'
-                    }
-                    positive={qoq.netIncomeCumEok !== null ? qoq.netIncomeCumEok >= 0 : undefined}
-                  />
-                  <MetricItem
-                    label="연결 총자산"
-                    value={qoq.totalAssetsEok !== null ? formatEok(qoq.totalAssetsEok) : '미제공'}
-                    sub={
-                      qoq.totalAssetsEok !== null && qoq.previous?.totalAssetsEok
-                        ? `전분기 대비 ${qoq.totalAssetsEok - qoq.previous.totalAssetsEok >= 0 ? '+' : ''}${formatEok(qoq.totalAssetsEok - qoq.previous.totalAssetsEok)}`
-                        : '연결재무상태표 기준'
-                    }
-                  />
-                  <MetricItem
-                    label="ROE (연환산)"
-                    value={qoq.roePct !== null ? `${qoq.roePct.toFixed(2)}%` : '미제공'}
-                    sub={
-                      qoq.roeDiffQoQPp !== null
-                        ? `전분기 대비 ${qoq.roeDiffQoQPp > 0 ? '+' : ''}${qoq.roeDiffQoQPp.toFixed(2)}%p`
-                        : '연환산 기준'
-                    }
-                    positive={qoq.roeDiffQoQPp !== null ? qoq.roeDiffQoQPp >= 0 : undefined}
-                  />
-                  <MetricItem
-                    label="비은행 이익 기여도"
-                    value={`${metrics.nonBankProfitRatioPct.toFixed(1)}%`}
-                    sub="2026년 상반기 흑자 자회사 기준"
-                  />
-                </div>
 
-                {/* 경영개요 상세 비교 장표 드릴다운 진입 카드 3종 */}
-                <section className="space-y-3">
-                  <div className="flex items-baseline justify-between">
-                    <h3 className="text-sm font-bold text-[#131722]">세부 공시 장표 비교</h3>
-                    <span className="text-xs text-[#787B86]">항목을 선택하면 5대 지주 상세 비교표로 이동합니다</span>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <button
-                      type="button"
-                      onClick={() => setOverviewDetail('income')}
-                      className="group text-left rounded-lg border border-[#E0E3EB] bg-white hover:bg-[#F8F9FD] hover:border-[#131722] px-4 py-3.5 transition-colors cursor-pointer"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="text-[13px] font-bold text-[#131722]">연결 손익 · 수익성 (IS · CIR)</span>
-                        <ChevronRight className="h-4 w-4 text-[#787B86] group-hover:text-[#131722]" />
-                      </div>
-                      <p className="text-xs text-[#6A6D78] mt-1">
-                        순이자 · 순수수료 · 비이자이익 · 일반관리비 · CIR 5대 지주 비교
-                      </p>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setOverviewDetail('balance')}
-                      className="group text-left rounded-lg border border-[#E0E3EB] bg-white hover:bg-[#F8F9FD] hover:border-[#131722] px-4 py-3.5 transition-colors cursor-pointer"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="text-[13px] font-bold text-[#131722]">연결 재무상태표 (BS · 자본구조)</span>
-                        <ChevronRight className="h-4 w-4 text-[#787B86] group-hover:text-[#131722]" />
-                      </div>
-                      <p className="text-xs text-[#6A6D78] mt-1">
-                        총자산 · 총부채 · 자본총계 · 예수부채 · 자기자본비율 비교
-                      </p>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setOverviewDetail('subsidiaries')}
-                      className="group text-left rounded-lg border border-[#E0E3EB] bg-white hover:bg-[#F8F9FD] hover:border-[#131722] px-4 py-3.5 transition-colors cursor-pointer"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="text-[13px] font-bold text-[#131722]">업권별 자회사 순이익 비교</span>
-                        <ChevronRight className="h-4 w-4 text-[#787B86] group-hover:text-[#131722]" />
-                      </div>
-                      <p className="text-xs text-[#6A6D78] mt-1">
-                        은행 · 카드 · 증권 · 생보 · 손보 · 캐피탈 5대 지주 순익 비교
-                      </p>
-                    </button>
-                  </div>
-                </section>
-
-                <HorizontalBarList
-                  title={`${raw.name} 자회사별 당기순이익`}
-                  subtitle="2026년 상반기(6월 말) 별도 기준 · 은행·카드·증권·생보·손보·캐피탈 순"
-                  badgeText={`지배순익 ${formatEok(raw.netIncomeAttrEok)}`}
-                  items={metrics.subsidiaryShares.map((sub) => ({
-                    name: sub.name,
-                    detail: sub.note,
-                    valueLabel: formatEok(sub.profitEok),
-                    sharePct: sub.sharePct,
-                    color: sub.color,
-                  }))}
+              {overviewDetail !== null ? (
+                <OverviewDetailView
+                  key={`${selectedQuarter}-${overviewDetail}`}
+                  section={overviewDetail}
+                  rows={filteredList}
+                  selectedId={raw.id}
+                  onSelectHolding={handleSelectHolding}
                 />
-              </>
-            ))}
+              ) : (
+                <>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:divide-x md:divide-[#E0E3EB] py-3 border-y border-[#E0E3EB]">
+                    <MetricItem
+                      label="지배주주 연결순이익"
+                      value={qoq.netIncomeCumEok !== null ? formatEok(qoq.netIncomeCumEok) : '미제공'}
+                      sub={
+                        selectedQuarter.endsWith('-1Q')
+                          ? qoq.current?.netIncomeTotalCumEok
+                            ? `연결 총순익 ${formatEok(qoq.current.netIncomeTotalCumEok)}`
+                            : '1분기 연결 기준'
+                          : qoq.netIncomeQuarterEok !== null
+                            ? `당분기 연결 순증 +${formatEok(qoq.netIncomeQuarterEok)}`
+                            : '공시 기준 누적'
+                      }
+                      positive={qoq.netIncomeCumEok !== null ? qoq.netIncomeCumEok >= 0 : undefined}
+                    />
+                    <MetricItem
+                      label="연결 총자산"
+                      value={qoq.totalAssetsEok !== null ? formatEok(qoq.totalAssetsEok) : '미제공'}
+                      sub={
+                        qoq.totalAssetsEok !== null && qoq.previous?.totalAssetsEok
+                          ? `전분기 대비 ${qoq.totalAssetsEok - qoq.previous.totalAssetsEok >= 0 ? '+' : ''}${formatEok(qoq.totalAssetsEok - qoq.previous.totalAssetsEok)}`
+                          : '연결재무상태표 기준'
+                      }
+                    />
+                    <MetricItem
+                      label="ROE (연환산)"
+                      value={qoq.roePct !== null ? `${qoq.roePct.toFixed(2)}%` : '미제공'}
+                      sub={
+                        qoq.roeDiffQoQPp !== null
+                          ? `전분기 대비 ${qoq.roeDiffQoQPp > 0 ? '+' : ''}${qoq.roeDiffQoQPp.toFixed(2)}%p`
+                          : '연환산 기준'
+                      }
+                      positive={qoq.roeDiffQoQPp !== null ? qoq.roeDiffQoQPp >= 0 : undefined}
+                    />
+                    <MetricItem
+                      label="비은행 이익 기여도"
+                      value={`${metrics.nonBankProfitRatioPct.toFixed(1)}%`}
+                      sub="2026년 상반기 흑자 자회사 기준"
+                    />
+                  </div>
 
-          {activeTab === 'capital' &&
-            (capitalDetail !== null ? (
-              <CapitalDetailView
-                key={`${selectedQuarter}-${capitalDetail}`}
-                section={capitalDetail}
-                onChangeSection={setCapitalDetail}
-                onBack={() => setCapitalDetail(null)}
-                rows={filteredList}
-                selectedId={raw.id}
-                selectedQuarter={selectedQuarter}
-                onSelectHolding={handleSelectHolding}
+                  <HorizontalBarList
+                    title={`${raw.name} 자회사별 당기순이익`}
+                    subtitle="2026년 상반기(6월 말) 별도 기준 · 은행·카드·증권·생보·손보·캐피탈 순"
+                    badgeText={`지배순익 ${formatEok(raw.netIncomeAttrEok)}`}
+                    items={metrics.subsidiaryShares.map((sub) => ({
+                      name: sub.name,
+                      detail: sub.note,
+                      valueLabel: formatEok(sub.profitEok),
+                      sharePct: sub.sharePct,
+                      color: sub.color,
+                    }))}
+                  />
+                </>
+              )}
+            </div>
+          )}
+
+          {activeTab === 'capital' && (
+            <div className="space-y-8">
+              <SubTabBar
+                items={[
+                  { id: 'main', label: `개요 (${raw.shortName})` },
+                  { id: 'tiers', label: '자본 계층 (CC1)' },
+                  { id: 'ov1', label: 'RWA 세부 (OV1)' },
+                  { id: 'liquidity', label: '유동성 (LCR · NSFR)' },
+                ]}
+                activeId={capitalDetail ?? 'main'}
+                onChange={(id) => setCapitalDetail(id === 'main' ? null : (id as CapitalDetailSection))}
               />
-            ) : (
-              <>
-                <TrendAreaChart
-                  raw={raw}
-                  selectedQuarter={selectedQuarter}
-                  onSelectQuarter={handleSelectQuarter}
+
+              {capitalDetail !== null ? (
+                <CapitalDetailView
+                  key={`${selectedQuarter}-${capitalDetail}`}
+                  section={capitalDetail}
+                  rows={filteredList}
+                  selectedId={raw.id}
+                  onSelectHolding={handleSelectHolding}
                 />
+              ) : (
+                <>
+                  <TrendAreaChart
+                    raw={raw}
+                    selectedQuarter={selectedQuarter}
+                    onSelectQuarter={handleSelectQuarter}
+                  />
 
                 <div className="divide-y divide-[#E0E3EB] border-b border-[#E0E3EB]">
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:divide-x md:divide-[#E0E3EB] py-3">
@@ -471,57 +447,6 @@ export function App() {
                     />
                   </div>
                 </div>
-
-                {/* 상세 비교 장표 드릴다운 진입 카드 3종 */}
-                <section className="space-y-3">
-                  <div className="flex items-baseline justify-between">
-                    <h3 className="text-sm font-bold text-[#131722]">세부 공시 장표 비교</h3>
-                    <span className="text-xs text-[#787B86]">항목을 선택하면 5대 지주 상세 비교표로 이동합니다</span>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <button
-                      type="button"
-                      onClick={() => setCapitalDetail('tiers')}
-                      className="group text-left rounded-lg border border-[#E0E3EB] bg-white hover:bg-[#F8F9FD] hover:border-[#131722] px-4 py-3.5 transition-colors cursor-pointer"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="text-[13px] font-bold text-[#131722]">바젤Ⅲ 자본 계층 구성 (CC1)</span>
-                        <ChevronRight className="h-4 w-4 text-[#787B86] group-hover:text-[#131722]" />
-                      </div>
-                      <p className="text-xs text-[#6A6D78] mt-1">
-                        CET1 · 기타기본자본(AT1) · 보완자본(Tier2) 5대 지주 비교
-                      </p>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setCapitalDetail('ov1')}
-                      className="group text-left rounded-lg border border-[#E0E3EB] bg-white hover:bg-[#F8F9FD] hover:border-[#131722] px-4 py-3.5 transition-colors cursor-pointer"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="text-[13px] font-bold text-[#131722]">RWA 세부 산출 내역 (OV1)</span>
-                        <ChevronRight className="h-4 w-4 text-[#787B86] group-hover:text-[#131722]" />
-                      </div>
-                      <p className="text-xs text-[#6A6D78] mt-1">
-                        순수신용 · CCR · CVA · 주식 · 집합투자 · 250% · 시장 · 운영
-                      </p>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setCapitalDetail('liquidity')}
-                      className="group text-left rounded-lg border border-[#E0E3EB] bg-white hover:bg-[#F8F9FD] hover:border-[#131722] px-4 py-3.5 transition-colors cursor-pointer"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="text-[13px] font-bold text-[#131722]">유동성 지표 비교 (LCR · NSFR)</span>
-                        <ChevronRight className="h-4 w-4 text-[#787B86] group-hover:text-[#131722]" />
-                      </div>
-                      <p className="text-xs text-[#6A6D78] mt-1">
-                        고유동성자산(HQLA) · LCR · 안정자금가용(ASF) · NSFR 비교
-                      </p>
-                    </button>
-                  </div>
-                </section>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
                 <WaterfallChart
@@ -637,107 +562,231 @@ export function App() {
                 )}
               </div>
               </>
-            ))}
+              )}
+            </div>
+          )}
 
-          {activeTab === 'assetQuality' &&
-            (assetQualityDetail !== null ? (
-              <AssetQualityDetailView
-                key={`${selectedQuarter}-${assetQualityDetail}`}
-                section={assetQualityDetail}
-                onChangeSection={setAssetQualityDetail}
-                onBack={() => setAssetQualityDetail(null)}
-                rows={filteredList}
-                selectedId={raw.id}
-                selectedQuarter={selectedQuarter}
-                onSelectHolding={handleSelectHolding}
+          {activeTab === 'assetQuality' && (
+            <div className="space-y-8">
+              <SubTabBar
+                items={[
+                  { id: 'main', label: `개요 (${raw.shortName})` },
+                  { id: 'npl', label: 'NPL · 은행 비교' },
+                  { id: 'creditCost', label: '충당금 · CCR' },
+                  { id: 'trend', label: '7분기 추이' },
+                ]}
+                activeId={assetQualityDetail ?? 'main'}
+                onChange={(id) =>
+                  setAssetQualityDetail(id === 'main' ? null : (id as AssetQualityDetailSection))
+                }
               />
-            ) : (
-              <>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-y-6 sm:divide-x sm:divide-[#E0E3EB] py-3 border-y border-[#E0E3EB]">
-                  <MetricItem
-                    label={`연결 총여신 (${selectedQuarter})`}
-                    value={qoq.totalLoansEok !== null ? formatEok(qoq.totalLoansEok) : '미제공'}
-                    sub={
-                      qoq.totalLoansEok !== null && qoq.totalAssetsEok
-                        ? `총자산 대비 ${((qoq.totalLoansEok / qoq.totalAssetsEok) * 100).toFixed(1)}%`
-                        : '-'
-                    }
-                  />
-                  <MetricItem
-                    label="고정이하여신비율 (NPL)"
-                    value={qoq.nplPct !== null ? `${qoq.nplPct.toFixed(2)}%` : '미제공'}
-                    sub={
-                      qoq.nplDiffQoQBp !== null
-                        ? `전분기 대비 ${formatSignedBp(qoq.nplDiffQoQBp)}`
-                        : '-'
-                    }
-                    positive={qoq.nplDiffQoQBp !== null ? qoq.nplDiffQoQBp <= 0 : undefined}
-                  />
-                  <MetricItem
-                    label="대손충당금 적립률"
-                    value={qoq.nplCoveragePct !== null ? `${qoq.nplCoveragePct.toFixed(2)}%` : '미제공'}
-                    sub={qoq.current?.nplAmountEok ? `NPL ${formatEok(qoq.current.nplAmountEok)}` : '-'}
-                    positive={qoq.nplCoveragePct !== null ? qoq.nplCoveragePct >= 100 : undefined}
-                  />
-                </div>
 
-                {/* 자산건전성 상세 비교 장표 드릴다운 진입 카드 3종 */}
-                <section className="space-y-3">
-                  <div className="flex items-baseline justify-between">
-                    <h3 className="text-sm font-bold text-[#131722]">세부 공시 장표 비교</h3>
-                    <span className="text-xs text-[#787B86]">항목을 선택하면 5대 지주 상세 비교표로 이동합니다</span>
+              {assetQualityDetail !== null ? (
+                <AssetQualityDetailView
+                  key={`${selectedQuarter}-${assetQualityDetail}`}
+                  section={assetQualityDetail}
+                  rows={filteredList}
+                  selectedId={raw.id}
+                  selectedQuarter={selectedQuarter}
+                  onSelectHolding={handleSelectHolding}
+                />
+              ) : (
+                <>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:divide-x md:divide-[#E0E3EB] py-3 border-y border-[#E0E3EB]">
+                    <MetricItem
+                      label={`연결 총여신 (${selectedQuarter})`}
+                      value={qoq.totalLoansEok !== null ? formatEok(qoq.totalLoansEok) : '미제공'}
+                      sub={
+                        qoq.totalLoansEok !== null && qoq.totalAssetsEok
+                          ? `총자산 대비 ${((qoq.totalLoansEok / qoq.totalAssetsEok) * 100).toFixed(1)}%`
+                          : '-'
+                      }
+                    />
+                    <MetricItem
+                      label="고정이하여신비율 (NPL)"
+                      value={qoq.nplPct !== null ? `${qoq.nplPct.toFixed(2)}%` : '미제공'}
+                      sub={
+                        qoq.nplDiffQoQBp !== null
+                          ? `전분기 대비 ${formatSignedBp(qoq.nplDiffQoQBp)}`
+                          : '-'
+                      }
+                      positive={qoq.nplDiffQoQBp !== null ? qoq.nplDiffQoQBp <= 0 : undefined}
+                    />
+                    <MetricItem
+                      label="대손충당금 적립률"
+                      value={qoq.nplCoveragePct !== null ? `${qoq.nplCoveragePct.toFixed(2)}%` : '미제공'}
+                      sub={qoq.current?.nplAmountEok ? `NPL ${formatEok(qoq.current.nplAmountEok)}` : '-'}
+                      positive={qoq.nplCoveragePct !== null ? qoq.nplCoveragePct >= 100 : undefined}
+                    />
+                    <MetricItem
+                      label="신용손실충당금전입액"
+                      value={
+                        qoq.current?.incomeStatement?.provisionEok !== undefined
+                          ? formatEok(qoq.current.incomeStatement.provisionEok)
+                          : '미제공'
+                      }
+                      sub={(() => {
+                        const prov = qoq.current?.incomeStatement?.provisionEok;
+                        const loans = qoq.totalLoansEok;
+                        if (prov !== undefined && loans && loans > 0) {
+                          const ann = selectedQuarter.endsWith('-1Q')
+                            ? 4
+                            : selectedQuarter.endsWith('-2Q')
+                              ? 2
+                              : selectedQuarter.endsWith('-3Q')
+                                ? 4 / 3
+                                : 1;
+                          return `연환산 CCR ${(((prov * ann) / loans) * 10000).toFixed(1)} bp`;
+                        }
+                        return '연결 누적 기준';
+                      })()}
+                    />
                   </div>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <button
-                      type="button"
-                      onClick={() => setAssetQualityDetail('npl')}
-                      className="group text-left rounded-lg border border-[#E0E3EB] bg-white hover:bg-[#F8F9FD] hover:border-[#131722] px-4 py-3.5 transition-colors cursor-pointer"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="text-[13px] font-bold text-[#131722]">NPL · 무수익여신 · 은행 비교</span>
-                        <ChevronRight className="h-4 w-4 text-[#787B86] group-hover:text-[#131722]" />
-                      </div>
-                      <p className="text-xs text-[#6A6D78] mt-1">
-                        고정이하 · 무수익여신 규모 및 주력 은행 대비 그룹 NPL 격차 비교
-                      </p>
-                    </button>
 
-                    <button
-                      type="button"
-                      onClick={() => setAssetQualityDetail('creditCost')}
-                      className="group text-left rounded-lg border border-[#E0E3EB] bg-white hover:bg-[#F8F9FD] hover:border-[#131722] px-4 py-3.5 transition-colors cursor-pointer"
-                    >
+                  {/* 선택 지주 단일 심층: 그룹 vs 주력 은행 NPL + 7분기 추이 */}
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <section className="rounded-lg border border-[#E0E3EB] p-5 space-y-4">
                       <div className="flex items-center justify-between">
-                        <span className="text-[13px] font-bold text-[#131722]">충당금 적립 · 대손비용률 (CCR)</span>
-                        <ChevronRight className="h-4 w-4 text-[#787B86] group-hover:text-[#131722]" />
+                        <div className="flex items-center gap-1.5">
+                          <h3 className="text-sm font-bold text-[#131722]">
+                            {raw.shortName} 그룹 vs 주력 은행 건전성 ({selectedQuarter})
+                          </h3>
+                          <InfoPopover
+                            title="자산건전성 지표 기준"
+                            items={[
+                              '그룹(연결) NPL에는 카드·캐피탈·신탁·증권 등 비은행 자회사 여신이 포함됩니다.',
+                              '대손충당금 적립률은 5대 지주 공통(대손준비금 제외, 총 대손충당금 ÷ NPL) 기준입니다.',
+                            ]}
+                          />
+                        </div>
+                        <span className="text-[11px] text-[#787B86]">단위: %, 억원</span>
                       </div>
-                      <p className="text-xs text-[#6A6D78] mt-1">
-                        대손충당금 적립률 · 충당금전입액 · 연환산 CCR(bp) 비교
-                      </p>
-                    </button>
 
-                    <button
-                      type="button"
-                      onClick={() => setAssetQualityDetail('trend')}
-                      className="group text-left rounded-lg border border-[#E0E3EB] bg-white hover:bg-[#F8F9FD] hover:border-[#131722] px-4 py-3.5 transition-colors cursor-pointer"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="text-[13px] font-bold text-[#131722]">분기별 건전성 추이 (7개 분기)</span>
-                        <ChevronRight className="h-4 w-4 text-[#787B86] group-hover:text-[#131722]" />
+                      <div className="space-y-3">
+                        <div className="space-y-1">
+                          <div className="flex justify-between text-xs">
+                            <span className="text-[#6A6D78]">그룹 연결 NPL 비율</span>
+                            <span className="font-bold tabular-nums text-[#131722]">
+                              {qoq.nplPct !== null ? `${qoq.nplPct.toFixed(2)}%` : '미제공'}
+                            </span>
+                          </div>
+                          <div className="h-2 w-full rounded-full bg-[#F0F3FA] overflow-hidden">
+                            <div
+                              className="h-full rounded-full bg-[#131722]"
+                              style={{
+                                width: `${qoq.nplPct !== null ? Math.min(100, (qoq.nplPct / 1.4) * 100) : 0}%`,
+                              }}
+                            />
+                          </div>
+                        </div>
+
+                        <div className="space-y-1">
+                          <div className="flex justify-between text-xs">
+                            <span className="text-[#6A6D78]">주력 은행 별도 NPL 비율</span>
+                            <span className="font-semibold tabular-nums text-[#089981]">
+                              {qoq.current?.assetQualityDetail?.bankNplPct !== undefined
+                                ? `${qoq.current.assetQualityDetail.bankNplPct.toFixed(2)}%`
+                                : '미제공'}
+                            </span>
+                          </div>
+                          <div className="h-2 w-full rounded-full bg-[#F0F3FA] overflow-hidden">
+                            <div
+                              className="h-full rounded-full bg-[#089981]"
+                              style={{
+                                width: `${
+                                  qoq.current?.assetQualityDetail?.bankNplPct !== undefined
+                                    ? Math.min(100, (qoq.current.assetQualityDetail.bankNplPct / 1.4) * 100)
+                                    : 0
+                                }%`,
+                              }}
+                            />
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#F0F3FA] text-xs">
+                          <div>
+                            <div className="text-[#787B86]">고정이하여신 (NPL)</div>
+                            <div className="mt-0.5 font-bold tabular-nums text-[#131722]">
+                              {qoq.current?.nplAmountEok ? formatEok(qoq.current.nplAmountEok) : '미제공'}
+                            </div>
+                          </div>
+                          <div>
+                            <div className="text-[#787B86]">무수익여신</div>
+                            <div className="mt-0.5 font-bold tabular-nums text-[#131722]">
+                              {qoq.current?.assetQualityDetail?.nonAccrualEok
+                                ? formatEok(qoq.current.assetQualityDetail.nonAccrualEok)
+                                : '미제공'}
+                            </div>
+                          </div>
+                        </div>
                       </div>
-                      <p className="text-xs text-[#6A6D78] mt-1">
-                        2025.1Q~2026.3Q 5대 지주 NPL 비율 및 적립률 시계열 매트릭스
-                      </p>
-                    </button>
+                    </section>
+
+                    <section className="rounded-lg border border-[#E0E3EB] p-5 space-y-3">
+                      <div className="flex items-baseline justify-between">
+                        <h3 className="text-sm font-bold text-[#131722]">
+                          {raw.shortName} 분기별 건전성 추이 (7개 분기)
+                        </h3>
+                        <span className="text-[11px] text-[#787B86]">NPL · 적립률</span>
+                      </div>
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-left border-collapse text-xs">
+                          <thead>
+                            <tr className="border-b border-[#E0E3EB] text-[11px] text-[#787B86]">
+                              <th className="py-1.5">분기</th>
+                              <th className="py-1.5 text-right">NPL 비율</th>
+                              <th className="py-1.5 text-right">적립률</th>
+                              <th className="py-1.5 text-right">충당금전입</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-[#F0F3FA]">
+                            {QUARTER_ORDER.map((q) => {
+                              const s = QUARTERLY_SERIES[raw.id]?.[q];
+                              const isSel = q === selectedQuarter;
+                              return (
+                                <tr
+                                  key={q}
+                                  onClick={() => handleSelectQuarter(q)}
+                                  className={`cursor-pointer ${
+                                    isSel ? 'bg-[#F0F3FA]/80 font-bold text-[#131722]' : 'hover:bg-[#F8F9FD] text-[#434651]'
+                                  }`}
+                                >
+                                  <td className="py-1.5 tabular-nums">{q}</td>
+                                  <td className="py-1.5 text-right tabular-nums">
+                                    {s?.nplPct !== undefined ? `${s.nplPct.toFixed(2)}%` : '-'}
+                                  </td>
+                                  <td className="py-1.5 text-right tabular-nums">
+                                    {s?.nplCoveragePct !== undefined ? `${s.nplCoveragePct.toFixed(1)}%` : '-'}
+                                  </td>
+                                  <td className="py-1.5 text-right tabular-nums">
+                                    {s?.incomeStatement?.provisionEok !== undefined
+                                      ? formatEok(s.incomeStatement.provisionEok)
+                                      : '-'}
+                                  </td>
+                                </tr>
+                              );
+                            })}
+                          </tbody>
+                        </table>
+                      </div>
+                    </section>
                   </div>
-                </section>
-
-                <AssetQualityTable rows={filteredList} selectedId={raw.id} onSelect={handleSelectHolding} />
-              </>
-            ))}
+                </>
+              )}
+            </div>
+          )}
 
           {activeTab === 'comparison' && (
             <PeerComparisonTable rows={filteredList} selectedId={raw.id} onSelect={handleSelectHolding} />
+          )}
+
+          {activeTab === 'report' && (
+            <HoldingReportView
+              raw={raw}
+              metrics={metrics}
+              qoq={qoq}
+              selectedQuarter={selectedQuarter}
+            />
           )}
         </main>
 
@@ -781,6 +830,36 @@ function MetricItem({ label, value, sub, positive }: MetricItemProps) {
       >
         {sub}
       </div>
+    </div>
+  );
+}
+
+interface SubTabBarProps {
+  items: { id: string; label: string }[];
+  activeId: string;
+  onChange: (id: string) => void;
+}
+
+function SubTabBar({ items, activeId, onChange }: SubTabBarProps) {
+  return (
+    <div className="flex items-center gap-2 overflow-x-auto pb-1">
+      {items.map((item) => {
+        const active = item.id === activeId;
+        return (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => onChange(item.id)}
+            className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+              active
+                ? 'bg-[#131722] text-white'
+                : 'bg-[#F0F3FA] text-[#434651] hover:bg-[#E0E3EB] hover:text-[#131722]'
+            }`}
+          >
+            {item.label}
+          </button>
+        );
+      })}
     </div>
   );
 }

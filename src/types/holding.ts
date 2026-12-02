@@ -9,7 +9,7 @@ export type QuarterId =
   | '2026-2Q'
   | '2026-3Q';
 
-export type DashboardTab = 'overview' | 'capital' | 'assetQuality' | 'comparison';
+export type DashboardTab = 'overview' | 'capital' | 'assetQuality' | 'comparison' | 'report';
 
 export type CapitalDetailSection = 'tiers' | 'ov1' | 'liquidity';
 
