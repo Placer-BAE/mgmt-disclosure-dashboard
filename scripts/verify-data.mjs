@@ -70,6 +70,17 @@ for (const id of requiredHoldings) {
         process.exit(1);
       }
     }
+    if (rec.assetQualityDetail) {
+      const aq = rec.assetQualityDetail;
+      if (aq.bankNplPct !== undefined && (aq.bankNplPct < 0.05 || aq.bankNplPct > 3.0)) {
+        console.error(`Bank NPL out of range for ${id} ${q}: ${aq.bankNplPct}%`);
+        process.exit(1);
+      }
+      if (aq.nonAccrualEok !== undefined && rec.totalLoansEok && aq.nonAccrualEok > rec.totalLoansEok * 0.1) {
+        console.error(`Non-accrual loans out of range for ${id} ${q}: ${aq.nonAccrualEok}`);
+        process.exit(1);
+      }
+    }
     if (rec.ov1 && rec.creditRwaEok) {
       const ov1Sum =
         (rec.ov1.creditPureEok || 0) +

@@ -104,7 +104,7 @@ export function OverviewDetailView({
               <div>
                 <h3 className="text-base font-bold text-[#131722]">연결 손익계산서 및 수익성 구조 비교</h3>
                 <p className="text-xs text-[#6A6D78] mt-0.5">
-                  연결포괄손익계산서 당기 누적 기준 · 총영업이익 = 영업이익 + 일반관리비 + 충당금전입 · CIR = 일반관리비 ÷ 총영업이익
+                  연결포괄손익계산서 누적 기준 · 총영업이익(이자+비이자) − 일반관리비 − 충당금전입 = 영업이익 · CIR = 일반관리비 ÷ 총영업이익
                 </p>
               </div>
               <span className="text-[11px] text-[#787B86]">단위: 억원, 조원, %</span>

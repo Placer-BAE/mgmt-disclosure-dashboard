@@ -15,6 +15,8 @@ export type CapitalDetailSection = 'tiers' | 'ov1' | 'liquidity';
 
 export type OverviewDetailSection = 'income' | 'balance' | 'subsidiaries';
 
+export type AssetQualityDetailSection = 'npl' | 'creditCost' | 'trend';
+
 export interface QuarterlySnapshot {
   group: HoldingId;
   quarter: QuarterId;
@@ -92,6 +94,11 @@ export interface QuarterlySnapshot {
     controllingEquityEok?: number;
     depositsEok?: number;
     borrowingsAndBondsEok?: number;
+  };
+  assetQualityDetail?: {
+    nonAccrualEok?: number;
+    nonAccrualPct?: number;
+    bankNplPct?: number;
   };
 }
 

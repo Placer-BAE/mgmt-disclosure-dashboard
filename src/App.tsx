@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Calendar, ChevronRight, Search } from 'lucide-react';
+import { AssetQualityDetailView } from './components/AssetQualityDetailView';
 import { AssetQualityTable } from './components/AssetQualityTable';
 import { CapitalDetailView } from './components/CapitalDetailView';
 import { Cet1DetailModal } from './components/Cet1DetailModal';
@@ -13,6 +14,7 @@ import { WaterfallChart } from './components/WaterfallChart';
 import { HOLDINGS_RAW } from './data/holdingsRaw';
 import { fetchHoldingDisclosures } from './services/disclosureApi';
 import type {
+  AssetQualityDetailSection,
   CapitalDetailSection,
   DashboardTab,
   HoldingId,
@@ -45,6 +47,7 @@ export function App() {
   const [activeTab, setActiveTab] = useState<DashboardTab>('overview');
   const [overviewDetail, setOverviewDetail] = useState<OverviewDetailSection | null>(null);
   const [capitalDetail, setCapitalDetail] = useState<CapitalDetailSection | null>(null);
+  const [assetQualityDetail, setAssetQualityDetail] = useState<AssetQualityDetailSection | null>(null);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [cet1DetailIdx, setCet1DetailIdx] = useState<number | null>(null);
 
@@ -96,6 +99,7 @@ export function App() {
     setActiveTab(tab);
     setOverviewDetail(null);
     setCapitalDetail(null);
+    setAssetQualityDetail(null);
     setCet1DetailIdx(null);
   };
 
@@ -635,39 +639,102 @@ export function App() {
               </>
             ))}
 
-          {activeTab === 'assetQuality' && (
-            <>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-y-6 sm:divide-x sm:divide-[#E0E3EB] py-3 border-y border-[#E0E3EB]">
-                <MetricItem
-                  label={`연결 총여신 (${selectedQuarter})`}
-                  value={qoq.totalLoansEok !== null ? formatEok(qoq.totalLoansEok) : '미제공'}
-                  sub={
-                    qoq.totalLoansEok !== null && qoq.totalAssetsEok
-                      ? `총자산 대비 ${((qoq.totalLoansEok / qoq.totalAssetsEok) * 100).toFixed(1)}%`
-                      : '-'
-                  }
-                />
-                <MetricItem
-                  label="고정이하여신비율 (NPL)"
-                  value={qoq.nplPct !== null ? `${qoq.nplPct.toFixed(2)}%` : '미제공'}
-                  sub={
-                    qoq.nplDiffQoQBp !== null
-                      ? `전분기 대비 ${formatSignedBp(qoq.nplDiffQoQBp)}`
-                      : '-'
-                  }
-                  positive={qoq.nplDiffQoQBp !== null ? qoq.nplDiffQoQBp <= 0 : undefined}
-                />
-                <MetricItem
-                  label="대손충당금 적립률"
-                  value={qoq.nplCoveragePct !== null ? `${qoq.nplCoveragePct.toFixed(2)}%` : '미제공'}
-                  sub={qoq.current?.nplAmountEok ? `NPL ${formatEok(qoq.current.nplAmountEok)}` : '-'}
-                  positive={qoq.nplCoveragePct !== null ? qoq.nplCoveragePct >= 100 : undefined}
-                />
-              </div>
+          {activeTab === 'assetQuality' &&
+            (assetQualityDetail !== null ? (
+              <AssetQualityDetailView
+                key={`${selectedQuarter}-${assetQualityDetail}`}
+                section={assetQualityDetail}
+                onChangeSection={setAssetQualityDetail}
+                onBack={() => setAssetQualityDetail(null)}
+                rows={filteredList}
+                selectedId={raw.id}
+                selectedQuarter={selectedQuarter}
+                onSelectHolding={handleSelectHolding}
+              />
+            ) : (
+              <>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-y-6 sm:divide-x sm:divide-[#E0E3EB] py-3 border-y border-[#E0E3EB]">
+                  <MetricItem
+                    label={`연결 총여신 (${selectedQuarter})`}
+                    value={qoq.totalLoansEok !== null ? formatEok(qoq.totalLoansEok) : '미제공'}
+                    sub={
+                      qoq.totalLoansEok !== null && qoq.totalAssetsEok
+                        ? `총자산 대비 ${((qoq.totalLoansEok / qoq.totalAssetsEok) * 100).toFixed(1)}%`
+                        : '-'
+                    }
+                  />
+                  <MetricItem
+                    label="고정이하여신비율 (NPL)"
+                    value={qoq.nplPct !== null ? `${qoq.nplPct.toFixed(2)}%` : '미제공'}
+                    sub={
+                      qoq.nplDiffQoQBp !== null
+                        ? `전분기 대비 ${formatSignedBp(qoq.nplDiffQoQBp)}`
+                        : '-'
+                    }
+                    positive={qoq.nplDiffQoQBp !== null ? qoq.nplDiffQoQBp <= 0 : undefined}
+                  />
+                  <MetricItem
+                    label="대손충당금 적립률"
+                    value={qoq.nplCoveragePct !== null ? `${qoq.nplCoveragePct.toFixed(2)}%` : '미제공'}
+                    sub={qoq.current?.nplAmountEok ? `NPL ${formatEok(qoq.current.nplAmountEok)}` : '-'}
+                    positive={qoq.nplCoveragePct !== null ? qoq.nplCoveragePct >= 100 : undefined}
+                  />
+                </div>
 
-              <AssetQualityTable rows={filteredList} selectedId={raw.id} onSelect={handleSelectHolding} />
-            </>
-          )}
+                {/* 자산건전성 상세 비교 장표 드릴다운 진입 카드 3종 */}
+                <section className="space-y-3">
+                  <div className="flex items-baseline justify-between">
+                    <h3 className="text-sm font-bold text-[#131722]">세부 공시 장표 비교</h3>
+                    <span className="text-xs text-[#787B86]">항목을 선택하면 5대 지주 상세 비교표로 이동합니다</span>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setAssetQualityDetail('npl')}
+                      className="group text-left rounded-lg border border-[#E0E3EB] bg-white hover:bg-[#F8F9FD] hover:border-[#131722] px-4 py-3.5 transition-colors cursor-pointer"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-[13px] font-bold text-[#131722]">NPL · 무수익여신 · 은행 비교</span>
+                        <ChevronRight className="h-4 w-4 text-[#787B86] group-hover:text-[#131722]" />
+                      </div>
+                      <p className="text-xs text-[#6A6D78] mt-1">
+                        고정이하 · 무수익여신 규모 및 주력 은행 대비 그룹 NPL 격차 비교
+                      </p>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setAssetQualityDetail('creditCost')}
+                      className="group text-left rounded-lg border border-[#E0E3EB] bg-white hover:bg-[#F8F9FD] hover:border-[#131722] px-4 py-3.5 transition-colors cursor-pointer"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-[13px] font-bold text-[#131722]">충당금 적립 · 대손비용률 (CCR)</span>
+                        <ChevronRight className="h-4 w-4 text-[#787B86] group-hover:text-[#131722]" />
+                      </div>
+                      <p className="text-xs text-[#6A6D78] mt-1">
+                        대손충당금 적립률 · 충당금전입액 · 연환산 CCR(bp) 비교
+                      </p>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setAssetQualityDetail('trend')}
+                      className="group text-left rounded-lg border border-[#E0E3EB] bg-white hover:bg-[#F8F9FD] hover:border-[#131722] px-4 py-3.5 transition-colors cursor-pointer"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-[13px] font-bold text-[#131722]">분기별 건전성 추이 (7개 분기)</span>
+                        <ChevronRight className="h-4 w-4 text-[#787B86] group-hover:text-[#131722]" />
+                      </div>
+                      <p className="text-xs text-[#6A6D78] mt-1">
+                        2025.1Q~2026.3Q 5대 지주 NPL 비율 및 적립률 시계열 매트릭스
+                      </p>
+                    </button>
+                  </div>
+                </section>
+
+                <AssetQualityTable rows={filteredList} selectedId={raw.id} onSelect={handleSelectHolding} />
+              </>
+            ))}
 
           {activeTab === 'comparison' && (
             <PeerComparisonTable rows={filteredList} selectedId={raw.id} onSelect={handleSelectHolding} />
