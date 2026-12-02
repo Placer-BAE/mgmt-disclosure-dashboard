@@ -234,37 +234,44 @@ export function App() {
         </section>
 
         {/* Compact 5-Holding Selector Buttons (공통 선택 바) */}
-        <section className="flex flex-wrap items-center gap-2">
-          {filteredList.map((item) => {
-            const selected = item.raw.id === raw.id;
-            const showCet1 = activeTab === 'capital' && item.qoq.cet1Pct !== null;
-            return (
-              <button
-                key={item.raw.id}
-                type="button"
-                onClick={() => handleSelectHolding(item.raw.id)}
-                className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-[13px] font-semibold transition-colors cursor-pointer ${
-                  selected
-                    ? 'border-[#131722] bg-[#F0F3FA] text-[#131722]'
-                    : 'border-[#E0E3EB] bg-white text-[#434651] hover:border-[#B2B5BE] hover:bg-[#F8F9FD]'
-                }`}
-              >
-                <HoldingLogo
-                  id={item.raw.id}
-                  name={item.raw.shortName}
-                  ticker={item.raw.ticker}
-                  brandColor={item.raw.brandColor}
-                  size="sm"
-                />
-                <span>{item.raw.shortName}</span>
-                {showCet1 && (
-                  <span className="ml-0.5 tabular-nums text-xs font-bold text-[#2962FF]">
-                    {item.qoq.cet1Pct!.toFixed(2)}%
-                  </span>
-                )}
-              </button>
-            );
-          })}
+        <section className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {filteredList.map((item) => {
+              const selected = item.raw.id === raw.id;
+              const showCet1 = activeTab === 'capital' && item.qoq.cet1Pct !== null;
+              return (
+                <button
+                  key={item.raw.id}
+                  type="button"
+                  onClick={() => handleSelectHolding(item.raw.id)}
+                  className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-[13px] font-semibold transition-colors cursor-pointer ${
+                    selected
+                      ? 'border-[#131722] bg-[#F0F3FA] text-[#131722]'
+                      : 'border-[#E0E3EB] bg-white text-[#434651] hover:border-[#B2B5BE] hover:bg-[#F8F9FD]'
+                  }`}
+                >
+                  <HoldingLogo
+                    id={item.raw.id}
+                    name={item.raw.shortName}
+                    ticker={item.raw.ticker}
+                    brandColor={item.raw.brandColor}
+                    size="sm"
+                  />
+                  <span>{item.raw.shortName}</span>
+                  {showCet1 && (
+                    <span className="ml-0.5 tabular-nums text-xs font-bold text-[#2962FF]">
+                      {item.qoq.cet1Pct!.toFixed(2)}%
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+          {activeTab === 'capital' && (
+            <span className="text-[11px] font-medium text-[#787B86]">
+              표시 CET1 기준: {QUARTER_LABELS[selectedQuarter]}
+            </span>
+          )}
         </section>
 
         {/* Tab Content (중복 0%) */}
