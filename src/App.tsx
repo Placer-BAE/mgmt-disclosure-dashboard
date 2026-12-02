@@ -19,7 +19,6 @@ import quarterlySeriesData from './data/quarterlySeries.json';
 import { fetchHoldingDisclosures } from './services/disclosureApi';
 import type {
   AssetQualityDetailSection,
-  CapitalDetailSection,
   ComparisonSection,
   DashboardTab,
   HoldingId,
@@ -60,7 +59,6 @@ export function App() {
   const [selectedId, setSelectedId] = useState<HoldingId>('KB');
   const [activeTab, setActiveTab] = useState<DashboardTab>('overview');
   const [overviewDetail, setOverviewDetail] = useState<OverviewDetailSection | null>(null);
-  const [capitalDetail, setCapitalDetail] = useState<CapitalDetailSection | null>(null);
   const [liquidityDetail, setLiquidityDetail] = useState<LiquidityDetailSection | null>(null);
   const [assetQualityDetail, setAssetQualityDetail] = useState<AssetQualityDetailSection | null>(null);
   const [comparisonSection, setComparisonSection] = useState<ComparisonSection>('summary');
@@ -114,7 +112,6 @@ export function App() {
   const handleSelectTab = (tab: DashboardTab) => {
     setActiveTab(tab);
     setOverviewDetail(null);
-    setCapitalDetail(null);
     setLiquidityDetail(null);
     setAssetQualityDetail(null);
     setComparisonSection('summary');
@@ -365,31 +362,11 @@ export function App() {
 
           {activeTab === 'capital' && (
             <div className="space-y-8">
-              <SubTabBar
-                items={[
-                  { id: 'main', label: `자본 · RWA 개요 (${raw.shortName})` },
-                  { id: 'kics', label: '보험 K-ICS' },
-                ]}
-                activeId={capitalDetail === 'kics' ? 'kics' : 'main'}
-                onChange={(id) => setCapitalDetail(id === 'kics' ? 'kics' : null)}
+              <TrendAreaChart
+                raw={raw}
+                selectedQuarter={selectedQuarter}
+                onSelectQuarter={handleSelectQuarter}
               />
-
-              {capitalDetail === 'kics' ? (
-                <CapitalDetailView
-                  key={`${selectedQuarter}-kics`}
-                  section="kics"
-                  rows={filteredList}
-                  selectedId={raw.id}
-                  selectedQuarter={selectedQuarter}
-                  onSelectHolding={handleSelectHolding}
-                />
-              ) : (
-                <>
-                  <TrendAreaChart
-                    raw={raw}
-                    selectedQuarter={selectedQuarter}
-                    onSelectQuarter={handleSelectQuarter}
-                  />
 
                   <div className="grid grid-cols-2 md:grid-cols-5 gap-y-6 md:divide-x md:divide-[#E0E3EB] py-3 border-b border-[#E0E3EB]">
                     <MetricItem
@@ -665,8 +642,86 @@ export function App() {
                   </section>
                 )}
               </div>
-              </>
-              )}
+
+              {/* 선택 지주 보험자회사 K-ICS 요약 */}
+              <section className="rounded-lg border border-[#E0E3EB] p-5 space-y-4">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5">
+                    <h3 className="text-sm font-bold text-[#131722]">
+                      {raw.shortName} 보험자회사 K-ICS 지급여력비율 ({selectedQuarter})
+                    </h3>
+                    <InfoPopover
+                      title="K-ICS 지급여력비율 안내"
+                      items={[
+                        'K-ICS = 가용자본 ÷ 요구자본 × 100 (법정 최소 100%, 당국 권고 130%).',
+                        '5대 지주 전체 보험사 비교 및 7개 분기 추이는 [5대 지주 비교 > 보험 K-ICS 비교]에서 확인하실 수 있습니다.',
+                      ]}
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveTab('comparison');
+                      setComparisonSection('kics');
+                    }}
+                    className="text-xs font-semibold text-[#2962FF] hover:underline cursor-pointer shrink-0"
+                  >
+                    5대 지주 비교 보기 →
+                  </button>
+                </div>
+
+                {qoq.current?.kics && qoq.current.kics.length > 0 ? (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {qoq.current.kics.map((ins) => {
+                      const prevIns = qoq.previous?.kics?.find((p) => p.name === ins.name);
+                      const diff = prevIns ? ins.ratioPct - prevIns.ratioPct : null;
+                      const buffer = ins.ratioPct - 130;
+                      const barPct = Math.min(100, (ins.ratioPct / 400) * 100);
+                      return (
+                        <div key={ins.name} className="rounded-lg bg-[#F8F9FD] border border-[#F0F3FA] p-3.5 space-y-2">
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-2">
+                              <span className="text-[13px] font-bold text-[#131722]">{ins.name}</span>
+                              <span
+                                className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                                  ins.type === '생보'
+                                    ? 'bg-[#FDF2F8] text-[#DB2777]'
+                                    : 'bg-[#ECFDF5] text-[#059669]'
+                                }`}
+                              >
+                                {ins.type}
+                              </span>
+                            </div>
+                            <span className="text-base font-bold tabular-nums text-[#131722]">
+                              {ins.ratioPct.toFixed(2)}%
+                            </span>
+                          </div>
+                          <div className="h-1.5 w-full rounded-full bg-[#E0E3EB]/70 overflow-hidden">
+                            <div
+                              className="h-full rounded-full"
+                              style={{
+                                width: `${barPct}%`,
+                                backgroundColor:
+                                  ins.ratioPct >= 150 ? '#089981' : ins.ratioPct >= 130 ? '#2962FF' : '#F23645',
+                              }}
+                            />
+                          </div>
+                          <div className="flex items-center justify-between text-[11px] tabular-nums text-[#6A6D78]">
+                            <span>권고(130%) 대비 {buffer >= 0 ? '+' : ''}{buffer.toFixed(1)}%p</span>
+                            {diff !== null && (
+                              <span className={diff >= 0 ? 'text-[#089981] font-medium' : 'text-[#F23645] font-medium'}>
+                                QoQ {diff > 0 ? '+' : ''}{diff.toFixed(2)}%p
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <p className="text-xs text-[#787B86]">해당 분기 보험자회사 K-ICS 공시 내역이 없습니다.</p>
+                )}
+              </section>
             </div>
           )}
 
