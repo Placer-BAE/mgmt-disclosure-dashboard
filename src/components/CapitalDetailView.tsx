@@ -123,92 +123,170 @@ export function CapitalDetailView({
         </section>
       )}
 
-      {/* Section 2: RWA 세부 산출 내역 (OV1) */}
+      {/* Section 2: RWA 세부 산출 내역 */}
       {section === 'ov1' && (
-        <section>
-          <div className="flex items-baseline justify-between mb-3">
-            <div>
-              <div className="flex items-center gap-1.5">
-                <h3 className="text-base font-bold text-[#131722]">위험가중자산(RWA) 세부 산출 내역 비교</h3>
-                <InfoPopover
-                  title="공시 출처 (위험가중자산 개황)"
-                  items={rows.map(
-                    ({ raw, qoq }) => `${raw.shortName}: ${qoq.current?.sources?.ov1 ?? '해당 분기 미제공'}`,
-                  )}
-                />
+        <section className="space-y-8">
+          {/* 1) 상단 총괄표: 신용 · 시장 · 운영 RWA */}
+          <div>
+            <div className="flex items-baseline justify-between mb-3">
+              <div>
+                <div className="flex items-center gap-1.5">
+                  <h3 className="text-base font-bold text-[#131722]">리스크 유형별 RWA 총괄 비교</h3>
+                  <InfoPopover
+                    title="공시 출처 (위험가중자산 개황)"
+                    items={rows.map(
+                      ({ raw, qoq }) => `${raw.shortName}: ${qoq.current?.sources?.ov1 ?? '해당 분기 미제공'}`,
+                    )}
+                  />
+                </div>
+                <p className="text-xs text-[#6A6D78] mt-0.5">
+                  신용 · 시장 · 운영 리스크별 위험가중자산 규모 및 총 RWA 대비 비중
+                </p>
               </div>
-              <p className="text-xs text-[#6A6D78] mt-0.5">
-                바젤Ⅲ 위험가중자산 공시 기준 · 신용(표준/IRB) · CCR · CVA · 주식 · 집합투자증권 · 250% 적용 · 시장 · 운영
-              </p>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-[#E0E3EB] text-[11px] font-medium text-[#787B86]">
+                    <th className="py-2.5 pr-4">금융지주</th>
+                    <th className="py-2.5 px-3 text-right">신용 RWA</th>
+                    <th className="py-2.5 px-3 text-right">시장 RWA</th>
+                    <th className="py-2.5 px-3 text-right">운영 RWA</th>
+                    <th className="py-2.5 pl-3 text-right">총 RWA (QoQ)</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#F0F3FA] text-[13px]">
+                  {rows.map(({ raw, qoq }) => {
+                    const active = raw.id === selectedId;
+                    const tot = qoq.totalRwaEok ?? 0;
+                    const cr = qoq.current?.creditRwaEok ?? null;
+                    const mk = qoq.current?.marketRwaEok ?? null;
+                    const op = qoq.current?.operationalRwaEok ?? null;
+                    const growth = qoq.rwaGrowthQoQPct;
+                    return (
+                      <tr
+                        key={`rwa-top-${raw.id}`}
+                        onClick={() => onSelectHolding(raw.id)}
+                        className={`cursor-pointer transition-colors ${
+                          active ? 'bg-[#F0F3FA]/80' : 'hover:bg-[#F8F9FD]'
+                        }`}
+                      >
+                        <td className="py-3.5 pr-4 whitespace-nowrap">
+                          <div className="flex items-center gap-2">
+                            <HoldingLogo id={raw.id} ticker={raw.ticker} name={raw.name} brandColor={raw.brandColor} size="sm" />
+                            <span className="font-semibold text-[#131722]">{raw.shortName}</span>
+                          </div>
+                        </td>
+                        <td className="py-3.5 px-3 text-right tabular-nums whitespace-nowrap">
+                          <div className="font-semibold text-[#131722]">{cr !== null ? formatEok(cr) : '-'}</div>
+                          {cr !== null && tot > 0 && (
+                            <div className="text-[11px] text-[#787B86]">{((cr / tot) * 100).toFixed(1)}%</div>
+                          )}
+                        </td>
+                        <td className="py-3.5 px-3 text-right tabular-nums whitespace-nowrap">
+                          <div className="font-medium text-[#131722]">{mk !== null ? formatEok(mk) : '-'}</div>
+                          {mk !== null && tot > 0 && (
+                            <div className="text-[11px] text-[#787B86]">{((mk / tot) * 100).toFixed(1)}%</div>
+                          )}
+                        </td>
+                        <td className="py-3.5 px-3 text-right tabular-nums whitespace-nowrap">
+                          <div className="font-medium text-[#131722]">{op !== null ? formatEok(op) : '-'}</div>
+                          {op !== null && tot > 0 && (
+                            <div className="text-[11px] text-[#787B86]">{((op / tot) * 100).toFixed(1)}%</div>
+                          )}
+                        </td>
+                        <td className="py-3.5 pl-3 text-right tabular-nums whitespace-nowrap">
+                          <div className="font-bold text-[#131722]">{tot > 0 ? formatEok(tot) : '-'}</div>
+                          {growth !== null && (
+                            <div className={`text-[11px] font-medium ${growth <= 0 ? 'text-[#089981]' : 'text-[#F23645]'}`}>
+                              {growth > 0 ? '+' : ''}
+                              {growth.toFixed(1)}%
+                            </div>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
             </div>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="border-b border-[#E0E3EB] text-[11px] font-medium text-[#787B86]">
-                  <th className="py-2.5 pr-4">금융지주</th>
-                  <th className="py-2.5 px-2.5 text-right">순수 신용</th>
-                  <th className="py-2.5 px-2.5 text-right">거래상대방(CCR)</th>
-                  <th className="py-2.5 px-2.5 text-right">CVA</th>
-                  <th className="py-2.5 px-2.5 text-right">주식</th>
-                  <th className="py-2.5 px-2.5 text-right">집합투자(CIU)</th>
-                  <th className="py-2.5 px-2.5 text-right">250% 적용</th>
-                  <th className="py-2.5 px-2.5 text-right">시장 RWA</th>
-                  <th className="py-2.5 px-2.5 text-right">운영 RWA</th>
-                  <th className="py-2.5 pl-2.5 text-right">총 RWA</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#F0F3FA] text-[12.5px]">
-                {rows.map(({ raw, qoq }) => {
-                  const active = raw.id === selectedId;
-                  const ov1 = qoq.current?.ov1;
-                  return (
-                    <tr
-                      key={raw.id}
-                      onClick={() => onSelectHolding(raw.id)}
-                      className={`cursor-pointer transition-colors ${
-                        active ? 'bg-[#F0F3FA]/80' : 'hover:bg-[#F8F9FD]'
-                      }`}
-                    >
-                      <td className="py-3.5 pr-4 whitespace-nowrap">
-                        <div className="flex items-center gap-2">
-                          <HoldingLogo id={raw.id} ticker={raw.ticker} name={raw.name} brandColor={raw.brandColor} />
-                          <span className="font-semibold text-[#131722]">{raw.shortName}</span>
-                        </div>
-                      </td>
-                      <td className="py-3.5 px-2.5 text-right tabular-nums font-medium text-[#131722] whitespace-nowrap">
-                        {ov1 ? formatEok(ov1.creditPureEok) : '-'}
-                      </td>
-                      <td className="py-3.5 px-2.5 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
-                        {ov1 ? formatEok(ov1.ccrEok) : '-'}
-                      </td>
-                      <td className="py-3.5 px-2.5 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
-                        {ov1 ? formatEok(ov1.cvaEok) : '-'}
-                      </td>
-                      <td className="py-3.5 px-2.5 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
-                        {ov1 ? formatEok(ov1.equityEok) : '-'}
-                      </td>
-                      <td className="py-3.5 px-2.5 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
-                        {ov1 ? formatEok(ov1.ciuEok) : '-'}
-                      </td>
-                      <td className="py-3.5 px-2.5 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
-                        {ov1 ? formatEok(ov1.threshold250Eok) : '-'}
-                      </td>
-                      <td className="py-3.5 px-2.5 text-right tabular-nums text-[#131722] whitespace-nowrap">
-                        {qoq.current?.marketRwaEok ? formatEok(qoq.current.marketRwaEok) : '-'}
-                      </td>
-                      <td className="py-3.5 px-2.5 text-right tabular-nums text-[#131722] whitespace-nowrap">
-                        {qoq.current?.operationalRwaEok ? formatEok(qoq.current.operationalRwaEok) : '-'}
-                      </td>
-                      <td className="py-3.5 pl-2.5 text-right tabular-nums font-bold text-[#131722] whitespace-nowrap">
-                        {qoq.totalRwaEok ? formatEok(qoq.totalRwaEok) : '-'}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+          {/* 2) 하단 세부표: 신용 RWA 세부 항목 */}
+          <div>
+            <div className="flex items-baseline justify-between mb-3">
+              <div>
+                <h3 className="text-base font-bold text-[#131722]">신용 RWA 세부 산출 내역</h3>
+                <p className="text-xs text-[#6A6D78] mt-0.5">
+                  순수 신용(표준/IRB) · 거래상대방(CCR) · CVA · 주식 · 집합투자(CIU) · 유동화 · 250% 적용
+                </p>
+              </div>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-[#E0E3EB] text-[11px] font-medium text-[#787B86]">
+                    <th className="py-2.5 pr-4">금융지주</th>
+                    <th className="py-2.5 px-2.5 text-right">순수 신용</th>
+                    <th className="py-2.5 px-2.5 text-right">거래상대방(CCR)</th>
+                    <th className="py-2.5 px-2.5 text-right">CVA</th>
+                    <th className="py-2.5 px-2.5 text-right">주식</th>
+                    <th className="py-2.5 px-2.5 text-right">집합투자(CIU)</th>
+                    <th className="py-2.5 px-2.5 text-right">유동화</th>
+                    <th className="py-2.5 px-2.5 text-right">250% 적용</th>
+                    <th className="py-2.5 pl-2.5 text-right">신용 RWA 합계</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#F0F3FA] text-[12.5px]">
+                  {rows.map(({ raw, qoq }) => {
+                    const active = raw.id === selectedId;
+                    const ov1 = qoq.current?.ov1;
+                    return (
+                      <tr
+                        key={raw.id}
+                        onClick={() => onSelectHolding(raw.id)}
+                        className={`cursor-pointer transition-colors ${
+                          active ? 'bg-[#F0F3FA]/80' : 'hover:bg-[#F8F9FD]'
+                        }`}
+                      >
+                        <td className="py-3.5 pr-4 whitespace-nowrap">
+                          <div className="flex items-center gap-2">
+                            <HoldingLogo id={raw.id} ticker={raw.ticker} name={raw.name} brandColor={raw.brandColor} size="sm" />
+                            <span className="font-semibold text-[#131722]">{raw.shortName}</span>
+                          </div>
+                        </td>
+                        <td className="py-3.5 px-2.5 text-right tabular-nums font-medium text-[#131722] whitespace-nowrap">
+                          {ov1 ? formatEok(ov1.creditPureEok) : '-'}
+                        </td>
+                        <td className="py-3.5 px-2.5 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
+                          {ov1 ? formatEok(ov1.ccrEok) : '-'}
+                        </td>
+                        <td className="py-3.5 px-2.5 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
+                          {ov1 ? formatEok(ov1.cvaEok) : '-'}
+                        </td>
+                        <td className="py-3.5 px-2.5 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
+                          {ov1 ? formatEok(ov1.equityEok) : '-'}
+                        </td>
+                        <td className="py-3.5 px-2.5 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
+                          {ov1 ? formatEok(ov1.ciuEok) : '-'}
+                        </td>
+                        <td className="py-3.5 px-2.5 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
+                          {ov1 ? formatEok(ov1.securitizationEok) : '-'}
+                        </td>
+                        <td className="py-3.5 px-2.5 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
+                          {ov1 ? formatEok(ov1.threshold250Eok) : '-'}
+                        </td>
+                        <td className="py-3.5 pl-2.5 text-right tabular-nums font-bold text-[#131722] whitespace-nowrap">
+                          {qoq.current?.creditRwaEok ? formatEok(qoq.current.creditRwaEok) : '-'}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           </div>
         </section>
       )}
