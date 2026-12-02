@@ -22,7 +22,7 @@ import {
 
 const TABS: { id: DashboardTab; label: string }[] = [
   { id: 'overview', label: '경영개요' },
-  { id: 'capital', label: '자본·RWA' },
+  { id: 'capital', label: '자본적정성 및 유동성' },
   { id: 'assetQuality', label: '자산건전성' },
   { id: 'comparison', label: '5대 지주 비교' },
 ];
