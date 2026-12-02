@@ -89,6 +89,22 @@ for (const id of requiredHoldings) {
         }
       }
     }
+    if (rec.cms2) {
+      const c = rec.cms2;
+      const cmsSum =
+        c.govEok +
+        c.bankEok +
+        c.equityEok +
+        c.receivableEok +
+        c.corpEok +
+        c.retailEok +
+        c.specialEok +
+        c.otherEok;
+      if (Math.abs(cmsSum - c.totalEok) > 10) {
+        console.error(`CMS2 sum mismatch for ${id} ${q}: sum=${cmsSum} vs total=${c.totalEok}`);
+        process.exit(1);
+      }
+    }
     if (rec.ov1 && rec.creditRwaEok) {
       const ov1Sum =
         (rec.ov1.creditPureEok || 0) +

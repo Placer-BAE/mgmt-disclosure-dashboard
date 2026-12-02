@@ -538,57 +538,62 @@ export function App() {
                       </section>
                     )}
 
-                    {qoq.current?.ov1 && qoq.current?.creditRwaEok ? (
+                    {qoq.current?.cms2 ? (
                       <HorizontalBarList
                         title={`신용 RWA 세부 산출 내역 (${selectedQuarter})`}
-                        subtitle={`신용 RWA 합계 ${formatEok(qoq.current.creditRwaEok)} · 순수신용 · CCR · CVA · 주식 · 집합투자 · 250%`}
+                        subtitle={`신용 RWA 합계 ${formatEok(qoq.current.cms2.totalEok)} · 신용리스크 표준방법과 내부등급법의 비교 기준`}
                         items={[
                           {
-                            name: '순수 신용 (표준·IRB)',
-                            detail: `표준 ${formatEok(qoq.current.ov1.saCreditEok)} · IRB ${formatEok(qoq.current.ov1.firbEok + qoq.current.ov1.airbEok)}`,
-                            valueLabel: formatEok(qoq.current.ov1.creditPureEok),
-                            sharePct:
-                              Math.round((qoq.current.ov1.creditPureEok / qoq.current.creditRwaEok) * 1000) / 10,
+                            name: '기업',
+                            valueLabel: formatEok(qoq.current.cms2.corpEok),
+                            sharePct: Math.round((qoq.current.cms2.corpEok / qoq.current.cms2.totalEok) * 1000) / 10,
                             color: '#2962FF',
                           },
                           {
-                            name: '집합투자증권 (CIU)',
-                            valueLabel: formatEok(qoq.current.ov1.ciuEok),
-                            sharePct:
-                              Math.round((qoq.current.ov1.ciuEok / qoq.current.creditRwaEok) * 1000) / 10,
+                            name: '소매',
+                            valueLabel: formatEok(qoq.current.cms2.retailEok),
+                            sharePct: Math.round((qoq.current.cms2.retailEok / qoq.current.cms2.totalEok) * 1000) / 10,
                             color: '#089981',
                           },
                           {
-                            name: '주식 익스포저',
-                            valueLabel: formatEok(qoq.current.ov1.equityEok),
-                            sharePct:
-                              Math.round((qoq.current.ov1.equityEok / qoq.current.creditRwaEok) * 1000) / 10,
+                            name: '기타',
+                            valueLabel: formatEok(qoq.current.cms2.otherEok),
+                            sharePct: Math.round((qoq.current.cms2.otherEok / qoq.current.cms2.totalEok) * 1000) / 10,
+                            color: '#6A6D78',
+                          },
+                          {
+                            name: '주식',
+                            valueLabel: formatEok(qoq.current.cms2.equityEok),
+                            sharePct: Math.round((qoq.current.cms2.equityEok / qoq.current.cms2.totalEok) * 1000) / 10,
                             color: '#F59E0B',
                           },
                           {
-                            name: '공제한도 250% 적용',
-                            valueLabel: formatEok(qoq.current.ov1.threshold250Eok),
-                            sharePct:
-                              Math.round((qoq.current.ov1.threshold250Eok / qoq.current.creditRwaEok) * 1000) / 10,
+                            name: '특수금융',
+                            detail:
+                              qoq.current.cms2.realEstateEok > 0
+                                ? `수익창출·상업용 부동산 ${formatEok(qoq.current.cms2.realEstateEok)} 포함`
+                                : undefined,
+                            valueLabel: formatEok(qoq.current.cms2.specialEok),
+                            sharePct: Math.round((qoq.current.cms2.specialEok / qoq.current.cms2.totalEok) * 1000) / 10,
                             color: '#8B5CF6',
                           },
                           {
-                            name: '거래상대방(CCR) · CVA · 유동화',
-                            detail: `CCR ${formatEok(qoq.current.ov1.ccrEok)} · CVA ${formatEok(qoq.current.ov1.cvaEok)} · 유동화 ${formatEok(qoq.current.ov1.securitizationEok)}`,
-                            valueLabel: formatEok(
-                              qoq.current.ov1.ccrEok +
-                                qoq.current.ov1.cvaEok +
-                                qoq.current.ov1.securitizationEok,
-                            ),
+                            name: '은행 · 기타 금융기관',
+                            valueLabel: formatEok(qoq.current.cms2.bankEok),
+                            sharePct: Math.round((qoq.current.cms2.bankEok / qoq.current.cms2.totalEok) * 1000) / 10,
+                            color: '#0EA5E9',
+                          },
+                          {
+                            name: '정부 · 적격매출채권',
+                            detail: `정부 ${formatEok(qoq.current.cms2.govEok)}${qoq.current.cms2.receivableEok > 0 ? ` · 적격매출채권 ${formatEok(qoq.current.cms2.receivableEok)}` : ''}`,
+                            valueLabel: formatEok(qoq.current.cms2.govEok + qoq.current.cms2.receivableEok),
                             sharePct:
                               Math.round(
-                                ((qoq.current.ov1.ccrEok +
-                                  qoq.current.ov1.cvaEok +
-                                  qoq.current.ov1.securitizationEok) /
-                                  qoq.current.creditRwaEok) *
+                                ((qoq.current.cms2.govEok + qoq.current.cms2.receivableEok) /
+                                  qoq.current.cms2.totalEok) *
                                   1000,
                               ) / 10,
-                            color: '#6A6D78',
+                            color: '#94A3B8',
                           },
                         ]}
                       />

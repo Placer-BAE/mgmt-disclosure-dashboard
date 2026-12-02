@@ -224,7 +224,19 @@
           "type": "손보",
           "ratioPct": 191.42
         }
-      ]
+      ],
+      "cms2": {
+        "govEok": 17600,
+        "bankEok": 82065,
+        "equityEok": 242325,
+        "receivableEok": 735,
+        "corpEok": 1100104,
+        "retailEok": 800267,
+        "specialEok": 41449,
+        "realEstateEok": 0,
+        "otherEok": 701866,
+        "totalEok": 2986409
+      }
     },
     "2026-1Q": {
       "group": "KB",
@@ -334,7 +346,19 @@
           "type": "손보",
           "ratioPct": 188.01
         }
-      ]
+      ],
+      "cms2": {
+        "govEok": 16779,
+        "bankEok": 86473,
+        "equityEok": 245103,
+        "receivableEok": 744,
+        "corpEok": 1142649,
+        "retailEok": 807943,
+        "specialEok": 42831,
+        "realEstateEok": 0,
+        "otherEok": 723028,
+        "totalEok": 3065550
+      }
     },
     "2026-2Q": {
       "group": "KB",
@@ -444,7 +468,19 @@
           "type": "손보",
           "ratioPct": 186.0
         }
-      ]
+      ],
+      "cms2": {
+        "govEok": 28373,
+        "bankEok": 88073,
+        "equityEok": 242885,
+        "receivableEok": 829,
+        "corpEok": 1170444,
+        "retailEok": 817164,
+        "specialEok": 45250,
+        "realEstateEok": 0,
+        "otherEok": 734382,
+        "totalEok": 3127400
+      }
     },
     "2026-3Q": {
       "group": "KB",
@@ -554,7 +590,19 @@
           "type": "손보",
           "ratioPct": 187.89
         }
-      ]
+      ],
+      "cms2": {
+        "govEok": 22167,
+        "bankEok": 121693,
+        "equityEok": 237874,
+        "receivableEok": 1014,
+        "corpEok": 1095860,
+        "retailEok": 830274,
+        "specialEok": 44737,
+        "realEstateEok": 0,
+        "otherEok": 734328,
+        "totalEok": 3087948
+      }
     }
   },
   "SHINHAN": {
@@ -767,7 +815,19 @@
           "type": "손보",
           "ratioPct": 309.95
         }
-      ]
+      ],
+      "cms2": {
+        "govEok": 25552,
+        "bankEok": 64103,
+        "equityEok": 148778,
+        "receivableEok": 0,
+        "corpEok": 1015761,
+        "retailEok": 691751,
+        "specialEok": 267360,
+        "realEstateEok": 225003,
+        "otherEok": 649839,
+        "totalEok": 2863144
+      }
     },
     "2025-3Q": {
       "group": "SHINHAN",
@@ -882,7 +942,19 @@
           "type": "손보",
           "ratioPct": 281.43
         }
-      ]
+      ],
+      "cms2": {
+        "govEok": 25652,
+        "bankEok": 70339,
+        "equityEok": 148651,
+        "receivableEok": 0,
+        "corpEok": 1071669,
+        "retailEok": 697257,
+        "specialEok": 262634,
+        "realEstateEok": 217252,
+        "otherEok": 655809,
+        "totalEok": 2932011
+      }
     },
     "2025-4Q": {
       "group": "SHINHAN",
@@ -1086,7 +1158,19 @@
           "type": "손보",
           "ratioPct": 210.91
         }
-      ]
+      ],
+      "cms2": {
+        "govEok": 22791,
+        "bankEok": 72528,
+        "equityEok": 149218,
+        "receivableEok": 0,
+        "corpEok": 1175566,
+        "retailEok": 677203,
+        "specialEok": 274010,
+        "realEstateEok": 224748,
+        "otherEok": 706914,
+        "totalEok": 3078230
+      }
     },
     "2026-2Q": {
       "group": "SHINHAN",
@@ -1201,7 +1285,19 @@
           "type": "손보",
           "ratioPct": 228.67
         }
-      ]
+      ],
+      "cms2": {
+        "govEok": 23299,
+        "bankEok": 74368,
+        "equityEok": 150183,
+        "receivableEok": 0,
+        "corpEok": 1170615,
+        "retailEok": 692331,
+        "specialEok": 268783,
+        "realEstateEok": 221116,
+        "otherEok": 720928,
+        "totalEok": 3100507
+      }
     },
     "2026-3Q": {
       "group": "SHINHAN",
@@ -1316,7 +1412,19 @@
           "type": "손보",
           "ratioPct": 217.25
         }
-      ]
+      ],
+      "cms2": {
+        "govEok": 22365,
+        "bankEok": 71735,
+        "equityEok": 155643,
+        "receivableEok": 0,
+        "corpEok": 1125121,
+        "retailEok": 699352,
+        "specialEok": 281866,
+        "realEstateEok": 230339,
+        "otherEok": 691421,
+        "totalEok": 3047503
+      }
     }
   },
   "HANA": {
@@ -1429,7 +1537,19 @@
           "type": "손보",
           "ratioPct": 150.14
         }
-      ]
+      ],
+      "cms2": {
+        "govEok": 41549,
+        "bankEok": 46003,
+        "equityEok": 184972,
+        "receivableEok": 0,
+        "corpEok": 1004342,
+        "retailEok": 550093,
+        "specialEok": 216663,
+        "realEstateEok": 175170,
+        "otherEok": 397119,
+        "totalEok": 2440741
+      }
     },
     "2025-2Q": {
       "group": "HANA",
@@ -1540,7 +1660,19 @@
           "type": "손보",
           "ratioPct": 141.27
         }
-      ]
+      ],
+      "cms2": {
+        "govEok": 44859,
+        "bankEok": 44968,
+        "equityEok": 182637,
+        "receivableEok": 0,
+        "corpEok": 976550,
+        "retailEok": 557305,
+        "specialEok": 220563,
+        "realEstateEok": 181345,
+        "otherEok": 394578,
+        "totalEok": 2421460
+      }
     },
     "2025-3Q": {
       "group": "HANA",
@@ -1651,7 +1783,19 @@
           "type": "손보",
           "ratioPct": 123.61
         }
-      ]
+      ],
+      "cms2": {
+        "govEok": 44849,
+        "bankEok": 42877,
+        "equityEok": 187125,
+        "receivableEok": 0,
+        "corpEok": 1020481,
+        "retailEok": 558367,
+        "specialEok": 229294,
+        "realEstateEok": 188709,
+        "otherEok": 403399,
+        "totalEok": 2486392
+      }
     },
     "2025-4Q": {
       "group": "HANA",
@@ -1762,7 +1906,19 @@
           "type": "손보",
           "ratioPct": 155.45
         }
-      ]
+      ],
+      "cms2": {
+        "govEok": 45629,
+        "bankEok": 40692,
+        "equityEok": 209182,
+        "receivableEok": 0,
+        "corpEok": 1014953,
+        "retailEok": 554905,
+        "specialEok": 228061,
+        "realEstateEok": 188156,
+        "otherEok": 388821,
+        "totalEok": 2482244
+      }
     },
     "2026-1Q": {
       "group": "HANA",
@@ -1873,7 +2029,19 @@
           "type": "손보",
           "ratioPct": 146.07
         }
-      ]
+      ],
+      "cms2": {
+        "govEok": 45684,
+        "bankEok": 44061,
+        "equityEok": 219458,
+        "receivableEok": 0,
+        "corpEok": 1068707,
+        "retailEok": 568055,
+        "specialEok": 231875,
+        "realEstateEok": 188984,
+        "otherEok": 413463,
+        "totalEok": 2591304
+      }
     },
     "2026-2Q": {
       "group": "HANA",
@@ -1984,7 +2152,19 @@
           "type": "손보",
           "ratioPct": 152.13
         }
-      ]
+      ],
+      "cms2": {
+        "govEok": 44499,
+        "bankEok": 44001,
+        "equityEok": 265819,
+        "receivableEok": 0,
+        "corpEok": 1082073,
+        "retailEok": 577381,
+        "specialEok": 236581,
+        "realEstateEok": 193954,
+        "otherEok": 420407,
+        "totalEok": 2670762
+      }
     },
     "2026-3Q": {
       "group": "HANA",
@@ -2095,7 +2275,19 @@
           "type": "손보",
           "ratioPct": 194.06
         }
-      ]
+      ],
+      "cms2": {
+        "govEok": 42298,
+        "bankEok": 46135,
+        "equityEok": 248163,
+        "receivableEok": 0,
+        "corpEok": 1021884,
+        "retailEok": 579300,
+        "specialEok": 229654,
+        "realEstateEok": 191982,
+        "otherEok": 426073,
+        "totalEok": 2593507
+      }
     }
   },
   "WOORI": {
@@ -2209,6 +2401,18 @@
         "balanceSheet": "PDF P.65~66 · 연결재무상태표",
         "incomeStatement": "PDF P.122 · 연결포괄손익계산서",
         "assetQuality": "PDF P.87(자산건전성 지표), P.59(무수익·고정이하여신)"
+      },
+      "cms2": {
+        "govEok": 11765,
+        "bankEok": 25064,
+        "equityEok": 68362,
+        "receivableEok": 0,
+        "corpEok": 809257,
+        "retailEok": 546386,
+        "specialEok": 61399,
+        "realEstateEok": 63913,
+        "otherEok": 527276,
+        "totalEok": 2049509
       }
     },
     "2025-3Q": {
@@ -2318,7 +2522,19 @@
           "type": "생보",
           "ratioPct": 165.28
         }
-      ]
+      ],
+      "cms2": {
+        "govEok": 11516,
+        "bankEok": 24623,
+        "equityEok": 123401,
+        "receivableEok": 0,
+        "corpEok": 817974,
+        "retailEok": 543734,
+        "specialEok": 62143,
+        "realEstateEok": 58585,
+        "otherEok": 527898,
+        "totalEok": 2111289
+      }
     },
     "2025-4Q": {
       "group": "WOORI",
@@ -2427,7 +2643,19 @@
           "type": "생보",
           "ratioPct": 171.56
         }
-      ]
+      ],
+      "cms2": {
+        "govEok": 10900,
+        "bankEok": 25539,
+        "equityEok": 125051,
+        "receivableEok": 0,
+        "corpEok": 824068,
+        "retailEok": 537677,
+        "specialEok": 62983,
+        "realEstateEok": 63834,
+        "otherEok": 504731,
+        "totalEok": 2090949
+      }
     },
     "2026-1Q": {
       "group": "WOORI",
@@ -2536,7 +2764,19 @@
           "type": "생보",
           "ratioPct": 164.11
         }
-      ]
+      ],
+      "cms2": {
+        "govEok": 8513,
+        "bankEok": 30407,
+        "equityEok": 134399,
+        "receivableEok": 0,
+        "corpEok": 839273,
+        "retailEok": 545075,
+        "specialEok": 63722,
+        "realEstateEok": 66050,
+        "otherEok": 529117,
+        "totalEok": 2150506
+      }
     },
     "2026-2Q": {
       "group": "WOORI",
@@ -2645,7 +2885,19 @@
           "type": "생보",
           "ratioPct": 157.03
         }
-      ]
+      ],
+      "cms2": {
+        "govEok": 8947,
+        "bankEok": 28312,
+        "equityEok": 136395,
+        "receivableEok": 0,
+        "corpEok": 850077,
+        "retailEok": 546204,
+        "specialEok": 62015,
+        "realEstateEok": 70051,
+        "otherEok": 549430,
+        "totalEok": 2181380
+      }
     },
     "2026-3Q": {
       "group": "WOORI",
@@ -2754,7 +3006,19 @@
           "type": "생보",
           "ratioPct": 155.6
         }
-      ]
+      ],
+      "cms2": {
+        "govEok": 8502,
+        "bankEok": 33108,
+        "equityEok": 136689,
+        "receivableEok": 0,
+        "corpEok": 841704,
+        "retailEok": 556405,
+        "specialEok": 64159,
+        "realEstateEok": 71671,
+        "otherEok": 542640,
+        "totalEok": 2183207
+      }
     }
   },
   "NH": {
@@ -2854,7 +3118,19 @@
           "type": "손보",
           "ratioPct": 165.72
         }
-      ]
+      ],
+      "cms2": {
+        "govEok": 22867,
+        "bankEok": 54141,
+        "equityEok": 82975,
+        "receivableEok": 0,
+        "corpEok": 552063,
+        "retailEok": 457759,
+        "specialEok": 86881,
+        "realEstateEok": 0,
+        "otherEok": 503027,
+        "totalEok": 1759713
+      }
     },
     "2025-2Q": {
       "group": "NH",
@@ -2964,7 +3240,19 @@
           "type": "손보",
           "ratioPct": 164.22
         }
-      ]
+      ],
+      "cms2": {
+        "govEok": 27089,
+        "bankEok": 52874,
+        "equityEok": 70667,
+        "receivableEok": 0,
+        "corpEok": 545781,
+        "retailEok": 467482,
+        "specialEok": 111610,
+        "realEstateEok": 0,
+        "otherEok": 503185,
+        "totalEok": 1778688
+      }
     },
     "2025-3Q": {
       "group": "NH",
@@ -3074,7 +3362,19 @@
           "type": "손보",
           "ratioPct": 172.49
         }
-      ]
+      ],
+      "cms2": {
+        "govEok": 26107,
+        "bankEok": 48476,
+        "equityEok": 72710,
+        "receivableEok": 0,
+        "corpEok": 573849,
+        "retailEok": 471625,
+        "specialEok": 108321,
+        "realEstateEok": 0,
+        "otherEok": 511601,
+        "totalEok": 1812689
+      }
     },
     "2025-4Q": {
       "group": "NH",
@@ -3179,7 +3479,19 @@
           "type": "손보",
           "ratioPct": 170.64
         }
-      ]
+      ],
+      "cms2": {
+        "govEok": 27732,
+        "bankEok": 52705,
+        "equityEok": 72439,
+        "receivableEok": 0,
+        "corpEok": 575433,
+        "retailEok": 457286,
+        "specialEok": 105255,
+        "realEstateEok": 80471,
+        "otherEok": 495876,
+        "totalEok": 1786726
+      }
     },
     "2026-1Q": {
       "group": "NH",
@@ -3289,7 +3601,19 @@
           "type": "손보",
           "ratioPct": 189.63
         }
-      ]
+      ],
+      "cms2": {
+        "govEok": 30233,
+        "bankEok": 38939,
+        "equityEok": 69479,
+        "receivableEok": 0,
+        "corpEok": 607985,
+        "retailEok": 457670,
+        "specialEok": 105620,
+        "realEstateEok": 78997,
+        "otherEok": 546144,
+        "totalEok": 1856070
+      }
     },
     "2026-2Q": {
       "group": "NH",
@@ -3399,7 +3723,19 @@
           "type": "손보",
           "ratioPct": 254.71
         }
-      ]
+      ],
+      "cms2": {
+        "govEok": 39401,
+        "bankEok": 54565,
+        "equityEok": 72094,
+        "receivableEok": 0,
+        "corpEok": 630268,
+        "retailEok": 454909,
+        "specialEok": 113097,
+        "realEstateEok": 86971,
+        "otherEok": 529764,
+        "totalEok": 1894098
+      }
     },
     "2026-3Q": {
       "group": "NH",
@@ -3509,7 +3845,19 @@
           "type": "손보",
           "ratioPct": 244.37
         }
-      ]
+      ],
+      "cms2": {
+        "govEok": 29937,
+        "bankEok": 79599,
+        "equityEok": 72602,
+        "receivableEok": 0,
+        "corpEok": 626414,
+        "retailEok": 452773,
+        "specialEok": 112193,
+        "realEstateEok": 87312,
+        "otherEok": 532893,
+        "totalEok": 1906411
+      }
     }
   }
 }

@@ -116,6 +116,18 @@ export interface QuarterlySnapshot {
     type: '생보' | '손보';
     ratioPct: number;
   }>;
+  cms2?: {
+    govEok: number;
+    bankEok: number;
+    equityEok: number;
+    receivableEok: number;
+    corpEok: number;
+    retailEok: number;
+    specialEok: number;
+    realEstateEok: number;
+    otherEok: number;
+    totalEok: number;
+  };
 }
 
 export interface SubsidiaryProfitRaw {

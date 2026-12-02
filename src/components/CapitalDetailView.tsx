@@ -213,13 +213,22 @@ export function CapitalDetailView({
             </div>
           </div>
 
-          {/* 2) 하단 세부표: 신용 RWA 세부 항목 */}
+          {/* 2) 하단 세부표: 신용 RWA 세부 항목 (신용리스크 표준방법과 내부등급법의 비교) */}
           <div>
             <div className="flex items-baseline justify-between mb-3">
               <div>
-                <h3 className="text-base font-bold text-[#131722]">신용 RWA 세부 산출 내역</h3>
+                <div className="flex items-center gap-1.5">
+                  <h3 className="text-base font-bold text-[#131722]">신용 RWA 세부 산출 내역</h3>
+                  <InfoPopover
+                    title="신용리스크 표준방법과 내부등급법의 비교 (CMS2)"
+                    items={[
+                      '각 금융지주 경영공시 「신용리스크 표준방법과 내부등급법의 비교」 서식의 합계(내부모형+표준방법) 기준입니다.',
+                      '특수금융 셀 하단의 "부동산" 수치는 특수금융 내 수익창출 부동산·고변동성 상업용 부동산(내역 항목)입니다.',
+                    ]}
+                  />
+                </div>
                 <p className="text-xs text-[#6A6D78] mt-0.5">
-                  순수 신용(표준/IRB) · 거래상대방(CCR) · CVA · 주식 · 집합투자(CIU) · 유동화 · 250% 적용
+                  신용리스크 표준방법과 내부등급법의 비교 기준 · 정부 · 은행/기타금융 · 주식 · 적격매출채권 · 기업 · 소매 · 특수금융(부동산) · 기타
                 </p>
               </div>
             </div>
@@ -229,20 +238,21 @@ export function CapitalDetailView({
                 <thead>
                   <tr className="border-b border-[#E0E3EB] text-[11px] font-medium text-[#787B86]">
                     <th className="py-2.5 pr-4">금융지주</th>
-                    <th className="py-2.5 px-2.5 text-right">순수 신용</th>
-                    <th className="py-2.5 px-2.5 text-right">거래상대방(CCR)</th>
-                    <th className="py-2.5 px-2.5 text-right">CVA</th>
-                    <th className="py-2.5 px-2.5 text-right">주식</th>
-                    <th className="py-2.5 px-2.5 text-right">집합투자(CIU)</th>
-                    <th className="py-2.5 px-2.5 text-right">유동화</th>
-                    <th className="py-2.5 px-2.5 text-right">250% 적용</th>
-                    <th className="py-2.5 pl-2.5 text-right">신용 RWA 합계</th>
+                    <th className="py-2.5 px-2 text-right">정부</th>
+                    <th className="py-2.5 px-2 text-right">은행·기타금융</th>
+                    <th className="py-2.5 px-2 text-right">주식</th>
+                    <th className="py-2.5 px-2 text-right">적격매출채권</th>
+                    <th className="py-2.5 px-2 text-right">기업</th>
+                    <th className="py-2.5 px-2 text-right">소매</th>
+                    <th className="py-2.5 px-2 text-right">특수금융(부동산)</th>
+                    <th className="py-2.5 px-2 text-right">기타</th>
+                    <th className="py-2.5 pl-2 text-right">신용 RWA 합계</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#F0F3FA] text-[12.5px]">
                   {rows.map(({ raw, qoq }) => {
                     const active = raw.id === selectedId;
-                    const ov1 = qoq.current?.ov1;
+                    const c = qoq.current?.cms2;
                     return (
                       <tr
                         key={raw.id}
@@ -257,29 +267,35 @@ export function CapitalDetailView({
                             <span className="font-semibold text-[#131722]">{raw.shortName}</span>
                           </div>
                         </td>
-                        <td className="py-3.5 px-2.5 text-right tabular-nums font-medium text-[#131722] whitespace-nowrap">
-                          {ov1 ? formatEok(ov1.creditPureEok) : '-'}
+                        <td className="py-3.5 px-2 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
+                          {c ? formatEok(c.govEok) : '-'}
                         </td>
-                        <td className="py-3.5 px-2.5 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
-                          {ov1 ? formatEok(ov1.ccrEok) : '-'}
+                        <td className="py-3.5 px-2 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
+                          {c ? formatEok(c.bankEok) : '-'}
                         </td>
-                        <td className="py-3.5 px-2.5 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
-                          {ov1 ? formatEok(ov1.cvaEok) : '-'}
+                        <td className="py-3.5 px-2 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
+                          {c ? formatEok(c.equityEok) : '-'}
                         </td>
-                        <td className="py-3.5 px-2.5 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
-                          {ov1 ? formatEok(ov1.equityEok) : '-'}
+                        <td className="py-3.5 px-2 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
+                          {c ? (c.receivableEok > 0 ? formatEok(c.receivableEok) : '-') : '-'}
                         </td>
-                        <td className="py-3.5 px-2.5 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
-                          {ov1 ? formatEok(ov1.ciuEok) : '-'}
+                        <td className="py-3.5 px-2 text-right tabular-nums font-semibold text-[#131722] whitespace-nowrap">
+                          {c ? formatEok(c.corpEok) : '-'}
                         </td>
-                        <td className="py-3.5 px-2.5 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
-                          {ov1 ? formatEok(ov1.securitizationEok) : '-'}
+                        <td className="py-3.5 px-2 text-right tabular-nums font-medium text-[#131722] whitespace-nowrap">
+                          {c ? formatEok(c.retailEok) : '-'}
                         </td>
-                        <td className="py-3.5 px-2.5 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
-                          {ov1 ? formatEok(ov1.threshold250Eok) : '-'}
+                        <td className="py-3.5 px-2 text-right tabular-nums whitespace-nowrap">
+                          <div className="text-[#434651]">{c ? formatEok(c.specialEok) : '-'}</div>
+                          {c && c.realEstateEok > 0 && (
+                            <div className="text-[10.5px] text-[#787B86]">부동산 {formatEok(c.realEstateEok)}</div>
+                          )}
                         </td>
-                        <td className="py-3.5 pl-2.5 text-right tabular-nums font-bold text-[#131722] whitespace-nowrap">
-                          {qoq.current?.creditRwaEok ? formatEok(qoq.current.creditRwaEok) : '-'}
+                        <td className="py-3.5 px-2 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
+                          {c ? formatEok(c.otherEok) : '-'}
+                        </td>
+                        <td className="py-3.5 pl-2 text-right tabular-nums font-bold text-[#131722] whitespace-nowrap">
+                          {c ? formatEok(c.totalEok) : qoq.current?.creditRwaEok ? formatEok(qoq.current.creditRwaEok) : '-'}
                         </td>
                       </tr>
                     );
