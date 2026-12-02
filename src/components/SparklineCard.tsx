@@ -1,5 +1,6 @@
 import type { HoldingRawData, QuarterComparisonMetrics } from '../types/holding';
 import { formatSignedBp } from '../utils/metrics';
+import { HoldingLogo } from './HoldingLogo';
 
 interface SparklineCardProps {
   raw: HoldingRawData;
@@ -24,12 +25,7 @@ export function SparklineCard({ raw, qoq, isSelected, onSelect }: SparklineCardP
       }`}
     >
       <div className="flex items-center gap-2.5 mb-2">
-        <span
-          className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-white"
-          style={{ backgroundColor: raw.brandColor }}
-        >
-          {raw.ticker}
-        </span>
+        <HoldingLogo id={raw.id} ticker={raw.ticker} name={raw.name} brandColor={raw.brandColor} />
         <div className="min-w-0">
           <div className="text-[13px] font-semibold text-[#131722] truncate">{raw.shortName}</div>
         </div>

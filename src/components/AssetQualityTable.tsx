@@ -1,5 +1,6 @@
 import type { HoldingId, HoldingRawData, QuarterComparisonMetrics } from '../types/holding';
 import { formatEok, formatSignedBp } from '../utils/metrics';
+import { HoldingLogo } from './HoldingLogo';
 
 interface AssetQualityRow {
   raw: HoldingRawData;
@@ -55,12 +56,7 @@ export function AssetQualityTable({ rows, selectedId, onSelect }: AssetQualityTa
                 >
                   <td className="py-3.5 pr-4 whitespace-nowrap">
                     <div className="flex items-center gap-2.5">
-                      <span
-                        className="inline-flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold text-white"
-                        style={{ backgroundColor: raw.brandColor }}
-                      >
-                        {raw.ticker}
-                      </span>
+                      <HoldingLogo id={raw.id} ticker={raw.ticker} name={raw.name} brandColor={raw.brandColor} />
                       <span className="font-semibold text-[#131722]">{raw.name}</span>
                     </div>
                   </td>

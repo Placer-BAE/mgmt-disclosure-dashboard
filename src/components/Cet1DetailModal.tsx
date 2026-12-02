@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import type { CapitalWaterfallItem, HoldingRawData, QuarterComparisonMetrics } from '../types/holding';
 import { formatEok, formatSignedBp } from '../utils/metrics';
+import { HoldingLogo } from './HoldingLogo';
 
 interface Cet1DetailModalProps {
   raw: HoldingRawData;
@@ -104,12 +105,7 @@ export function Cet1DetailModal({ raw, qoq, initialIndex, onClose }: Cet1DetailM
       >
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
           <div className="flex items-center gap-2.5">
-            <span
-              className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-bold text-white"
-              style={{ backgroundColor: raw.brandColor }}
-            >
-              {raw.ticker}
-            </span>
+            <HoldingLogo id={raw.id} ticker={raw.ticker} name={raw.name} brandColor={raw.brandColor} size="md" />
             <div>
               <h3 className="text-base font-bold text-gray-900">{raw.name} · 전분기 대비 CET1 변동 상세</h3>
               <p className="text-xs text-gray-500">

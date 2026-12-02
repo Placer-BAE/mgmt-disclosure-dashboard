@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { HoldingRawData, QuarterId } from '../types/holding';
 import { computeQuarterComparison, formatEok, formatSignedBp, QUARTER_ORDER } from '../utils/metrics';
+import { HoldingLogo } from './HoldingLogo';
 
 interface TrendAreaChartProps {
   raw: HoldingRawData;
@@ -82,7 +83,8 @@ export function TrendAreaChart({ raw, selectedQuarter, onSelectQuarter }: TrendA
     <div className="pt-2 pb-4 border-b border-[#E0E3EB]">
       {/* TradingView-style inline header above chart */}
       <div className="flex flex-wrap items-baseline justify-between gap-4 mb-3">
-        <div className="flex flex-wrap items-baseline gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <HoldingLogo id={raw.id} ticker={raw.ticker} name={raw.name} brandColor={raw.brandColor} size="md" />
           <span className="text-lg font-bold text-[#131722] tracking-tight">{raw.name}</span>
           <span className="text-2xl font-bold tabular-nums text-[#131722]">
             {activePt.cet1Pct.toFixed(2)}
