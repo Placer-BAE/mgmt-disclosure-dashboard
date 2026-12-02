@@ -13,7 +13,7 @@ export type DashboardTab = 'overview' | 'capital' | 'liquidity' | 'assetQuality'
 
 export type CapitalDetailSection = 'tiers' | 'ov1' | 'kics';
 
-export type ComparisonSection = 'summary' | 'tiers' | 'ov1' | 'kics';
+export type ComparisonSection = 'summary' | 'overview' | 'capital' | 'kics' | 'liquidity' | 'assetQuality';
 
 export type LiquidityDetailSection = 'ratios' | 'funding' | 'trend';
 
