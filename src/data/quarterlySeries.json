@@ -124,7 +124,7 @@
         "ccrEok": 96452,
         "cvaEok": 43426,
         "equityEok": 111197,
-        "ciuEok": 314780,
+        "ciuEok": 315432,
         "securitizationEok": 14039,
         "threshold250Eok": 131128
       }
@@ -188,15 +188,15 @@
         "nsfrPct": 117.08
       },
       "ov1": {
-        "creditPureEok": 1221461,
-        "saCreditEok": 0,
-        "firbEok": 0,
-        "airbEok": 0,
-        "ccrEok": 0,
-        "cvaEok": 0,
-        "equityEok": 0,
-        "ciuEok": 0,
-        "securitizationEok": 0,
+        "creditPureEok": 2315504,
+        "saCreditEok": 1094043,
+        "firbEok": 594540,
+        "airbEok": 626921,
+        "ccrEok": 118518,
+        "cvaEok": 55626,
+        "equityEok": 111935,
+        "ciuEok": 317713,
+        "securitizationEok": 13086,
         "threshold250Eok": 133168
       }
     },
@@ -259,13 +259,13 @@
         "nsfrPct": 114.18
       },
       "ov1": {
-        "creditPureEok": 1249803,
-        "saCreditEok": 0,
-        "firbEok": 0,
-        "airbEok": 0,
-        "ccrEok": 0,
-        "cvaEok": 0,
-        "equityEok": 0,
+        "creditPureEok": 2363077,
+        "saCreditEok": 1113274,
+        "firbEok": 610804,
+        "airbEok": 638999,
+        "ccrEok": 125918,
+        "cvaEok": 52780,
+        "equityEok": 106895,
         "ciuEok": 329141,
         "securitizationEok": 13600,
         "threshold250Eok": 135989
@@ -549,7 +549,7 @@
         "ccrEok": 57108,
         "cvaEok": 24320,
         "equityEok": 152768,
-        "ciuEok": 303445,
+        "ciuEok": 303451,
         "securitizationEok": 1337,
         "threshold250Eok": 130851
       },
@@ -690,7 +690,7 @@
         "cvaEok": 33517,
         "equityEok": 150183,
         "ciuEok": 329228,
-        "securitizationEok": 1337,
+        "securitizationEok": 986,
         "threshold250Eok": 132872
       },
       "liquidity": {
@@ -759,8 +759,8 @@
         "ccrEok": 33045,
         "cvaEok": 16899,
         "equityEok": 155643,
-        "ciuEok": 324182,
-        "securitizationEok": 1337,
+        "ciuEok": 324349,
+        "securitizationEok": 980,
         "threshold250Eok": 133424
       },
       "liquidity": {
@@ -1025,9 +1025,9 @@
         "firbEok": 639383,
         "airbEok": 443590,
         "ccrEok": 72170,
-        "cvaEok": 0,
-        "equityEok": 0,
-        "ciuEok": 0,
+        "cvaEok": 32910,
+        "equityEok": 183274,
+        "ciuEok": 200054,
         "securitizationEok": 1860,
         "threshold250Eok": 29806
       },
@@ -1301,7 +1301,7 @@
         "cvaEok": 18446,
         "equityEok": 54075,
         "ciuEok": 236853,
-        "securitizationEok": 0,
+        "securitizationEok": 485,
         "threshold250Eok": 15278
       },
       "liquidity": {
@@ -1368,7 +1368,7 @@
         "cvaEok": 17404,
         "equityEok": 53772,
         "ciuEok": 242154,
-        "securitizationEok": 0,
+        "securitizationEok": 115,
         "threshold250Eok": 70744
       },
       "liquidity": {
@@ -1435,7 +1435,7 @@
         "cvaEok": 16078,
         "equityEok": 56007,
         "ciuEok": 221079,
-        "securitizationEok": 0,
+        "securitizationEok": 258,
         "threshold250Eok": 70124
       },
       "liquidity": {
@@ -1502,7 +1502,7 @@
         "cvaEok": 16878,
         "equityEok": 58306,
         "ciuEok": 210339,
-        "securitizationEok": 0,
+        "securitizationEok": 246,
         "threshold250Eok": 78105
       },
       "liquidity": {
@@ -1568,8 +1568,8 @@
         "ccrEok": 41589,
         "cvaEok": 15718,
         "equityEok": 57870,
-        "ciuEok": 214087,
-        "securitizationEok": 0,
+        "ciuEok": 213249,
+        "securitizationEok": 230,
         "threshold250Eok": 80391
       },
       "liquidity": {
@@ -1635,8 +1635,8 @@
         "ccrEok": 22864,
         "cvaEok": 10571,
         "equityEok": 58905,
-        "ciuEok": 206678,
-        "securitizationEok": 0,
+        "ciuEok": 206956,
+        "securitizationEok": 228,
         "threshold250Eok": 79367
       },
       "liquidity": {
@@ -1773,12 +1773,12 @@
         "creditPureEok": 1381714,
         "saCreditEok": 629551,
         "firbEok": 346302,
-        "airbEok": 0,
+        "airbEok": 405861,
         "ccrEok": 19251,
-        "cvaEok": 0,
+        "cvaEok": 7346,
         "equityEok": 70667,
-        "ciuEok": 223279,
-        "securitizationEok": 0,
+        "ciuEok": 218566,
+        "securitizationEok": 4713,
         "threshold250Eok": 76431
       }
     },
@@ -1845,12 +1845,12 @@
         "creditPureEok": 1410812,
         "saCreditEok": 653406,
         "firbEok": 347073,
-        "airbEok": 0,
+        "airbEok": 410333,
         "ccrEok": 21015,
-        "cvaEok": 0,
+        "cvaEok": 9323,
         "equityEok": 72710,
-        "ciuEok": 218549,
-        "securitizationEok": 0,
+        "ciuEok": 214684,
+        "securitizationEok": 4043,
         "threshold250Eok": 80102
       }
     },
@@ -1987,12 +1987,12 @@
         "creditPureEok": 1407613,
         "saCreditEok": 677855,
         "firbEok": 333759,
-        "airbEok": 0,
+        "airbEok": 395999,
         "ccrEok": 34069,
-        "cvaEok": 0,
+        "cvaEok": 14881,
         "equityEok": 69479,
-        "ciuEok": 251988,
-        "securitizationEok": 0,
+        "ciuEok": 248245,
+        "securitizationEok": 3743,
         "threshold250Eok": 78040
       }
     },
@@ -2059,12 +2059,12 @@
         "creditPureEok": 1456781,
         "saCreditEok": 724922,
         "firbEok": 339015,
-        "airbEok": 0,
+        "airbEok": 392844,
         "ccrEok": 29995,
-        "cvaEok": 0,
+        "cvaEok": 14191,
         "equityEok": 72094,
-        "ciuEok": 237781,
-        "securitizationEok": 0,
+        "ciuEok": 234412,
+        "securitizationEok": 3369,
         "threshold250Eok": 83256
       }
     },
@@ -2131,12 +2131,12 @@
         "creditPureEok": 1475014,
         "saCreditEok": 735209,
         "firbEok": 348304,
-        "airbEok": 0,
+        "airbEok": 391501,
         "ccrEok": 17960,
-        "cvaEok": 0,
+        "cvaEok": 8191,
         "equityEok": 72602,
-        "ciuEok": 251292,
-        "securitizationEok": 0,
+        "ciuEok": 247307,
+        "securitizationEok": 998,
         "threshold250Eok": 84339
       }
     }

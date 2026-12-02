@@ -39,7 +39,21 @@ for (const id of requiredHoldings) {
         process.exit(1);
       }
     }
+    if (rec.ov1 && rec.creditRwaEok) {
+      const ov1Sum =
+        (rec.ov1.creditPureEok || 0) +
+        (rec.ov1.ccrEok || 0) +
+        (rec.ov1.cvaEok || 0) +
+        (rec.ov1.equityEok || 0) +
+        (rec.ov1.ciuEok || 0) +
+        (rec.ov1.securitizationEok || 0) +
+        (rec.ov1.threshold250Eok || 0);
+      if (Math.abs(ov1Sum - rec.creditRwaEok) > 15) {
+        console.error(`OV1 credit sum mismatch for ${id} ${q}: ov1Sum=${ov1Sum} vs creditRwaEok=${rec.creditRwaEok}`);
+        process.exit(1);
+      }
+    }
   }
 }
 
-console.log(`Verified 5 holdings and ${checkedQuarters} quarterly snapshots (RWA + CET1/Tier1 ratio checks passed).`);
+console.log(`Verified 5 holdings and ${checkedQuarters} quarterly snapshots (RWA + CET1/Tier1 ratio + OV1 sum checks passed).`);
