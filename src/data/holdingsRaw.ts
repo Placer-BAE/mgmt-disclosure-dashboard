@@ -90,7 +90,7 @@ export const HOLDINGS_RAW: HoldingRawData[] = [
     id: 'SHINHAN',
     ticker: 'SH',
     name: '신한금융지주',
-    shortName: '신한지주',
+    shortName: '신한금융',
     brandColor: '#2563EB',
     disclosureDate: '2026-06-30',
     reportTitle: '2026년 상반기 신한금융지주회사 현황 (2026.08.31 공시)',
