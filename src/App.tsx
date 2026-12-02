@@ -20,6 +20,7 @@ import { fetchHoldingDisclosures } from './services/disclosureApi';
 import type {
   AssetQualityDetailSection,
   CapitalDetailSection,
+  ComparisonSection,
   DashboardTab,
   HoldingId,
   HoldingRawData,
@@ -62,6 +63,7 @@ export function App() {
   const [capitalDetail, setCapitalDetail] = useState<CapitalDetailSection | null>(null);
   const [liquidityDetail, setLiquidityDetail] = useState<LiquidityDetailSection | null>(null);
   const [assetQualityDetail, setAssetQualityDetail] = useState<AssetQualityDetailSection | null>(null);
+  const [comparisonSection, setComparisonSection] = useState<ComparisonSection>('summary');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [cet1DetailIdx, setCet1DetailIdx] = useState<number | null>(null);
 
@@ -115,6 +117,7 @@ export function App() {
     setCapitalDetail(null);
     setLiquidityDetail(null);
     setAssetQualityDetail(null);
+    setComparisonSection('summary');
     setCet1DetailIdx(null);
   };
 
@@ -364,19 +367,17 @@ export function App() {
             <div className="space-y-8">
               <SubTabBar
                 items={[
-                  { id: 'main', label: `개요 (${raw.shortName})` },
-                  { id: 'tiers', label: '자본 계층 구성' },
-                  { id: 'ov1', label: 'RWA 세부 산출' },
+                  { id: 'main', label: `자본 · RWA 개요 (${raw.shortName})` },
                   { id: 'kics', label: '보험 K-ICS' },
                 ]}
-                activeId={capitalDetail ?? 'main'}
-                onChange={(id) => setCapitalDetail(id === 'main' ? null : (id as CapitalDetailSection))}
+                activeId={capitalDetail === 'kics' ? 'kics' : 'main'}
+                onChange={(id) => setCapitalDetail(id === 'kics' ? 'kics' : null)}
               />
 
-              {capitalDetail !== null ? (
+              {capitalDetail === 'kics' ? (
                 <CapitalDetailView
-                  key={`${selectedQuarter}-${capitalDetail}`}
-                  section={capitalDetail}
+                  key={`${selectedQuarter}-kics`}
+                  section="kics"
                   rows={filteredList}
                   selectedId={raw.id}
                   selectedQuarter={selectedQuarter}
@@ -390,66 +391,190 @@ export function App() {
                     onSelectQuarter={handleSelectQuarter}
                   />
 
-                <div className="grid grid-cols-2 md:grid-cols-5 gap-y-6 md:divide-x md:divide-[#E0E3EB] py-3 border-b border-[#E0E3EB]">
-                  <MetricItem
-                    label={`보통주자본 (${selectedQuarter})`}
-                    value={qoq.current?.cet1CapitalEok ? formatEok(qoq.current.cet1CapitalEok) : '미제공'}
-                    sub={qoq.cet1Pct !== null ? `CET1 비율 ${qoq.cet1Pct.toFixed(2)}%` : '-'}
-                    positive
-                  />
-                  <MetricItem
-                    label="기본자본 (Tier 1)"
-                    value={qoq.current?.tier1CapitalEok ? formatEok(qoq.current.tier1CapitalEok) : '미제공'}
-                    sub={qoq.tier1Pct !== null ? `기본자본비율 ${qoq.tier1Pct.toFixed(2)}%` : '-'}
-                  />
-                  <MetricItem
-                    label="총자본 (BIS)"
-                    value={qoq.current?.bisCapitalEok ? formatEok(qoq.current.bisCapitalEok) : '미제공'}
-                    sub={qoq.bisPct !== null ? `총자본비율 ${qoq.bisPct.toFixed(2)}%` : '-'}
-                  />
-                  <MetricItem
-                    label="바젤Ⅲ 레버리지비율"
-                    value={
-                      qoq.current?.leverageRatioPct !== undefined && qoq.current?.leverageRatioPct !== null
-                        ? `${qoq.current.leverageRatioPct.toFixed(2)}%`
-                        : '미제공'
-                    }
-                    sub="기본자본 ÷ 총익스포저"
-                  />
-                  <MetricItem
-                    label="RWA 밀도"
-                    value={qoq.rwaDensityPct !== null ? `${qoq.rwaDensityPct.toFixed(2)}%` : '미제공'}
-                    sub={
-                      qoq.rwaDensityDiffQoQPp !== null
-                        ? `총RWA ÷ 연결총자산 (QoQ ${qoq.rwaDensityDiffQoQPp > 0 ? '+' : ''}${qoq.rwaDensityDiffQoQPp.toFixed(2)}%p)`
-                        : '총RWA ÷ 연결총자산'
-                    }
-                  />
-                </div>
+                  <div className="grid grid-cols-2 md:grid-cols-5 gap-y-6 md:divide-x md:divide-[#E0E3EB] py-3 border-b border-[#E0E3EB]">
+                    <MetricItem
+                      label={`보통주자본 (${selectedQuarter})`}
+                      value={qoq.current?.cet1CapitalEok ? formatEok(qoq.current.cet1CapitalEok) : '미제공'}
+                      sub={qoq.cet1Pct !== null ? `CET1 비율 ${qoq.cet1Pct.toFixed(2)}%` : '-'}
+                      positive
+                    />
+                    <MetricItem
+                      label="기본자본 (Tier 1)"
+                      value={qoq.current?.tier1CapitalEok ? formatEok(qoq.current.tier1CapitalEok) : '미제공'}
+                      sub={qoq.tier1Pct !== null ? `기본자본비율 ${qoq.tier1Pct.toFixed(2)}%` : '-'}
+                    />
+                    <MetricItem
+                      label="총자본 (BIS)"
+                      value={qoq.current?.bisCapitalEok ? formatEok(qoq.current.bisCapitalEok) : '미제공'}
+                      sub={qoq.bisPct !== null ? `총자본비율 ${qoq.bisPct.toFixed(2)}%` : '-'}
+                    />
+                    <MetricItem
+                      label="바젤Ⅲ 레버리지비율"
+                      value={
+                        qoq.current?.leverageRatioPct !== undefined && qoq.current?.leverageRatioPct !== null
+                          ? `${qoq.current.leverageRatioPct.toFixed(2)}%`
+                          : '미제공'
+                      }
+                      sub="기본자본 ÷ 총익스포저"
+                    />
+                    <MetricItem
+                      label="RWA 밀도"
+                      value={qoq.rwaDensityPct !== null ? `${qoq.rwaDensityPct.toFixed(2)}%` : '미제공'}
+                      sub={
+                        qoq.rwaDensityDiffQoQPp !== null
+                          ? `총RWA ÷ 연결총자산 (QoQ ${qoq.rwaDensityDiffQoQPp > 0 ? '+' : ''}${qoq.rwaDensityDiffQoQPp.toFixed(2)}%p)`
+                          : '총RWA ÷ 연결총자산'
+                      }
+                    />
+                  </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-                <WaterfallChart
-                  title="전분기 대비 CET1 브리지"
-                  subtitle={qoq.prevQuarter ? `${qoq.prevQuarter} → ${selectedQuarter} 변동` : '최초 분기'}
-                  items={qoq.qoqWaterfall}
-                  onOpenDetail={(idx) => setCet1DetailIdx(idx ?? 0)}
-                />
-                {riskBarItems.length > 0 ? (
-                  <HorizontalBarList
-                    title={`리스크 유형별 RWA (${selectedQuarter})`}
-                    subtitle={`총 RWA ${formatEok(rwaTotalForShare)} 원${qoq.rwaDensityPct ? ` · 밀도 ${qoq.rwaDensityPct.toFixed(2)}%` : ''}`}
-                    badgeText="바젤Ⅲ"
-                    items={riskBarItems}
-                  />
-                ) : (
-                  <section className="py-1 flex flex-col justify-center">
-                    <div className="pb-3 border-b border-[#E0E3EB]">
-                      <h3 className="text-base font-bold text-[#131722]">리스크 유형별 RWA ({selectedQuarter})</h3>
-                    </div>
-                    <p className="text-xs text-[#787B86] mt-6">해당 분기 리스크별 세부 RWA가 추출되지 않았습니다.</p>
-                  </section>
-                )}
-              </div>
+                  {/* Row 1: CET1 브리지 + 선택 지주 자본 계층 구성 */}
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                    <WaterfallChart
+                      title="전분기 대비 CET1 브리지"
+                      subtitle={qoq.prevQuarter ? `${qoq.prevQuarter} → ${selectedQuarter} 변동` : '최초 분기'}
+                      items={qoq.qoqWaterfall}
+                      onOpenDetail={(idx) => setCet1DetailIdx(idx ?? 0)}
+                    />
+                    {qoq.current?.cet1CapitalEok &&
+                    qoq.current?.tier1CapitalEok &&
+                    qoq.current?.bisCapitalEok ? (
+                      <HorizontalBarList
+                        title={`${raw.shortName} 자기자본 계층 구성 (${selectedQuarter})`}
+                        subtitle={`총자본 ${formatEok(qoq.current.bisCapitalEok)} · 보통주자본(CET1) · 기타기본자본(AT1) · 보완자본(Tier2)`}
+                        badgeText={qoq.bisPct !== null ? `BIS ${qoq.bisPct.toFixed(2)}%` : '바젤Ⅲ'}
+                        items={[
+                          {
+                            name: '보통주자본 (CET1)',
+                            detail: qoq.cet1Pct !== null ? `CET1 비율 ${qoq.cet1Pct.toFixed(2)}%` : undefined,
+                            valueLabel: formatEok(qoq.current.cet1CapitalEok),
+                            sharePct:
+                              Math.round((qoq.current.cet1CapitalEok / qoq.current.bisCapitalEok) * 1000) / 10,
+                            color: '#2962FF',
+                          },
+                          {
+                            name: '기타기본자본 (AT1)',
+                            detail: '신종자본증권 등 (Tier1 − CET1)',
+                            valueLabel: formatEok(qoq.current.tier1CapitalEok - qoq.current.cet1CapitalEok),
+                            sharePct:
+                              Math.round(
+                                ((qoq.current.tier1CapitalEok - qoq.current.cet1CapitalEok) /
+                                  qoq.current.bisCapitalEok) *
+                                  1000,
+                              ) / 10,
+                            color: '#089981',
+                          },
+                          {
+                            name: '보완자본 (Tier2)',
+                            detail: '후순위채 등 (BIS − Tier1)',
+                            valueLabel: formatEok(qoq.current.bisCapitalEok - qoq.current.tier1CapitalEok),
+                            sharePct:
+                              Math.round(
+                                ((qoq.current.bisCapitalEok - qoq.current.tier1CapitalEok) /
+                                  qoq.current.bisCapitalEok) *
+                                  1000,
+                              ) / 10,
+                            color: '#8B5CF6',
+                          },
+                        ]}
+                      />
+                    ) : (
+                      <section className="py-1 flex flex-col justify-center">
+                        <div className="pb-3 border-b border-[#E0E3EB]">
+                          <h3 className="text-base font-bold text-[#131722]">
+                            {raw.shortName} 자기자본 계층 구성 ({selectedQuarter})
+                          </h3>
+                        </div>
+                        <p className="text-xs text-[#787B86] mt-6">해당 분기 자본 계층 공시 내역이 없습니다.</p>
+                      </section>
+                    )}
+                  </div>
+
+                  {/* Row 2: 리스크 유형별 RWA + 신용 RWA 세부 산출 내역 */}
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                    {riskBarItems.length > 0 ? (
+                      <HorizontalBarList
+                        title={`리스크 유형별 RWA (${selectedQuarter})`}
+                        subtitle={`총 RWA ${formatEok(rwaTotalForShare)}${qoq.rwaDensityPct ? ` · 밀도 ${qoq.rwaDensityPct.toFixed(2)}%` : ''}`}
+                        badgeText="신용·시장·운영"
+                        items={riskBarItems}
+                      />
+                    ) : (
+                      <section className="py-1 flex flex-col justify-center">
+                        <div className="pb-3 border-b border-[#E0E3EB]">
+                          <h3 className="text-base font-bold text-[#131722]">리스크 유형별 RWA ({selectedQuarter})</h3>
+                        </div>
+                        <p className="text-xs text-[#787B86] mt-6">해당 분기 리스크별 세부 RWA가 추출되지 않았습니다.</p>
+                      </section>
+                    )}
+
+                    {qoq.current?.ov1 && qoq.current?.creditRwaEok ? (
+                      <HorizontalBarList
+                        title={`신용 RWA 세부 산출 내역 (${selectedQuarter})`}
+                        subtitle={`신용 RWA 합계 ${formatEok(qoq.current.creditRwaEok)} · 순수신용 · CCR · CVA · 주식 · 집합투자 · 250%`}
+                        items={[
+                          {
+                            name: '순수 신용 (표준·IRB)',
+                            detail: `표준 ${formatEok(qoq.current.ov1.saCreditEok)} · IRB ${formatEok(qoq.current.ov1.firbEok + qoq.current.ov1.airbEok)}`,
+                            valueLabel: formatEok(qoq.current.ov1.creditPureEok),
+                            sharePct:
+                              Math.round((qoq.current.ov1.creditPureEok / qoq.current.creditRwaEok) * 1000) / 10,
+                            color: '#2962FF',
+                          },
+                          {
+                            name: '집합투자증권 (CIU)',
+                            valueLabel: formatEok(qoq.current.ov1.ciuEok),
+                            sharePct:
+                              Math.round((qoq.current.ov1.ciuEok / qoq.current.creditRwaEok) * 1000) / 10,
+                            color: '#089981',
+                          },
+                          {
+                            name: '주식 익스포저',
+                            valueLabel: formatEok(qoq.current.ov1.equityEok),
+                            sharePct:
+                              Math.round((qoq.current.ov1.equityEok / qoq.current.creditRwaEok) * 1000) / 10,
+                            color: '#F59E0B',
+                          },
+                          {
+                            name: '공제한도 250% 적용',
+                            valueLabel: formatEok(qoq.current.ov1.threshold250Eok),
+                            sharePct:
+                              Math.round((qoq.current.ov1.threshold250Eok / qoq.current.creditRwaEok) * 1000) / 10,
+                            color: '#8B5CF6',
+                          },
+                          {
+                            name: '거래상대방(CCR) · CVA · 유동화',
+                            detail: `CCR ${formatEok(qoq.current.ov1.ccrEok)} · CVA ${formatEok(qoq.current.ov1.cvaEok)} · 유동화 ${formatEok(qoq.current.ov1.securitizationEok)}`,
+                            valueLabel: formatEok(
+                              qoq.current.ov1.ccrEok +
+                                qoq.current.ov1.cvaEok +
+                                qoq.current.ov1.securitizationEok,
+                            ),
+                            sharePct:
+                              Math.round(
+                                ((qoq.current.ov1.ccrEok +
+                                  qoq.current.ov1.cvaEok +
+                                  qoq.current.ov1.securitizationEok) /
+                                  qoq.current.creditRwaEok) *
+                                  1000,
+                              ) / 10,
+                            color: '#6A6D78',
+                          },
+                        ]}
+                      />
+                    ) : (
+                      <section className="py-1 flex flex-col justify-center">
+                        <div className="pb-3 border-b border-[#E0E3EB]">
+                          <h3 className="text-base font-bold text-[#131722]">
+                            신용 RWA 세부 산출 내역 ({selectedQuarter})
+                          </h3>
+                        </div>
+                        <p className="text-xs text-[#787B86] mt-6">
+                          해당 분기 신용 RWA 세부 공시 표가 제공되지 않았습니다.
+                        </p>
+                      </section>
+                    )}
+                  </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
                 {qoq.current?.creditBorrowers ? (
@@ -981,7 +1106,31 @@ export function App() {
           )}
 
           {activeTab === 'comparison' && (
-            <PeerComparisonTable rows={filteredList} selectedId={raw.id} onSelect={handleSelectHolding} />
+            <div className="space-y-8">
+              <SubTabBar
+                items={[
+                  { id: 'summary', label: '종합 스코어카드' },
+                  { id: 'tiers', label: '자본 계층 비교' },
+                  { id: 'ov1', label: 'RWA 세부 비교' },
+                  { id: 'kics', label: '보험 K-ICS 비교' },
+                ]}
+                activeId={comparisonSection}
+                onChange={(id) => setComparisonSection(id as ComparisonSection)}
+              />
+
+              {comparisonSection === 'summary' ? (
+                <PeerComparisonTable rows={filteredList} selectedId={raw.id} onSelect={handleSelectHolding} />
+              ) : (
+                <CapitalDetailView
+                  key={`${selectedQuarter}-${comparisonSection}`}
+                  section={comparisonSection}
+                  rows={filteredList}
+                  selectedId={raw.id}
+                  selectedQuarter={selectedQuarter}
+                  onSelectHolding={handleSelectHolding}
+                />
+              )}
+            </div>
           )}
 
           {activeTab === 'report' && (
