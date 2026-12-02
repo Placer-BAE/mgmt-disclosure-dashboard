@@ -991,7 +991,7 @@ export function App() {
           )}
         </main>
 
-        <MetricsGlossary />
+        <MetricsGlossary activeTab={activeTab} />
 
         <footer className="pt-4 pb-8 border-t border-[#E0E3EB] space-y-1.5 text-[11px] text-[#787B86]">
           <div className="flex flex-wrap items-center justify-between gap-2">
