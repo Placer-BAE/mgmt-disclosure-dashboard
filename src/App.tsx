@@ -3,6 +3,7 @@ import { Calendar, Search } from 'lucide-react';
 import { AssetQualityDetailView } from './components/AssetQualityDetailView';
 import { CapitalDetailView } from './components/CapitalDetailView';
 import { Cet1DetailModal } from './components/Cet1DetailModal';
+import { DisclosureChatWidget } from './components/DisclosureChatWidget';
 import { HoldingLogo } from './components/HoldingLogo';
 import { HoldingReportView } from './components/HoldingReportView';
 import { HorizontalBarList } from './components/HorizontalBarList';
@@ -1014,6 +1015,8 @@ export function App() {
           onClose={() => setCet1DetailIdx(null)}
         />
       )}
+
+      <DisclosureChatWidget selectedHolding={raw.id} selectedQuarter={selectedQuarter} />
     </div>
   );
 }
