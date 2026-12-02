@@ -6,6 +6,7 @@ import type {
 } from '../types/holding';
 import { formatEok } from '../utils/metrics';
 import { HoldingLogo } from './HoldingLogo';
+import { InfoPopover } from './InfoPopover';
 
 interface CapitalDetailRow {
   raw: HoldingRawData;
@@ -32,7 +33,15 @@ export function CapitalDetailView({
         <section>
           <div className="flex items-baseline justify-between mb-3">
             <div>
-              <h3 className="text-base font-bold text-[#131722]">바젤Ⅲ 자기자본 계층 구성 비교</h3>
+              <div className="flex items-center gap-1.5">
+                <h3 className="text-base font-bold text-[#131722]">바젤Ⅲ 자기자본 계층 구성 비교</h3>
+                <InfoPopover
+                  title="공시 출처 (주요 건전성 지표 KM1)"
+                  items={rows.map(
+                    ({ raw, qoq }) => `${raw.shortName}: ${qoq.current?.sources?.km1 ?? '공시 요약 기준'}`,
+                  )}
+                />
+              </div>
               <p className="text-xs text-[#6A6D78] mt-0.5">
                 보통주자본(CET1) · 기타기본자본(AT1 = Tier1 - CET1) · 보완자본(Tier2 = BIS - Tier1)
               </p>
@@ -112,7 +121,15 @@ export function CapitalDetailView({
         <section>
           <div className="flex items-baseline justify-between mb-3">
             <div>
-              <h3 className="text-base font-bold text-[#131722]">위험가중자산(RWA) 세부 산출 내역 비교 (OV1)</h3>
+              <div className="flex items-center gap-1.5">
+                <h3 className="text-base font-bold text-[#131722]">위험가중자산(RWA) 세부 산출 내역 비교 (OV1)</h3>
+                <InfoPopover
+                  title="공시 출처 (위험가중자산 개황 OV1)"
+                  items={rows.map(
+                    ({ raw, qoq }) => `${raw.shortName}: ${qoq.current?.sources?.ov1 ?? '해당 분기 미제공'}`,
+                  )}
+                />
+              </div>
               <p className="text-xs text-[#6A6D78] mt-0.5">
                 바젤Ⅲ OV1 공시 서식 기준 · 신용(표준/IRB) · CCR · CVA · 주식 · 집합투자증권 · 250% 적용 · 시장 · 운영
               </p>

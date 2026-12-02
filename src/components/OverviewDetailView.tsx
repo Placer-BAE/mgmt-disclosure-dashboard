@@ -55,7 +55,16 @@ export function OverviewDetailView({
           <div>
             <div className="flex items-baseline justify-between mb-3">
               <div>
-                <h3 className="text-base font-bold text-[#131722]">연결 손익계산서 및 수익성 구조 비교</h3>
+                <div className="flex items-center gap-1.5">
+                  <h3 className="text-base font-bold text-[#131722]">연결 손익계산서 및 수익성 구조 비교</h3>
+                  <InfoPopover
+                    title="공시 출처 (연결포괄손익계산서)"
+                    items={rows.map(
+                      ({ raw, qoq }) =>
+                        `${raw.shortName}: ${qoq.current?.sources?.incomeStatement ?? '해당 분기 미제공'}`,
+                    )}
+                  />
+                </div>
                 <p className="text-xs text-[#6A6D78] mt-0.5">
                   연결포괄손익계산서 누적 기준 · 총영업이익(이자+비이자) − 일반관리비 − 충당금전입 = 영업이익 · CIR = 일반관리비 ÷ 총영업이익
                 </p>
@@ -212,9 +221,12 @@ export function OverviewDetailView({
               <div className="flex items-center gap-1.5">
                 <h3 className="text-base font-bold text-[#131722]">연결 재무상태표 및 자본구조 비교</h3>
                 <InfoPopover
-                  title="재무상태표 공시 안내"
+                  title="재무상태표 공시 출처 및 안내"
                   items={[
-                    '일부 분기(KB DART 요약보고서 등)는 연결재무상태표 세부 부채·자본 항목이 미제공되어 하이픈(-)으로 표기됩니다.',
+                    ...rows.map(
+                      ({ raw, qoq }) =>
+                        `${raw.shortName}: ${qoq.current?.sources?.balanceSheet ?? '해당 분기 미제공'}`,
+                    ),
                     '자기자본비율 = 연결 자본총계 ÷ 연결 총자산, 부채비율 = 연결 총부채 ÷ 연결 자본총계 기준입니다.',
                   ]}
                 />

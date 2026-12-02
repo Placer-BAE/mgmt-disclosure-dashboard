@@ -102,6 +102,13 @@ export interface QuarterlySnapshot {
     nonAccrualPct?: number;
     bankNplPct?: number;
   };
+  sources?: {
+    km1?: string;
+    ov1?: string;
+    balanceSheet?: string;
+    incomeStatement?: string;
+    assetQuality?: string;
+  };
 }
 
 export interface SubsidiaryProfitRaw {

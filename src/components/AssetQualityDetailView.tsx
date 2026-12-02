@@ -59,7 +59,16 @@ export function AssetQualityDetailView({
           <div>
             <div className="flex items-baseline justify-between mb-3">
               <div>
-                <h3 className="text-base font-bold text-[#131722]">고정이하여신(NPL) · 무수익여신 · 주력 은행 비교</h3>
+                <div className="flex items-center gap-1.5">
+                  <h3 className="text-base font-bold text-[#131722]">고정이하여신(NPL) · 무수익여신 · 주력 은행 비교</h3>
+                  <InfoPopover
+                    title="공시 출처 (자산건전성 · 무수익여신)"
+                    items={rows.map(
+                      ({ raw, qoq }) =>
+                        `${raw.shortName}: ${qoq.current?.sources?.assetQuality ?? 'DART 요약 보고서 기준'}`,
+                    )}
+                  />
+                </div>
                 <p className="text-xs text-[#6A6D78] mt-0.5">
                   연결 총여신 대비 고정이하여신·무수익여신 규모 및 주력 은행(별도) 대비 그룹 NPL 격차 비교
                 </p>

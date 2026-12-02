@@ -367,6 +367,50 @@ export function HoldingReportView({
           </table>
         </div>
       </section>
+
+      {/* 6. 공시 출처 및 페이지 색인 */}
+      {cur?.sources && (
+        <section className="rounded-lg border border-[#E0E3EB] bg-[#F8F9FD] p-4 space-y-2.5">
+          <div className="flex items-baseline justify-between">
+            <h3 className="text-xs font-bold text-[#131722]">
+              6. 공시 출처 및 페이지 색인 ({raw.name} · {QUARTER_LABELS[selectedQuarter]})
+            </h3>
+            <span className="text-[11px] text-[#787B86]">PDF 페이지 기준</span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-1.5 text-[11.5px]">
+            {cur.sources.incomeStatement && (
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="text-[#6A6D78] shrink-0">연결 손익계산서</span>
+                <span className="font-medium text-[#131722] text-right">{cur.sources.incomeStatement}</span>
+              </div>
+            )}
+            {cur.sources.balanceSheet && (
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="text-[#6A6D78] shrink-0">연결 재무상태표</span>
+                <span className="font-medium text-[#131722] text-right">{cur.sources.balanceSheet}</span>
+              </div>
+            )}
+            {cur.sources.km1 && (
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="text-[#6A6D78] shrink-0">자본 · 레버리지 · 유동성</span>
+                <span className="font-medium text-[#131722] text-right">{cur.sources.km1}</span>
+              </div>
+            )}
+            {cur.sources.ov1 && (
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="text-[#6A6D78] shrink-0">RWA 세부 산출</span>
+                <span className="font-medium text-[#131722] text-right">{cur.sources.ov1}</span>
+              </div>
+            )}
+            {cur.sources.assetQuality && (
+              <div className="flex items-baseline justify-between gap-2 md:col-span-2">
+                <span className="text-[#6A6D78] shrink-0">자산건전성 · 무수익여신</span>
+                <span className="font-medium text-[#131722] text-right">{cur.sources.assetQuality}</span>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

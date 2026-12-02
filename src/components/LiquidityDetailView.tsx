@@ -44,11 +44,13 @@ export function LiquidityDetailView({
               <div className="flex items-center gap-1.5">
                 <h3 className="text-base font-bold text-[#131722]">바젤Ⅲ 유동성 비율 비교 (LCR · NSFR)</h3>
                 <InfoPopover
-                  title="LCR · NSFR 규제 기준"
+                  title="LCR · NSFR 규제 기준 및 공시 출처"
                   items={[
                     'LCR(유동성커버리지비율) = 고유동성자산 ÷ 30일간 순현금유출액 (규제 하한 100%).',
                     'NSFR(순안정자금조달비율) = 안정자금가용금액(ASF) ÷ 안정자금조달필요금액(RSF) (규제 하한 100%).',
-                    'KM1 공식 공시 기준이며, 규제 여유분은 100% 초과 여력(%p)입니다.',
+                    ...rows.map(
+                      ({ raw, qoq }) => `${raw.shortName}: ${qoq.current?.sources?.km1 ?? '해당 분기 미제공'}`,
+                    ),
                   ]}
                 />
               </div>

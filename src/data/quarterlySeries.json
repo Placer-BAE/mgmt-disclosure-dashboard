@@ -39,6 +39,10 @@
         "asfEok": 3644355,
         "rsfEok": 3162065,
         "nsfrPct": 115.25
+      },
+      "sources": {
+        "km1": "2025-4Q 경영공시 PDF P.158~159 · 주요 건전성 지표(KM1) 비교표",
+        "incomeStatement": "DART 보고서 P.179 · 연결포괄손익계산서"
       }
     },
     "2025-2Q": {
@@ -80,6 +84,10 @@
         "asfEok": 3655706,
         "rsfEok": 3211601,
         "nsfrPct": 113.83
+      },
+      "sources": {
+        "km1": "2025-4Q 경영공시 PDF P.158~159 · 주요 건전성 지표(KM1) 비교표",
+        "incomeStatement": "DART 보고서 P.2 · 연결포괄손익계산서"
       }
     },
     "2025-3Q": {
@@ -121,6 +129,10 @@
         "asfEok": 3766549,
         "rsfEok": 3184059,
         "nsfrPct": 118.29
+      },
+      "sources": {
+        "km1": "2025-4Q 경영공시 PDF P.158~159 · 주요 건전성 지표(KM1) 비교표",
+        "incomeStatement": "DART 보고서 P.2 · 연결포괄손익계산서"
       }
     },
     "2025-4Q": {
@@ -194,6 +206,12 @@
         "nonAccrualEok": 43774,
         "nonAccrualPct": 0.86,
         "bankNplPct": 0.28
+      },
+      "sources": {
+        "km1": "PDF P.158~159 · 주요 건전성 지표(KM1)",
+        "ov1": "PDF P.136 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.123~124 · 연결재무상태표",
+        "assetQuality": "PDF P.152(자산건전성 지표), P.111(무수익·고정이하여신)"
       }
     },
     "2026-1Q": {
@@ -285,6 +303,13 @@
         "nonAccrualEok": 46559,
         "nonAccrualPct": 0.9,
         "bankNplPct": 0.34
+      },
+      "sources": {
+        "km1": "PDF P.131 · 주요 건전성 지표(KM1)",
+        "ov1": "PDF P.115~116 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.102~103 · 연결재무상태표",
+        "incomeStatement": "PDF P.152 · 연결포괄손익계산서",
+        "assetQuality": "PDF P.128(자산건전성 지표), P.91(무수익·고정이하여신)"
       }
     },
     "2026-2Q": {
@@ -376,6 +401,13 @@
         "nonAccrualEok": 45690,
         "nonAccrualPct": 0.87,
         "bankNplPct": 0.28
+      },
+      "sources": {
+        "km1": "PDF P.138 · 주요 건전성 지표(KM1)",
+        "ov1": "PDF P.117~118 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.103~104 · 연결재무상태표",
+        "incomeStatement": "PDF P.198 · 연결포괄손익계산서",
+        "assetQuality": "PDF P.135(자산건전성 지표), P.93(무수익·고정이하여신)"
       }
     },
     "2026-3Q": {
@@ -408,6 +440,9 @@
         "operatingIncomeEok": 78074,
         "cirPct": 36.36,
         "nonInterestSharePct": 32.28
+      },
+      "sources": {
+        "incomeStatement": "DART 보고서 P.2 · 연결포괄손익계산서"
       }
     }
   },
@@ -488,6 +523,12 @@
         "nonAccrualEok": 32445,
         "nonAccrualPct": 0.71,
         "bankNplPct": 0.31
+      },
+      "sources": {
+        "km1": "PDF P.96 · 주요 건전성 지표(KM1)",
+        "ov1": "PDF P.79 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.109~113 · 연결재무상태표",
+        "assetQuality": "PDF P.94(자산건전성 지표), P.63(무수익·고정이하여신)"
       }
     },
     "2025-2Q": {
@@ -584,6 +625,13 @@
         "nonAccrualEok": 31510,
         "nonAccrualPct": 0.69,
         "bankNplPct": 0.33
+      },
+      "sources": {
+        "km1": "PDF P.102 · 주요 건전성 지표(KM1)",
+        "ov1": "PDF P.79 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.140~144 · 연결재무상태표",
+        "incomeStatement": "PDF P.145 · 연결포괄손익계산서",
+        "assetQuality": "PDF P.100(자산건전성 지표), P.63(무수익·고정이하여신)"
       }
     },
     "2025-3Q": {
@@ -680,6 +728,13 @@
         "nonAccrualEok": 31230,
         "nonAccrualPct": 0.66,
         "bankNplPct": 0.3
+      },
+      "sources": {
+        "km1": "PDF P.95 · 주요 건전성 지표(KM1)",
+        "ov1": "PDF P.78 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.108~112 · 연결재무상태표",
+        "incomeStatement": "PDF P.113 · 연결포괄손익계산서",
+        "assetQuality": "PDF P.93(자산건전성 지표), P.62(무수익·고정이하여신)"
       }
     },
     "2025-4Q": {
@@ -750,6 +805,13 @@
         "nonAccrualEok": 30676,
         "nonAccrualPct": 0.64,
         "bankNplPct": 0.28
+      },
+      "sources": {
+        "km1": "PDF P.152 · 주요 건전성 지표(KM1)",
+        "ov1": "PDF P.126 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.48~49 · 연결재무상태표",
+        "incomeStatement": "PDF P.53 · 연결포괄손익계산서",
+        "assetQuality": "PDF P.144(자산건전성 지표), P.105(무수익·고정이하여신)"
       }
     },
     "2026-1Q": {
@@ -846,6 +908,13 @@
         "nonAccrualEok": 35244,
         "nonAccrualPct": 0.72,
         "bankNplPct": 0.3
+      },
+      "sources": {
+        "km1": "PDF P.91 · 주요 건전성 지표(KM1)",
+        "ov1": "PDF P.74 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.104~108 · 연결재무상태표",
+        "incomeStatement": "PDF P.109 · 연결포괄손익계산서",
+        "assetQuality": "PDF P.89(자산건전성 지표), P.59(무수익·고정이하여신)"
       }
     },
     "2026-2Q": {
@@ -942,6 +1011,13 @@
         "nonAccrualEok": 34589,
         "nonAccrualPct": 0.7,
         "bankNplPct": 0.31
+      },
+      "sources": {
+        "km1": "PDF P.97 · 주요 건전성 지표(KM1)",
+        "ov1": "PDF P.74 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.135~139 · 연결재무상태표",
+        "incomeStatement": "PDF P.140 · 연결포괄손익계산서",
+        "assetQuality": "PDF P.95(자산건전성 지표), P.59(무수익·고정이하여신)"
       }
     },
     "2026-3Q": {
@@ -1038,6 +1114,13 @@
         "nonAccrualEok": 34084,
         "nonAccrualPct": 0.69,
         "bankNplPct": 0.29
+      },
+      "sources": {
+        "km1": "PDF P.91 · 주요 건전성 지표(KM1)",
+        "ov1": "PDF P.74 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.104~108 · 연결재무상태표",
+        "incomeStatement": "PDF P.109 · 연결포괄손익계산서",
+        "assetQuality": "PDF P.89(자산건전성 지표), P.59(무수익·고정이하여신)"
       }
     }
   },
@@ -1132,6 +1215,13 @@
         "nonAccrualPct": 0.55,
         "bankNplPct": 0.29,
         "totalAllowanceEok": 33136
+      },
+      "sources": {
+        "km1": "PDF P.91 · 주요 건전성 지표(KM1)",
+        "ov1": "PDF P.78 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.71~72 · 연결재무상태표",
+        "incomeStatement": "PDF P.111 · 연결포괄손익계산서",
+        "assetQuality": "PDF P.89(자산건전성 지표)"
       }
     },
     "2025-2Q": {
@@ -1224,6 +1314,13 @@
         "nonAccrualPct": 0.58,
         "bankNplPct": 0.35,
         "totalAllowanceEok": 33538
+      },
+      "sources": {
+        "km1": "PDF P.94 · 주요 건전성 지표(KM1)",
+        "ov1": "PDF P.78 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.71~72 · 연결재무상태표",
+        "incomeStatement": "PDF P.133 · 연결포괄손익계산서",
+        "assetQuality": "PDF P.92(자산건전성 지표)"
       }
     },
     "2025-3Q": {
@@ -1316,6 +1413,13 @@
         "nonAccrualPct": 0.58,
         "bankNplPct": 0.35,
         "totalAllowanceEok": 33555
+      },
+      "sources": {
+        "km1": "PDF P.91 · 주요 건전성 지표(KM1)",
+        "ov1": "PDF P.78 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.71~72 · 연결재무상태표",
+        "incomeStatement": "PDF P.111 · 연결포괄손익계산서",
+        "assetQuality": "PDF P.89(자산건전성 지표)"
       }
     },
     "2025-4Q": {
@@ -1408,6 +1512,13 @@
         "nonAccrualPct": 0.54,
         "bankNplPct": 0.35,
         "totalAllowanceEok": 34248
+      },
+      "sources": {
+        "km1": "PDF P.133 · 주요 건전성 지표(KM1)",
+        "ov1": "PDF P.111 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.104~105 · 연결재무상태표",
+        "incomeStatement": "PDF P.211 · 연결포괄손익계산서",
+        "assetQuality": "PDF P.125(자산건전성 지표), P.250(무수익·고정이하여신)"
       }
     },
     "2026-1Q": {
@@ -1500,6 +1611,13 @@
         "nonAccrualPct": 0.57,
         "bankNplPct": 0.37,
         "totalAllowanceEok": 34249
+      },
+      "sources": {
+        "km1": "PDF P.91 · 주요 건전성 지표(KM1)",
+        "ov1": "PDF P.78 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.71~72 · 연결재무상태표",
+        "incomeStatement": "PDF P.111 · 연결포괄손익계산서",
+        "assetQuality": "PDF P.89(자산건전성 지표)"
       }
     },
     "2026-2Q": {
@@ -1592,6 +1710,13 @@
         "nonAccrualPct": 0.72,
         "bankNplPct": 0.48,
         "totalAllowanceEok": 36119
+      },
+      "sources": {
+        "km1": "PDF P.98 · 주요 건전성 지표(KM1)",
+        "ov1": "PDF P.82 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.75~76 · 연결재무상태표",
+        "incomeStatement": "PDF P.138 · 연결포괄손익계산서",
+        "assetQuality": "PDF P.96(자산건전성 지표)"
       }
     },
     "2026-3Q": {
@@ -1684,6 +1809,13 @@
         "nonAccrualPct": 0.72,
         "bankNplPct": 0.48,
         "totalAllowanceEok": 36978
+      },
+      "sources": {
+        "km1": "PDF P.90 · 주요 건전성 지표(KM1)",
+        "ov1": "PDF P.77 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.70~71 · 연결재무상태표",
+        "incomeStatement": "PDF P.110 · 연결포괄손익계산서",
+        "assetQuality": "PDF P.88(자산건전성 지표)"
       }
     }
   },
@@ -1699,6 +1831,9 @@
         "asfEok": 2862536,
         "rsfEok": 2524263,
         "nsfrPct": 113.4
+      },
+      "sources": {
+        "km1": "2025-2Q 경영공시 PDF P.89 · 주요 건전성 지표(KM1) 비교표"
       }
     },
     "2025-2Q": {
@@ -1788,6 +1923,13 @@
         "nonAccrualEok": 23315,
         "nonAccrualPct": 0.61,
         "bankNplPct": 0.32
+      },
+      "sources": {
+        "km1": "PDF P.89 · 주요 건전성 지표(KM1)",
+        "ov1": "PDF P.75 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.65~66 · 연결재무상태표",
+        "incomeStatement": "PDF P.122 · 연결포괄손익계산서",
+        "assetQuality": "PDF P.87(자산건전성 지표), P.59(무수익·고정이하여신)"
       }
     },
     "2025-3Q": {
@@ -1878,6 +2020,13 @@
         "nonAccrualEok": 24224,
         "nonAccrualPct": 0.61,
         "bankNplPct": 0.31
+      },
+      "sources": {
+        "km1": "PDF P.96 · 주요 건전성 지표(KM1)",
+        "ov1": "PDF P.85 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.73~75 · 연결재무상태표",
+        "incomeStatement": "PDF P.112 · 연결포괄손익계산서",
+        "assetQuality": "PDF P.94(자산건전성 지표), P.65(무수익·고정이하여신)"
       }
     },
     "2025-4Q": {
@@ -1968,6 +2117,13 @@
         "nonAccrualEok": 21723,
         "nonAccrualPct": 0.54,
         "bankNplPct": 0.31
+      },
+      "sources": {
+        "km1": "PDF P.124 · 주요 건전성 지표(KM1)",
+        "ov1": "PDF P.106 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.94~96 · 연결재무상태표",
+        "incomeStatement": "PDF P.181 · 연결포괄손익계산서",
+        "assetQuality": "PDF P.118(자산건전성 지표), P.84(무수익·고정이하여신)"
       }
     },
     "2026-1Q": {
@@ -2058,6 +2214,13 @@
         "nonAccrualEok": 23993,
         "nonAccrualPct": 0.59,
         "bankNplPct": 0.33
+      },
+      "sources": {
+        "km1": "PDF P.96 · 주요 건전성 지표(KM1)",
+        "ov1": "PDF P.85 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.73~75 · 연결재무상태표",
+        "incomeStatement": "PDF P.112 · 연결포괄손익계산서",
+        "assetQuality": "PDF P.94(자산건전성 지표), P.65(무수익·고정이하여신)"
       }
     },
     "2026-2Q": {
@@ -2148,6 +2311,13 @@
         "nonAccrualEok": 27549,
         "nonAccrualPct": 0.66,
         "bankNplPct": 0.39
+      },
+      "sources": {
+        "km1": "PDF P.97 · 주요 건전성 지표(KM1)",
+        "ov1": "PDF P.83 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.71~73 · 연결재무상태표",
+        "incomeStatement": "PDF P.128 · 연결포괄손익계산서",
+        "assetQuality": "PDF P.95(자산건전성 지표), P.63(무수익·고정이하여신)"
       }
     },
     "2026-3Q": {
@@ -2238,6 +2408,13 @@
         "nonAccrualEok": 28366,
         "nonAccrualPct": 0.68,
         "bankNplPct": 0.38
+      },
+      "sources": {
+        "km1": "PDF P.94 · 주요 건전성 지표(KM1)",
+        "ov1": "PDF P.83 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.71~73 · 연결재무상태표",
+        "incomeStatement": "PDF P.110 · 연결포괄손익계산서",
+        "assetQuality": "PDF P.92(자산건전성 지표), P.63(무수익·고정이하여신)"
       }
     }
   },
@@ -2319,6 +2496,13 @@
         "nonAccrualEok": 19994,
         "nonAccrualPct": 0.57,
         "bankNplPct": 0.51
+      },
+      "sources": {
+        "km1": "PDF P.84 · 주요 건전성 지표(KM1)",
+        "ov1": "PDF P.71 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.97~101 · 연결재무상태표",
+        "incomeStatement": "PDF P.102 · 연결포괄손익계산서",
+        "assetQuality": "PDF P.54(자산건전성 지표), P.29(무수익·고정이하여신)"
       }
     },
     "2025-2Q": {
@@ -2410,6 +2594,13 @@
         "nonAccrualEok": 16196,
         "nonAccrualPct": 0.45,
         "bankNplPct": 0.47
+      },
+      "sources": {
+        "km1": "PDF P.87 · 주요 건전성 지표(KM1)",
+        "ov1": "PDF P.71 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.132~136 · 연결재무상태표",
+        "incomeStatement": "PDF P.137 · 연결포괄손익계산서",
+        "assetQuality": "PDF P.54(자산건전성 지표), P.29(무수익·고정이하여신)"
       }
     },
     "2025-3Q": {
@@ -2501,6 +2692,13 @@
         "nonAccrualEok": 15549,
         "nonAccrualPct": 0.43,
         "bankNplPct": 0.44
+      },
+      "sources": {
+        "km1": "PDF P.84 · 주요 건전성 지표(KM1)",
+        "ov1": "PDF P.71 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.98~102 · 연결재무상태표",
+        "incomeStatement": "PDF P.103 · 연결포괄손익계산서",
+        "assetQuality": "PDF P.54(자산건전성 지표), P.29(무수익·고정이하여신)"
       }
     },
     "2025-4Q": {
@@ -2588,6 +2786,12 @@
       "assetQualityDetail": {
         "nonAccrualEok": 11597,
         "bankNplPct": 0.49
+      },
+      "sources": {
+        "ov1": "PDF P.112 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.103~104 · 연결재무상태표",
+        "incomeStatement": "PDF P.218 · 연결포괄손익계산서",
+        "assetQuality": "PDF P.97(자산건전성 지표), P.67(무수익·고정이하여신)"
       }
     },
     "2026-1Q": {
@@ -2679,6 +2883,13 @@
         "nonAccrualEok": 19219,
         "nonAccrualPct": 0.52,
         "bankNplPct": 0.53
+      },
+      "sources": {
+        "km1": "PDF P.84 · 주요 건전성 지표(KM1)",
+        "ov1": "PDF P.71 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.97~101 · 연결재무상태표",
+        "incomeStatement": "PDF P.102 · 연결포괄손익계산서",
+        "assetQuality": "PDF P.54(자산건전성 지표), P.29(무수익·고정이하여신)"
       }
     },
     "2026-2Q": {
@@ -2770,6 +2981,13 @@
         "nonAccrualEok": 18567,
         "nonAccrualPct": 0.49,
         "bankNplPct": 0.52
+      },
+      "sources": {
+        "km1": "PDF P.85 · 주요 건전성 지표(KM1)",
+        "ov1": "PDF P.71 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.127~131 · 연결재무상태표",
+        "incomeStatement": "PDF P.132 · 연결포괄손익계산서",
+        "assetQuality": "PDF P.54(자산건전성 지표), P.29(무수익·고정이하여신)"
       }
     },
     "2026-3Q": {
@@ -2861,6 +3079,13 @@
         "nonAccrualEok": 19265,
         "nonAccrualPct": 0.51,
         "bankNplPct": 0.53
+      },
+      "sources": {
+        "km1": "PDF P.82 · 주요 건전성 지표(KM1)",
+        "ov1": "PDF P.71 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.96~100 · 연결재무상태표",
+        "incomeStatement": "PDF P.101 · 연결포괄손익계산서",
+        "assetQuality": "PDF P.54(자산건전성 지표), P.29(무수익·고정이하여신)"
       }
     }
   }
