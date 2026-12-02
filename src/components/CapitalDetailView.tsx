@@ -1,12 +1,18 @@
+import quarterlySeriesData from '../data/quarterlySeries.json';
 import type {
   CapitalDetailSection,
   HoldingId,
   HoldingRawData,
   QuarterComparisonMetrics,
+  QuarterId,
+  QuarterlySnapshot,
 } from '../types/holding';
-import { formatEok } from '../utils/metrics';
+import { formatEok, QUARTER_ORDER } from '../utils/metrics';
 import { HoldingLogo } from './HoldingLogo';
 import { InfoPopover } from './InfoPopover';
+
+type QuarterlySeriesMap = Record<HoldingId, Record<QuarterId, QuarterlySnapshot>>;
+const QUARTERLY_SERIES = quarterlySeriesData as unknown as QuarterlySeriesMap;
 
 interface CapitalDetailRow {
   raw: HoldingRawData;
@@ -17,6 +23,7 @@ interface CapitalDetailViewProps {
   section: CapitalDetailSection;
   rows: CapitalDetailRow[];
   selectedId: HoldingId;
+  selectedQuarter: QuarterId;
   onSelectHolding: (id: HoldingId) => void;
 }
 
@@ -24,6 +31,7 @@ export function CapitalDetailView({
   section,
   rows,
   selectedId,
+  selectedQuarter,
   onSelectHolding,
 }: CapitalDetailViewProps) {
   return (
@@ -201,6 +209,208 @@ export function CapitalDetailView({
                 })}
               </tbody>
             </table>
+          </div>
+        </section>
+      )}
+
+      {/* Section 3: 보험자회사 K-ICS 지급여력비율 비교 */}
+      {section === 'kics' && (
+        <section className="space-y-6">
+          <div>
+            <div className="flex items-baseline justify-between mb-3">
+              <div>
+                <div className="flex items-center gap-1.5">
+                  <h3 className="text-base font-bold text-[#131722]">5대 지주 보험자회사 K-ICS 지급여력비율 비교</h3>
+                  <InfoPopover
+                    title="K-ICS (신지급여력제도) 기준 안내"
+                    items={[
+                      'K-ICS = 가용자본 ÷ 요구자본 × 100 (법정 최소 기준 100%, 금융당국 권고 기준 130%).',
+                      '각 금융지주 경영공시 「자회사 자본적정성 현황」 기준이며, 분기 말 수치는 잠정 기준이 포함될 수 있습니다.',
+                      '우리금융(동양생명·ABL생명)은 2025년 7월 자회사 편입 이후(2025-3Q~)부터 공시됩니다.',
+                    ]}
+                  />
+                </div>
+                <p className="text-xs text-[#6A6D78] mt-0.5">
+                  생명보험 · 손해보험 자회사별 지급여력비율(K-ICS), 전분기 대비 변동(%p), 금융당국 권고기준(130%) 대비 여력
+                </p>
+              </div>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-[#E0E3EB] text-[11px] font-medium text-[#787B86]">
+                    <th className="py-2.5 pr-4">금융지주</th>
+                    <th className="py-2.5 px-3">보험자회사</th>
+                    <th className="py-2.5 px-2.5 text-center">업권</th>
+                    <th className="py-2.5 px-3 text-right">K-ICS 비율</th>
+                    <th className="py-2.5 px-3 text-right">전분기 대비</th>
+                    <th className="py-2.5 px-3 text-right">권고(130%) 대비</th>
+                    <th className="py-2.5 pl-3 w-40 hidden sm:table-cell">건전성 수준</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#F0F3FA] text-[13px]">
+                  {rows.flatMap(({ raw, qoq }) => {
+                    const active = raw.id === selectedId;
+                    const list = qoq.current?.kics ?? [];
+                    const prevList = qoq.previous?.kics ?? [];
+                    if (list.length === 0) {
+                      return [
+                        <tr
+                          key={`${raw.id}-empty`}
+                          onClick={() => onSelectHolding(raw.id)}
+                          className={`cursor-pointer transition-colors ${
+                            active ? 'bg-[#F0F3FA]/80' : 'hover:bg-[#F8F9FD]'
+                          }`}
+                        >
+                          <td className="py-3 pr-4 whitespace-nowrap">
+                            <div className="flex items-center gap-2.5">
+                              <HoldingLogo id={raw.id} ticker={raw.ticker} name={raw.shortName} brandColor={raw.brandColor} size="sm" />
+                              <span className="font-semibold text-[#131722]">{raw.shortName}</span>
+                            </div>
+                          </td>
+                          <td colSpan={6} className="py-3 px-3 text-xs text-[#787B86]">
+                            해당 분기 보험자회사 K-ICS 공시 내역 없음
+                          </td>
+                        </tr>,
+                      ];
+                    }
+                    return list.map((ins) => {
+                      const prevMatch = prevList.find((p) => p.name === ins.name);
+                      const diff = prevMatch ? ins.ratioPct - prevMatch.ratioPct : null;
+                      const buffer = ins.ratioPct - 130;
+                      const barPct = Math.min(100, (ins.ratioPct / 400) * 100);
+                      return (
+                        <tr
+                          key={`${raw.id}-${ins.name}`}
+                          onClick={() => onSelectHolding(raw.id)}
+                          className={`cursor-pointer transition-colors ${
+                            active ? 'bg-[#F0F3FA]/80' : 'hover:bg-[#F8F9FD]'
+                          }`}
+                        >
+                          <td className="py-3 pr-4 whitespace-nowrap">
+                            <div className="flex items-center gap-2.5">
+                              <HoldingLogo id={raw.id} ticker={raw.ticker} name={raw.shortName} brandColor={raw.brandColor} size="sm" />
+                              <span className="font-semibold text-[#131722]">{raw.shortName}</span>
+                            </div>
+                          </td>
+                          <td className="py-3 px-3 font-medium text-[#131722] whitespace-nowrap">{ins.name}</td>
+                          <td className="py-3 px-2.5 text-center whitespace-nowrap">
+                            <span
+                              className={`inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                                ins.type === '생보'
+                                  ? 'bg-[#FDF2F8] text-[#DB2777]'
+                                  : 'bg-[#ECFDF5] text-[#059669]'
+                              }`}
+                            >
+                              {ins.type}
+                            </span>
+                          </td>
+                          <td className="py-3 px-3 text-right tabular-nums font-bold text-[#131722] whitespace-nowrap">
+                            {ins.ratioPct.toFixed(2)}%
+                          </td>
+                          <td className="py-3 px-3 text-right tabular-nums font-medium whitespace-nowrap">
+                            {diff !== null ? (
+                              <span className={diff >= 0 ? 'text-[#089981]' : 'text-[#F23645]'}>
+                                {diff > 0 ? '+' : ''}
+                                {diff.toFixed(2)}%p
+                              </span>
+                            ) : (
+                              <span className="text-[#787B86]">-</span>
+                            )}
+                          </td>
+                          <td className="py-3 px-3 text-right tabular-nums font-semibold whitespace-nowrap">
+                            <span className={buffer >= 20 ? 'text-[#089981]' : buffer >= 0 ? 'text-[#2962FF]' : 'text-[#F23645]'}>
+                              {buffer >= 0 ? '+' : ''}
+                              {buffer.toFixed(1)}%p
+                            </span>
+                          </td>
+                          <td className="py-3 pl-3 hidden sm:table-cell">
+                            <div className="h-1.5 w-full rounded-full bg-[#F0F3FA] overflow-hidden">
+                              <div
+                                className="h-full rounded-full"
+                                style={{
+                                  width: `${barPct}%`,
+                                  backgroundColor: ins.ratioPct >= 150 ? '#089981' : ins.ratioPct >= 130 ? '#2962FF' : '#F23645',
+                                }}
+                              />
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    });
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* 7개 분기 보험자회사 K-ICS 추이 매트릭스 */}
+          <div>
+            <div className="flex items-baseline justify-between mb-3">
+              <div>
+                <h3 className="text-base font-bold text-[#131722]">분기별 보험자회사 K-ICS 추이 (2025.1Q ~ 2026.3Q)</h3>
+                <p className="text-xs text-[#6A6D78] mt-0.5">
+                  선택 분기({selectedQuarter}) 강조 표시 · 5대 지주 주요 보험자회사 지급여력비율 시계열
+                </p>
+              </div>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-[#E0E3EB] text-[11px] font-medium text-[#787B86]">
+                    <th className="py-2.5 pr-4">보험자회사</th>
+                    {QUARTER_ORDER.map((q) => (
+                      <th
+                        key={q}
+                        className={`py-2.5 px-2.5 text-right whitespace-nowrap ${
+                          q === selectedQuarter ? 'text-[#2962FF] font-bold bg-[#F0F3FA]/60' : ''
+                        }`}
+                      >
+                        {q}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#F0F3FA] text-[12.5px]">
+                  {rows.flatMap(({ raw }) => {
+                    const active = raw.id === selectedId;
+                    const latestKics = QUARTERLY_SERIES[raw.id]?.['2026-3Q']?.kics ?? [];
+                    return latestKics.map((ins) => (
+                      <tr
+                        key={`trend-${raw.id}-${ins.name}`}
+                        onClick={() => onSelectHolding(raw.id)}
+                        className={`cursor-pointer transition-colors ${
+                          active ? 'bg-[#F0F3FA]/80' : 'hover:bg-[#F8F9FD]'
+                        }`}
+                      >
+                        <td className="py-2.5 pr-4 whitespace-nowrap">
+                          <div className="flex items-center gap-2">
+                            <HoldingLogo id={raw.id} ticker={raw.ticker} name={raw.shortName} brandColor={raw.brandColor} size="sm" />
+                            <span className="font-semibold text-[#131722]">{ins.name}</span>
+                          </div>
+                        </td>
+                        {QUARTER_ORDER.map((q) => {
+                          const match = QUARTERLY_SERIES[raw.id]?.[q]?.kics?.find((k) => k.name === ins.name);
+                          const isSel = q === selectedQuarter;
+                          return (
+                            <td
+                              key={q}
+                              className={`py-2.5 px-2.5 text-right tabular-nums whitespace-nowrap ${
+                                isSel ? 'font-bold bg-[#F0F3FA]/60 text-[#131722]' : 'text-[#434651]'
+                              }`}
+                            >
+                              {match ? `${match.ratioPct.toFixed(1)}%` : '-'}
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    ));
+                  })}
+                </tbody>
+              </table>
+            </div>
           </div>
         </section>
       )}

@@ -89,6 +89,11 @@ const CHAPTER_GLOSSARY: Record<DashboardTab, { title: string; subtitle: string; 
         formula: '바젤Ⅲ 위험가중자산 개황(OV1) 세부 산출 항목',
         meaning: 'CCR(거래상대방 신용리스크), CVA(신용가치조정), CIU(집합투자증권), 250%(공제한도 이하 자본항목 위험가중치 적용)입니다.',
       },
+      {
+        term: 'K-ICS (지급여력비율)',
+        formula: '가용자본 ÷ 요구자본 × 100 (보험자회사 기준)',
+        meaning: '보험사가 예상치 못한 손실에도 보험금을 지급할 수 있는 자본 여력으로, 법정 기준 100% · 당국 권고 기준 130%입니다.',
+      },
     ],
   },
   liquidity: {

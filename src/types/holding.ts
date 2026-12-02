@@ -11,7 +11,7 @@ export type QuarterId =
 
 export type DashboardTab = 'overview' | 'capital' | 'liquidity' | 'assetQuality' | 'comparison' | 'report';
 
-export type CapitalDetailSection = 'tiers' | 'ov1';
+export type CapitalDetailSection = 'tiers' | 'ov1' | 'kics';
 
 export type LiquidityDetailSection = 'ratios' | 'funding' | 'trend';
 
@@ -109,6 +109,11 @@ export interface QuarterlySnapshot {
     incomeStatement?: string;
     assetQuality?: string;
   };
+  kics?: Array<{
+    name: string;
+    type: '생보' | '손보';
+    ratioPct: number;
+  }>;
 }
 
 export interface SubsidiaryProfitRaw {

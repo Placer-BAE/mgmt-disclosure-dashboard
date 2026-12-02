@@ -212,7 +212,19 @@
         "ov1": "PDF P.136 · 위험가중자산 개황(OV1)",
         "balanceSheet": "PDF P.123~124 · 연결재무상태표",
         "assetQuality": "PDF P.152(자산건전성 지표), P.111(무수익·고정이하여신)"
-      }
+      },
+      "kics": [
+        {
+          "name": "KB라이프생명",
+          "type": "생보",
+          "ratioPct": 272.19
+        },
+        {
+          "name": "KB손해보험",
+          "type": "손보",
+          "ratioPct": 191.42
+        }
+      ]
     },
     "2026-1Q": {
       "group": "KB",
@@ -310,7 +322,19 @@
         "balanceSheet": "PDF P.102~103 · 연결재무상태표",
         "incomeStatement": "PDF P.152 · 연결포괄손익계산서",
         "assetQuality": "PDF P.128(자산건전성 지표), P.91(무수익·고정이하여신)"
-      }
+      },
+      "kics": [
+        {
+          "name": "KB라이프생명",
+          "type": "생보",
+          "ratioPct": 277.79
+        },
+        {
+          "name": "KB손해보험",
+          "type": "손보",
+          "ratioPct": 188.01
+        }
+      ]
     },
     "2026-2Q": {
       "group": "KB",
@@ -408,7 +432,19 @@
         "balanceSheet": "PDF P.103~104 · 연결재무상태표",
         "incomeStatement": "PDF P.198 · 연결포괄손익계산서",
         "assetQuality": "PDF P.135(자산건전성 지표), P.93(무수익·고정이하여신)"
-      }
+      },
+      "kics": [
+        {
+          "name": "KB라이프생명",
+          "type": "생보",
+          "ratioPct": 225.5
+        },
+        {
+          "name": "KB손해보험",
+          "type": "손보",
+          "ratioPct": 186.0
+        }
+      ]
     },
     "2026-3Q": {
       "group": "KB",
@@ -506,7 +542,19 @@
         "nonAccrualEok": 43641,
         "nonAccrualPct": 0.83,
         "bankNplPct": 0.3
-      }
+      },
+      "kics": [
+        {
+          "name": "KB라이프생명",
+          "type": "생보",
+          "ratioPct": 220.9
+        },
+        {
+          "name": "KB손해보험",
+          "type": "손보",
+          "ratioPct": 187.89
+        }
+      ]
     }
   },
   "SHINHAN": {
@@ -592,7 +640,19 @@
         "ov1": "PDF P.79 · 위험가중자산 개황(OV1)",
         "balanceSheet": "PDF P.109~113 · 연결재무상태표",
         "assetQuality": "PDF P.94(자산건전성 지표), P.63(무수익·고정이하여신)"
-      }
+      },
+      "kics": [
+        {
+          "name": "신한라이프",
+          "type": "생보",
+          "ratioPct": 189.28
+        },
+        {
+          "name": "신한EZ손해보험",
+          "type": "손보",
+          "ratioPct": 340.4
+        }
+      ]
     },
     "2025-2Q": {
       "group": "SHINHAN",
@@ -695,7 +755,19 @@
         "balanceSheet": "PDF P.140~144 · 연결재무상태표",
         "incomeStatement": "PDF P.145 · 연결포괄손익계산서",
         "assetQuality": "PDF P.100(자산건전성 지표), P.63(무수익·고정이하여신)"
-      }
+      },
+      "kics": [
+        {
+          "name": "신한라이프",
+          "type": "생보",
+          "ratioPct": 199.6
+        },
+        {
+          "name": "신한EZ손해보험",
+          "type": "손보",
+          "ratioPct": 309.95
+        }
+      ]
     },
     "2025-3Q": {
       "group": "SHINHAN",
@@ -798,7 +870,19 @@
         "balanceSheet": "PDF P.108~112 · 연결재무상태표",
         "incomeStatement": "PDF P.113 · 연결포괄손익계산서",
         "assetQuality": "PDF P.93(자산건전성 지표), P.62(무수익·고정이하여신)"
-      }
+      },
+      "kics": [
+        {
+          "name": "신한라이프",
+          "type": "생보",
+          "ratioPct": 189.66
+        },
+        {
+          "name": "신한EZ손해보험",
+          "type": "손보",
+          "ratioPct": 281.43
+        }
+      ]
     },
     "2025-4Q": {
       "group": "SHINHAN",
@@ -875,7 +959,19 @@
         "balanceSheet": "PDF P.48~49 · 연결재무상태표",
         "incomeStatement": "PDF P.53 · 연결포괄손익계산서",
         "assetQuality": "PDF P.144(자산건전성 지표), P.105(무수익·고정이하여신)"
-      }
+      },
+      "kics": [
+        {
+          "name": "신한라이프",
+          "type": "생보",
+          "ratioPct": 205.98
+        },
+        {
+          "name": "신한EZ손해보험",
+          "type": "손보",
+          "ratioPct": 231.2
+        }
+      ]
     },
     "2026-1Q": {
       "group": "SHINHAN",
@@ -978,7 +1074,19 @@
         "balanceSheet": "PDF P.104~108 · 연결재무상태표",
         "incomeStatement": "PDF P.109 · 연결포괄손익계산서",
         "assetQuality": "PDF P.89(자산건전성 지표), P.59(무수익·고정이하여신)"
-      }
+      },
+      "kics": [
+        {
+          "name": "신한라이프",
+          "type": "생보",
+          "ratioPct": 201.14
+        },
+        {
+          "name": "신한EZ손해보험",
+          "type": "손보",
+          "ratioPct": 210.91
+        }
+      ]
     },
     "2026-2Q": {
       "group": "SHINHAN",
@@ -1081,7 +1189,19 @@
         "balanceSheet": "PDF P.135~139 · 연결재무상태표",
         "incomeStatement": "PDF P.140 · 연결포괄손익계산서",
         "assetQuality": "PDF P.95(자산건전성 지표), P.59(무수익·고정이하여신)"
-      }
+      },
+      "kics": [
+        {
+          "name": "신한라이프",
+          "type": "생보",
+          "ratioPct": 210.37
+        },
+        {
+          "name": "신한EZ손해보험",
+          "type": "손보",
+          "ratioPct": 228.67
+        }
+      ]
     },
     "2026-3Q": {
       "group": "SHINHAN",
@@ -1184,7 +1304,19 @@
         "balanceSheet": "PDF P.104~108 · 연결재무상태표",
         "incomeStatement": "PDF P.109 · 연결포괄손익계산서",
         "assetQuality": "PDF P.89(자산건전성 지표), P.59(무수익·고정이하여신)"
-      }
+      },
+      "kics": [
+        {
+          "name": "신한라이프",
+          "type": "생보",
+          "ratioPct": 206.9
+        },
+        {
+          "name": "신한EZ손해보험",
+          "type": "손보",
+          "ratioPct": 217.25
+        }
+      ]
     }
   },
   "HANA": {
@@ -1285,7 +1417,19 @@
         "balanceSheet": "PDF P.71~72 · 연결재무상태표",
         "incomeStatement": "PDF P.111 · 연결포괄손익계산서",
         "assetQuality": "PDF P.89(자산건전성 지표)"
-      }
+      },
+      "kics": [
+        {
+          "name": "하나생명보험",
+          "type": "생보",
+          "ratioPct": 184.9
+        },
+        {
+          "name": "하나손해보험",
+          "type": "손보",
+          "ratioPct": 150.14
+        }
+      ]
     },
     "2025-2Q": {
       "group": "HANA",
@@ -1384,7 +1528,19 @@
         "balanceSheet": "PDF P.71~72 · 연결재무상태표",
         "incomeStatement": "PDF P.133 · 연결포괄손익계산서",
         "assetQuality": "PDF P.92(자산건전성 지표)"
-      }
+      },
+      "kics": [
+        {
+          "name": "하나생명보험",
+          "type": "생보",
+          "ratioPct": 181.69
+        },
+        {
+          "name": "하나손해보험",
+          "type": "손보",
+          "ratioPct": 141.27
+        }
+      ]
     },
     "2025-3Q": {
       "group": "HANA",
@@ -1483,7 +1639,19 @@
         "balanceSheet": "PDF P.71~72 · 연결재무상태표",
         "incomeStatement": "PDF P.111 · 연결포괄손익계산서",
         "assetQuality": "PDF P.89(자산건전성 지표)"
-      }
+      },
+      "kics": [
+        {
+          "name": "하나생명보험",
+          "type": "생보",
+          "ratioPct": 178.5
+        },
+        {
+          "name": "하나손해보험",
+          "type": "손보",
+          "ratioPct": 123.61
+        }
+      ]
     },
     "2025-4Q": {
       "group": "HANA",
@@ -1582,7 +1750,19 @@
         "balanceSheet": "PDF P.104~105 · 연결재무상태표",
         "incomeStatement": "PDF P.211 · 연결포괄손익계산서",
         "assetQuality": "PDF P.125(자산건전성 지표), P.250(무수익·고정이하여신)"
-      }
+      },
+      "kics": [
+        {
+          "name": "하나생명보험",
+          "type": "생보",
+          "ratioPct": 174.97
+        },
+        {
+          "name": "하나손해보험",
+          "type": "손보",
+          "ratioPct": 155.45
+        }
+      ]
     },
     "2026-1Q": {
       "group": "HANA",
@@ -1681,7 +1861,19 @@
         "balanceSheet": "PDF P.71~72 · 연결재무상태표",
         "incomeStatement": "PDF P.111 · 연결포괄손익계산서",
         "assetQuality": "PDF P.89(자산건전성 지표)"
-      }
+      },
+      "kics": [
+        {
+          "name": "하나생명보험",
+          "type": "생보",
+          "ratioPct": 154.86
+        },
+        {
+          "name": "하나손해보험",
+          "type": "손보",
+          "ratioPct": 146.07
+        }
+      ]
     },
     "2026-2Q": {
       "group": "HANA",
@@ -1780,7 +1972,19 @@
         "balanceSheet": "PDF P.75~76 · 연결재무상태표",
         "incomeStatement": "PDF P.138 · 연결포괄손익계산서",
         "assetQuality": "PDF P.96(자산건전성 지표)"
-      }
+      },
+      "kics": [
+        {
+          "name": "하나생명보험",
+          "type": "생보",
+          "ratioPct": 138.48
+        },
+        {
+          "name": "하나손해보험",
+          "type": "손보",
+          "ratioPct": 152.13
+        }
+      ]
     },
     "2026-3Q": {
       "group": "HANA",
@@ -1879,7 +2083,19 @@
         "balanceSheet": "PDF P.70~71 · 연결재무상태표",
         "incomeStatement": "PDF P.110 · 연결포괄손익계산서",
         "assetQuality": "PDF P.88(자산건전성 지표)"
-      }
+      },
+      "kics": [
+        {
+          "name": "하나생명보험",
+          "type": "생보",
+          "ratioPct": 142.23
+        },
+        {
+          "name": "하나손해보험",
+          "type": "손보",
+          "ratioPct": 194.06
+        }
+      ]
     }
   },
   "WOORI": {
@@ -2090,7 +2306,19 @@
         "balanceSheet": "PDF P.73~75 · 연결재무상태표",
         "incomeStatement": "PDF P.112 · 연결포괄손익계산서",
         "assetQuality": "PDF P.94(자산건전성 지표), P.65(무수익·고정이하여신)"
-      }
+      },
+      "kics": [
+        {
+          "name": "동양생명보험",
+          "type": "생보",
+          "ratioPct": 173.59
+        },
+        {
+          "name": "ABL생명보험",
+          "type": "생보",
+          "ratioPct": 165.28
+        }
+      ]
     },
     "2025-4Q": {
       "group": "WOORI",
@@ -2187,7 +2415,19 @@
         "balanceSheet": "PDF P.94~96 · 연결재무상태표",
         "incomeStatement": "PDF P.181 · 연결포괄손익계산서",
         "assetQuality": "PDF P.118(자산건전성 지표), P.84(무수익·고정이하여신)"
-      }
+      },
+      "kics": [
+        {
+          "name": "동양생명보험",
+          "type": "생보",
+          "ratioPct": 177.29
+        },
+        {
+          "name": "ABL생명보험",
+          "type": "생보",
+          "ratioPct": 171.56
+        }
+      ]
     },
     "2026-1Q": {
       "group": "WOORI",
@@ -2284,7 +2524,19 @@
         "balanceSheet": "PDF P.73~75 · 연결재무상태표",
         "incomeStatement": "PDF P.112 · 연결포괄손익계산서",
         "assetQuality": "PDF P.94(자산건전성 지표), P.65(무수익·고정이하여신)"
-      }
+      },
+      "kics": [
+        {
+          "name": "동양생명보험",
+          "type": "생보",
+          "ratioPct": 189.55
+        },
+        {
+          "name": "ABL생명보험",
+          "type": "생보",
+          "ratioPct": 164.11
+        }
+      ]
     },
     "2026-2Q": {
       "group": "WOORI",
@@ -2381,7 +2633,19 @@
         "balanceSheet": "PDF P.71~73 · 연결재무상태표",
         "incomeStatement": "PDF P.128 · 연결포괄손익계산서",
         "assetQuality": "PDF P.95(자산건전성 지표), P.63(무수익·고정이하여신)"
-      }
+      },
+      "kics": [
+        {
+          "name": "동양생명보험",
+          "type": "생보",
+          "ratioPct": 205.35
+        },
+        {
+          "name": "ABL생명보험",
+          "type": "생보",
+          "ratioPct": 157.03
+        }
+      ]
     },
     "2026-3Q": {
       "group": "WOORI",
@@ -2478,7 +2742,19 @@
         "balanceSheet": "PDF P.71~73 · 연결재무상태표",
         "incomeStatement": "PDF P.110 · 연결포괄손익계산서",
         "assetQuality": "PDF P.92(자산건전성 지표), P.63(무수익·고정이하여신)"
-      }
+      },
+      "kics": [
+        {
+          "name": "동양생명보험",
+          "type": "생보",
+          "ratioPct": 171.71
+        },
+        {
+          "name": "ABL생명보험",
+          "type": "생보",
+          "ratioPct": 155.6
+        }
+      ]
     }
   },
   "NH": {
@@ -2566,7 +2842,19 @@
         "balanceSheet": "PDF P.97~101 · 연결재무상태표",
         "incomeStatement": "PDF P.102 · 연결포괄손익계산서",
         "assetQuality": "PDF P.54(자산건전성 지표), P.29(무수익·고정이하여신)"
-      }
+      },
+      "kics": [
+        {
+          "name": "NH농협생명",
+          "type": "생보",
+          "ratioPct": 431.14
+        },
+        {
+          "name": "NH농협손해보험",
+          "type": "손보",
+          "ratioPct": 165.72
+        }
+      ]
     },
     "2025-2Q": {
       "group": "NH",
@@ -2664,7 +2952,19 @@
         "balanceSheet": "PDF P.132~136 · 연결재무상태표",
         "incomeStatement": "PDF P.137 · 연결포괄손익계산서",
         "assetQuality": "PDF P.54(자산건전성 지표), P.29(무수익·고정이하여신)"
-      }
+      },
+      "kics": [
+        {
+          "name": "NH농협생명",
+          "type": "생보",
+          "ratioPct": 437.16
+        },
+        {
+          "name": "NH농협손해보험",
+          "type": "손보",
+          "ratioPct": 164.22
+        }
+      ]
     },
     "2025-3Q": {
       "group": "NH",
@@ -2762,7 +3062,19 @@
         "balanceSheet": "PDF P.98~102 · 연결재무상태표",
         "incomeStatement": "PDF P.103 · 연결포괄손익계산서",
         "assetQuality": "PDF P.54(자산건전성 지표), P.29(무수익·고정이하여신)"
-      }
+      },
+      "kics": [
+        {
+          "name": "NH농협생명",
+          "type": "생보",
+          "ratioPct": 431.84
+        },
+        {
+          "name": "NH농협손해보험",
+          "type": "손보",
+          "ratioPct": 172.49
+        }
+      ]
     },
     "2025-4Q": {
       "group": "NH",
@@ -2855,7 +3167,19 @@
         "balanceSheet": "PDF P.103~104 · 연결재무상태표",
         "incomeStatement": "PDF P.218 · 연결포괄손익계산서",
         "assetQuality": "PDF P.97(자산건전성 지표), P.67(무수익·고정이하여신)"
-      }
+      },
+      "kics": [
+        {
+          "name": "NH농협생명",
+          "type": "생보",
+          "ratioPct": 412.99
+        },
+        {
+          "name": "NH농협손해보험",
+          "type": "손보",
+          "ratioPct": 170.64
+        }
+      ]
     },
     "2026-1Q": {
       "group": "NH",
@@ -2953,7 +3277,19 @@
         "balanceSheet": "PDF P.97~101 · 연결재무상태표",
         "incomeStatement": "PDF P.102 · 연결포괄손익계산서",
         "assetQuality": "PDF P.54(자산건전성 지표), P.29(무수익·고정이하여신)"
-      }
+      },
+      "kics": [
+        {
+          "name": "NH농협생명",
+          "type": "생보",
+          "ratioPct": 374.56
+        },
+        {
+          "name": "NH농협손해보험",
+          "type": "손보",
+          "ratioPct": 189.63
+        }
+      ]
     },
     "2026-2Q": {
       "group": "NH",
@@ -3051,7 +3387,19 @@
         "balanceSheet": "PDF P.127~131 · 연결재무상태표",
         "incomeStatement": "PDF P.132 · 연결포괄손익계산서",
         "assetQuality": "PDF P.54(자산건전성 지표), P.29(무수익·고정이하여신)"
-      }
+      },
+      "kics": [
+        {
+          "name": "NH농협생명",
+          "type": "생보",
+          "ratioPct": 396.39
+        },
+        {
+          "name": "NH농협손해보험",
+          "type": "손보",
+          "ratioPct": 254.71
+        }
+      ]
     },
     "2026-3Q": {
       "group": "NH",
@@ -3149,7 +3497,19 @@
         "balanceSheet": "PDF P.96~100 · 연결재무상태표",
         "incomeStatement": "PDF P.101 · 연결포괄손익계산서",
         "assetQuality": "PDF P.54(자산건전성 지표), P.29(무수익·고정이하여신)"
-      }
+      },
+      "kics": [
+        {
+          "name": "NH농협생명",
+          "type": "생보",
+          "ratioPct": 377.56
+        },
+        {
+          "name": "NH농협손해보험",
+          "type": "손보",
+          "ratioPct": 244.37
+        }
+      ]
     }
   }
 }

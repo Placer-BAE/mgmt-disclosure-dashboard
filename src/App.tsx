@@ -366,6 +366,7 @@ export function App() {
                   { id: 'main', label: `개요 (${raw.shortName})` },
                   { id: 'tiers', label: '자본 계층 (CC1)' },
                   { id: 'ov1', label: 'RWA 세부 (OV1)' },
+                  { id: 'kics', label: '보험 K-ICS' },
                 ]}
                 activeId={capitalDetail ?? 'main'}
                 onChange={(id) => setCapitalDetail(id === 'main' ? null : (id as CapitalDetailSection))}
@@ -377,6 +378,7 @@ export function App() {
                   section={capitalDetail}
                   rows={filteredList}
                   selectedId={raw.id}
+                  selectedQuarter={selectedQuarter}
                   onSelectHolding={handleSelectHolding}
                 />
               ) : (

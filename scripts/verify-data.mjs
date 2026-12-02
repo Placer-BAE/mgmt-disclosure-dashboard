@@ -81,6 +81,14 @@ for (const id of requiredHoldings) {
         process.exit(1);
       }
     }
+    if (rec.kics) {
+      for (const ins of rec.kics) {
+        if (ins.ratioPct < 50 || ins.ratioPct > 600) {
+          console.error(`K-ICS out of valid range for ${id} ${q} ${ins.name}: ${ins.ratioPct}%`);
+          process.exit(1);
+        }
+      }
+    }
     if (rec.ov1 && rec.creditRwaEok) {
       const ov1Sum =
         (rec.ov1.creditPureEok || 0) +
