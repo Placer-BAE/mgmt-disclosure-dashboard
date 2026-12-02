@@ -253,6 +253,7 @@ export function DisclosureChatWidget({
             <input
               type="text"
               value={input}
+              maxLength={250}
               onChange={(e) => setInput(e.target.value)}
               placeholder="예: 우리금융 26.1Q CET1 변동 원인"
               className="flex-1 rounded-full bg-[#F0F3FA] px-3.5 py-2 text-xs text-[#131722] placeholder:text-[#787B86] focus:outline-none focus:ring-1 focus:ring-[#131722]"

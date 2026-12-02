@@ -3,6 +3,7 @@
 
 interface VercelReq {
   method?: string;
+  headers?: Record<string, string | string[] | undefined>;
   body?: {
     question?: string;
     context?: unknown;
@@ -13,6 +14,35 @@ interface VercelReq {
 interface VercelRes {
   status: (code: number) => VercelRes;
   json: (data: unknown) => void;
+}
+
+// Lightweight in-memory per-IP rate limiter (5 req/min, 30 req/hour)
+const MINUTE_MS = 60_000;
+const HOUR_MS = 3_600_000;
+const MAX_PER_MINUTE = 5;
+const MAX_PER_HOUR = 30;
+const MAX_QUESTION_LEN = 250;
+
+const ipLog = new Map<string, number[]>();
+
+function checkRateLimit(ip: string): boolean {
+  const now = Date.now();
+  const prev = (ipLog.get(ip) ?? []).filter((ts) => now - ts < HOUR_MS);
+  const lastMin = prev.filter((ts) => now - ts < MINUTE_MS);
+  if (lastMin.length >= MAX_PER_MINUTE || prev.length >= MAX_PER_HOUR) {
+    ipLog.set(ip, prev);
+    return false;
+  }
+  prev.push(now);
+  ipLog.set(ip, prev);
+  return true;
+}
+
+function getClientIp(req: VercelReq): string {
+  const fwd = req.headers?.['x-forwarded-for'];
+  if (typeof fwd === 'string') return fwd.split(',')[0].trim();
+  if (Array.isArray(fwd) && fwd[0]) return fwd[0].split(',')[0].trim();
+  return 'unknown';
 }
 
 const SYSTEM_INSTRUCTION = `당신은 대한민국 5대 금융지주(KB·신한·하나·우리·NH농협) 경영공시 전문 애널리스트입니다.
@@ -38,8 +68,14 @@ export default async function handler(req: VercelReq, res: VercelRes) {
     return res.status(400).json({ error: 'Question is required' });
   }
 
+  const trimmedQuestion = question.trim().slice(0, MAX_QUESTION_LEN);
+  const ip = getClientIp(req);
+  if (!checkRateLimit(ip)) {
+    return res.status(200).json({ mode: 'fallback', reason: 'rate_limit' });
+  }
+
   const userPrompt = `[사용자 질문]
-${question}
+${trimmedQuestion}
 
 [정량 사전 분해 참고 (코드 검산 완료)]
 ${localDraft ?? '없음'}
