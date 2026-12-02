@@ -3,6 +3,7 @@ import { Calendar, Search } from 'lucide-react';
 import { AssetQualityDetailView } from './components/AssetQualityDetailView';
 import { CapitalDetailView } from './components/CapitalDetailView';
 import { Cet1DetailModal } from './components/Cet1DetailModal';
+import { HoldingLogo } from './components/HoldingLogo';
 import { HoldingReportView } from './components/HoldingReportView';
 import { HorizontalBarList } from './components/HorizontalBarList';
 import { InfoPopover } from './components/InfoPopover';
@@ -10,7 +11,6 @@ import { LiquidityDetailView } from './components/LiquidityDetailView';
 import { MetricsGlossary } from './components/MetricsGlossary';
 import { OverviewDetailView } from './components/OverviewDetailView';
 import { PeerComparisonTable } from './components/PeerComparisonTable';
-import { SparklineCard } from './components/SparklineCard';
 import { TrendAreaChart } from './components/TrendAreaChart';
 import { WaterfallChart } from './components/WaterfallChart';
 import { HOLDINGS_RAW } from './data/holdingsRaw';
@@ -233,26 +233,32 @@ export function App() {
           </nav>
         </section>
 
-        {/* Compact 5-Holding Ticker Strip (공통 선택 바) */}
-        <section className="space-y-3">
-          <div className="flex items-baseline justify-between gap-2">
-            <h2 className="text-sm font-semibold text-[#6A6D78]">금융지주 선택 (CET1 · QoQ)</h2>
-            <span className="text-xs text-[#787B86]">
-              {qoq.prevQuarter ? `${qoq.prevQuarter} 대비 변동` : '최초 기준 분기'}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
-            {filteredList.map((item) => (
-              <SparklineCard
-                key={`${item.raw.id}-${selectedQuarter}`}
-                raw={item.raw}
-                qoq={item.qoq}
-                isSelected={item.raw.id === raw.id}
-                onSelect={() => handleSelectHolding(item.raw.id)}
-              />
-            ))}
-          </div>
+        {/* Compact 5-Holding Selector Buttons (공통 선택 바) */}
+        <section className="flex flex-wrap items-center gap-2">
+          {filteredList.map((item) => {
+            const selected = item.raw.id === raw.id;
+            return (
+              <button
+                key={item.raw.id}
+                type="button"
+                onClick={() => handleSelectHolding(item.raw.id)}
+                className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-[13px] font-semibold transition-colors cursor-pointer ${
+                  selected
+                    ? 'border-[#131722] bg-[#F0F3FA] text-[#131722]'
+                    : 'border-[#E0E3EB] bg-white text-[#434651] hover:border-[#B2B5BE] hover:bg-[#F8F9FD]'
+                }`}
+              >
+                <HoldingLogo
+                  id={item.raw.id}
+                  name={item.raw.shortName}
+                  ticker={item.raw.ticker}
+                  brandColor={item.raw.brandColor}
+                  size="sm"
+                />
+                <span>{item.raw.shortName}</span>
+              </button>
+            );
+          })}
         </section>
 
         {/* Tab Content (중복 0%) */}
