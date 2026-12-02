@@ -237,6 +237,7 @@ export function App() {
         <section className="flex flex-wrap items-center gap-2">
           {filteredList.map((item) => {
             const selected = item.raw.id === raw.id;
+            const showCet1 = activeTab === 'capital' && item.qoq.cet1Pct !== null;
             return (
               <button
                 key={item.raw.id}
@@ -256,6 +257,11 @@ export function App() {
                   size="sm"
                 />
                 <span>{item.raw.shortName}</span>
+                {showCet1 && (
+                  <span className="ml-0.5 tabular-nums text-xs font-bold text-[#2962FF]">
+                    {item.qoq.cet1Pct!.toFixed(2)}%
+                  </span>
+                )}
               </button>
             );
           })}
