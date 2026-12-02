@@ -39,6 +39,12 @@ for (const id of requiredHoldings) {
         process.exit(1);
       }
     }
+    if (rec.leverageRatioPct !== undefined && rec.leverageRatioPct !== null) {
+      if (rec.leverageRatioPct < 3.0 || rec.leverageRatioPct > 15.0) {
+        console.error(`Leverage ratio out of valid Basel III range for ${id} ${q}: ${rec.leverageRatioPct}%`);
+        process.exit(1);
+      }
+    }
     if (rec.ov1 && rec.creditRwaEok) {
       const ov1Sum =
         (rec.ov1.creditPureEok || 0) +
