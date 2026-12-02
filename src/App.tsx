@@ -52,7 +52,9 @@ const QUARTER_OPTIONS = [...QUARTER_ORDER].reverse();
 
 export function App() {
   const [holdings, setHoldings] = useState<HoldingRawData[]>(HOLDINGS_RAW);
-  const [selectedQuarter, setSelectedQuarter] = useState<QuarterId>('2026-2Q');
+  const [selectedQuarter, setSelectedQuarter] = useState<QuarterId>(
+    QUARTER_ORDER[QUARTER_ORDER.length - 1],
+  );
   const [selectedId, setSelectedId] = useState<HoldingId>('KB');
   const [activeTab, setActiveTab] = useState<DashboardTab>('overview');
   const [overviewDetail, setOverviewDetail] = useState<OverviewDetailSection | null>(null);
