@@ -9,6 +9,7 @@ interface ChatMessage {
   text: string;
   sources?: string[];
   mode?: 'local' | 'ai';
+  fallbackReason?: string;
 }
 
 interface DisclosureChatWidgetProps {
@@ -96,20 +97,26 @@ export function DisclosureChatWidget({
     // 1. Always compute deterministic local quantitative answer first (0 hallucination)
     const localRes = answerLocally(question, selectedHolding, selectedQuarter);
 
+    let fallbackReason: string | undefined;
     try {
       const context = buildGroundedContext(question, selectedHolding, selectedQuarter);
+      const history = messages
+        .filter((m) => m.id !== 'welcome')
+        .slice(-4)
+        .map((m) => ({ role: m.role, text: m.text }));
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           question,
+          history,
           context,
           localDraft: localRes.answer,
         }),
       });
 
       if (res.ok) {
-        const data = (await res.json()) as { mode?: string; answer?: string };
+        const data = (await res.json()) as { mode?: string; answer?: string; reason?: string };
         if (data.mode === 'ai' && data.answer) {
           setMessages((prev) => [
             ...prev,
@@ -124,9 +131,12 @@ export function DisclosureChatWidget({
           setLoading(false);
           return;
         }
+        fallbackReason = data.reason;
+      } else {
+        fallbackReason = `status_${res.status}`;
       }
     } catch {
-      // Seamless fallback to local quantitative engine
+      fallbackReason = 'network';
     }
 
     setMessages((prev) => [
@@ -137,6 +147,7 @@ export function DisclosureChatWidget({
         text: localRes.answer,
         sources: localRes.sources,
         mode: 'local',
+        fallbackReason,
       },
     ]);
     setLoading(false);
@@ -211,7 +222,9 @@ export function DisclosureChatWidget({
                 </div>
                 {msg.mode && (
                   <span className="mt-1 px-1 text-[10px] text-[#9598A1]">
-                    {msg.mode === 'ai' ? '공시 원문 심층 분석' : '공시 정량 분석'}
+                    {msg.mode === 'ai'
+                      ? '공시 원문 심층 분석'
+                      : `공시 정량 분석${msg.fallbackReason ? ` (${msg.fallbackReason})` : ''}`}
                   </span>
                 )}
               </div>

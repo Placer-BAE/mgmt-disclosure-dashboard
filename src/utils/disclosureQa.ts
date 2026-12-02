@@ -305,7 +305,8 @@ export function answerLocally(
 }
 
 /**
- * Build compact grounded context payload to pass to /api/chat (Gemini Serverless Function).
+ * Build rich 7-quarter grounded context payload for /api/chat (Gemini Serverless Function).
+ * Includes full 7-quarter time series for target holdings so multi-quarter / YoY / trend questions work accurately.
  */
 export function buildGroundedContext(
   question: string,
@@ -315,17 +316,44 @@ export function buildGroundedContext(
   const detected = detectHoldings(question);
   const targetHoldings = detected.length > 0 ? detected : ALL_HOLDINGS;
   const quarter = detectQuarter(question, defaultQuarter);
-  const prevQ = prevQuarterOf(quarter);
 
-  const snapshots: Record<string, unknown> = {};
+  const seriesByHolding: Record<string, unknown> = {};
   for (const h of targetHoldings) {
-    snapshots[h] = {
-      currentQuarter: quarter,
-      current: SERIES[h]?.[quarter] ?? null,
-      prevQuarter: prevQ,
-      previous: prevQ ? SERIES[h]?.[prevQ] ?? null : null,
-      notes: NOTES[h]?.[quarter] ?? null,
+    seriesByHolding[h] = {
+      name: HOLDING_NAMES[h],
+      quarters: SERIES[h],
+      notes: NOTES[h] ?? {},
     };
   }
-  return { activeHolding: defaultHolding, quarter, prevQuarter: prevQ, targetHoldings, snapshots };
+
+  // Always include latest selected quarter snapshot of all 5 holdings for peer context
+  const peerSnapshot: Record<string, unknown> = {};
+  for (const h of ALL_HOLDINGS) {
+    const s = SERIES[h]?.[quarter];
+    if (s) {
+      peerSnapshot[h] = {
+        name: HOLDING_NAMES[h],
+        cet1Pct: s.cet1Pct,
+        bisPct: s.bisPct,
+        totalRwaEok: s.totalRwaEok,
+        leverageRatioPct: s.leverageRatioPct,
+        netIncomeAttrCumEok: s.netIncomeAttrCumEok,
+        roePct: s.roePct,
+        cirPct: s.incomeStatement?.cirPct,
+        lcrPct: s.liquidity?.lcrPct,
+        nsfrPct: s.liquidity?.nsfrPct,
+        nplPct: s.nplPct,
+        nplCoveragePct: s.nplCoveragePct,
+        kics: s.kics,
+      };
+    }
+  }
+
+  return {
+    activeHolding: defaultHolding,
+    selectedQuarter: quarter,
+    targetHoldings,
+    seriesByHolding,
+    peerSnapshot,
+  };
 }

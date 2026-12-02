@@ -4,11 +4,14 @@
 interface VercelReq {
   method?: string;
   headers?: Record<string, string | string[] | undefined>;
-  body?: {
-    question?: string;
-    context?: unknown;
-    localDraft?: string;
-  };
+  body?:
+    | string
+    | {
+        question?: string;
+        history?: Array<{ role: 'user' | 'assistant'; text: string }>;
+        context?: unknown;
+        localDraft?: string;
+      };
 }
 
 interface VercelRes {
@@ -60,10 +63,20 @@ export default async function handler(req: VercelReq, res: VercelRes) {
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return res.status(200).json({ mode: 'fallback' });
+    return res.status(200).json({ mode: 'fallback', reason: 'no_key' });
   }
 
-  const { question, context, localDraft } = req.body ?? {};
+  const parsedBody =
+    typeof req.body === 'string'
+      ? (JSON.parse(req.body) as {
+          question?: string;
+          history?: Array<{ role: 'user' | 'assistant'; text: string }>;
+          context?: unknown;
+          localDraft?: string;
+        })
+      : (req.body ?? {});
+
+  const { question, history, context, localDraft } = parsedBody;
   if (!question || typeof question !== 'string') {
     return res.status(400).json({ error: 'Question is required' });
   }
@@ -74,13 +87,24 @@ export default async function handler(req: VercelReq, res: VercelRes) {
     return res.status(200).json({ mode: 'fallback', reason: 'rate_limit' });
   }
 
-  const userPrompt = `[사용자 질문]
+  const historyText =
+    Array.isArray(history) && history.length > 0
+      ? history
+          .slice(-4)
+          .map((m) => `${m.role === 'user' ? '사용자' : '애널리스트'}: ${m.text.slice(0, 300)}`)
+          .join('\n')
+      : '없음';
+
+  const userPrompt = `[최근 대화 맥락]
+${historyText}
+
+[현재 사용자 질문]
 ${trimmedQuestion}
 
 [정량 사전 분해 참고 (코드 검산 완료)]
 ${localDraft ?? '없음'}
 
-[공시 데이터 JSON]
+[공시 데이터 JSON (2025-1Q ~ 2026-3Q)]
 ${JSON.stringify(context ?? {})}`;
 
   try {
@@ -92,14 +116,15 @@ ${JSON.stringify(context ?? {})}`;
         system_instruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
         contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
         generationConfig: {
-          temperature: 0.1,
-          maxOutputTokens: 900,
+          temperature: 0.15,
+          maxOutputTokens: 1500,
+          thinkingConfig: { thinkingBudget: 0 },
         },
       }),
     });
 
     if (!response.ok) {
-      return res.status(200).json({ mode: 'fallback' });
+      return res.status(200).json({ mode: 'fallback', reason: `http_${response.status}` });
     }
 
     const json = (await response.json()) as {
@@ -107,11 +132,11 @@ ${JSON.stringify(context ?? {})}`;
     };
     const text = json.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
     if (!text) {
-      return res.status(200).json({ mode: 'fallback' });
+      return res.status(200).json({ mode: 'fallback', reason: 'empty_text' });
     }
 
     return res.status(200).json({ mode: 'ai', answer: text });
   } catch {
-    return res.status(200).json({ mode: 'fallback' });
+    return res.status(200).json({ mode: 'fallback', reason: 'exception' });
   }
 }
