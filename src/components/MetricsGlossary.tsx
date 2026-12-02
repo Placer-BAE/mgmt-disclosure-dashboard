@@ -268,26 +268,42 @@ export function MetricsGlossary({ activeTab }: MetricsGlossaryProps) {
       </button>
 
       {isOpen && (
-        <div className="overflow-x-auto mt-3">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="border-b border-[#E0E3EB] text-[11px] font-medium text-[#787B86]">
-                <th className="py-2.5 pr-4 w-48">지표명</th>
-                <th className="py-2.5 px-3 w-72">산출 산식</th>
-                <th className="py-2.5 pl-3">설명 및 해석</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#F0F3FA] text-xs">
-              {current.rows.map((row) => (
-                <tr key={row.term} className="hover:bg-[#F8F9FD]">
-                  <td className="py-3 pr-4 font-semibold text-[#131722] whitespace-nowrap">{row.term}</td>
-                  <td className="py-3 px-3 font-medium text-[#2962FF] tabular-nums">{row.formula}</td>
-                  <td className="py-3 pl-3 text-[#6A6D78]">{row.meaning}</td>
+        <>
+          {/* 모바일: 가로 스크롤 없는 깔끔한 스택 카드 리스트 */}
+          <div className="md:hidden mt-3 divide-y divide-[#F0F3FA] rounded-lg border border-[#E0E3EB] bg-white px-3.5">
+            {current.rows.map((row) => (
+              <div key={row.term} className="py-3 space-y-1.5">
+                <div className="text-[13px] font-bold text-[#131722]">{row.term}</div>
+                <div className="inline-block rounded bg-[#F0F3FA] px-2 py-0.5 text-[11px] font-medium text-[#2962FF] leading-snug">
+                  {row.formula}
+                </div>
+                <p className="text-xs leading-relaxed text-[#6A6D78]">{row.meaning}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* 데스크톱: 기존 3열 테이블 */}
+          <div className="hidden md:block overflow-x-auto mt-3">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-[#E0E3EB] text-[11px] font-medium text-[#787B86]">
+                  <th className="py-2.5 pr-4 w-48">지표명</th>
+                  <th className="py-2.5 px-3 w-72">산출 산식</th>
+                  <th className="py-2.5 pl-3">설명 및 해석</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-[#F0F3FA] text-xs">
+                {current.rows.map((row) => (
+                  <tr key={row.term} className="hover:bg-[#F8F9FD]">
+                    <td className="py-3 pr-4 font-semibold text-[#131722] whitespace-nowrap">{row.term}</td>
+                    <td className="py-3 px-3 font-medium text-[#2962FF] tabular-nums">{row.formula}</td>
+                    <td className="py-3 pl-3 text-[#6A6D78]">{row.meaning}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
     </section>
   );
