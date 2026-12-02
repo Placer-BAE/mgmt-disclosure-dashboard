@@ -253,6 +253,8 @@ export function CapitalDetailView({
                   {rows.map(({ raw, qoq }) => {
                     const active = raw.id === selectedId;
                     const c = qoq.current?.cms2;
+                    const tot = c?.totalEok ?? 0;
+                    const share = (v: number) => (tot > 0 ? `${((v / tot) * 100).toFixed(1)}%` : null);
                     return (
                       <tr
                         key={raw.id}
@@ -267,35 +269,53 @@ export function CapitalDetailView({
                             <span className="font-semibold text-[#131722]">{raw.shortName}</span>
                           </div>
                         </td>
-                        <td className="py-3.5 px-2 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
-                          {c ? formatEok(c.govEok) : '-'}
+                        <td className="py-3.5 px-2 text-right tabular-nums whitespace-nowrap">
+                          <div className="text-[#6A6D78]">{c ? formatEok(c.govEok) : '-'}</div>
+                          {c && tot > 0 && <div className="text-[11px] text-[#787B86]">{share(c.govEok)}</div>}
                         </td>
-                        <td className="py-3.5 px-2 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
-                          {c ? formatEok(c.bankEok) : '-'}
+                        <td className="py-3.5 px-2 text-right tabular-nums whitespace-nowrap">
+                          <div className="text-[#6A6D78]">{c ? formatEok(c.bankEok) : '-'}</div>
+                          {c && tot > 0 && <div className="text-[11px] text-[#787B86]">{share(c.bankEok)}</div>}
                         </td>
-                        <td className="py-3.5 px-2 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
-                          {c ? formatEok(c.equityEok) : '-'}
+                        <td className="py-3.5 px-2 text-right tabular-nums whitespace-nowrap">
+                          <div className="text-[#6A6D78]">{c ? formatEok(c.equityEok) : '-'}</div>
+                          {c && tot > 0 && <div className="text-[11px] text-[#787B86]">{share(c.equityEok)}</div>}
                         </td>
-                        <td className="py-3.5 px-2 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
-                          {c ? (c.receivableEok > 0 ? formatEok(c.receivableEok) : '-') : '-'}
+                        <td className="py-3.5 px-2 text-right tabular-nums whitespace-nowrap">
+                          <div className="text-[#6A6D78]">
+                            {c && c.receivableEok > 0 ? formatEok(c.receivableEok) : '-'}
+                          </div>
+                          {c && c.receivableEok > 0 && tot > 0 && (
+                            <div className="text-[11px] text-[#787B86]">{share(c.receivableEok)}</div>
+                          )}
                         </td>
-                        <td className="py-3.5 px-2 text-right tabular-nums font-semibold text-[#131722] whitespace-nowrap">
-                          {c ? formatEok(c.corpEok) : '-'}
+                        <td className="py-3.5 px-2 text-right tabular-nums whitespace-nowrap">
+                          <div className="font-semibold text-[#131722]">{c ? formatEok(c.corpEok) : '-'}</div>
+                          {c && tot > 0 && <div className="text-[11px] text-[#787B86]">{share(c.corpEok)}</div>}
                         </td>
-                        <td className="py-3.5 px-2 text-right tabular-nums font-medium text-[#131722] whitespace-nowrap">
-                          {c ? formatEok(c.retailEok) : '-'}
+                        <td className="py-3.5 px-2 text-right tabular-nums whitespace-nowrap">
+                          <div className="font-medium text-[#131722]">{c ? formatEok(c.retailEok) : '-'}</div>
+                          {c && tot > 0 && <div className="text-[11px] text-[#787B86]">{share(c.retailEok)}</div>}
                         </td>
                         <td className="py-3.5 px-2 text-right tabular-nums whitespace-nowrap">
                           <div className="text-[#434651]">{c ? formatEok(c.specialEok) : '-'}</div>
+                          {c && tot > 0 && <div className="text-[11px] text-[#787B86]">{share(c.specialEok)}</div>}
                           {c && c.realEstateEok > 0 && (
-                            <div className="text-[10.5px] text-[#787B86]">부동산 {formatEok(c.realEstateEok)}</div>
+                            <div className="text-[10.5px] text-[#787B86]">
+                              부동산 {formatEok(c.realEstateEok)}
+                              {tot > 0 ? ` (${share(c.realEstateEok)})` : ''}
+                            </div>
                           )}
                         </td>
-                        <td className="py-3.5 px-2 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
-                          {c ? formatEok(c.otherEok) : '-'}
+                        <td className="py-3.5 px-2 text-right tabular-nums whitespace-nowrap">
+                          <div className="text-[#6A6D78]">{c ? formatEok(c.otherEok) : '-'}</div>
+                          {c && tot > 0 && <div className="text-[11px] text-[#787B86]">{share(c.otherEok)}</div>}
                         </td>
-                        <td className="py-3.5 pl-2 text-right tabular-nums font-bold text-[#131722] whitespace-nowrap">
-                          {c ? formatEok(c.totalEok) : qoq.current?.creditRwaEok ? formatEok(qoq.current.creditRwaEok) : '-'}
+                        <td className="py-3.5 pl-2 text-right tabular-nums whitespace-nowrap">
+                          <div className="font-bold text-[#131722]">
+                            {c ? formatEok(c.totalEok) : qoq.current?.creditRwaEok ? formatEok(qoq.current.creditRwaEok) : '-'}
+                          </div>
+                          {c && tot > 0 && <div className="text-[11px] text-[#787B86]">100.0%</div>}
                         </td>
                       </tr>
                     );
