@@ -49,8 +49,8 @@ export function InfoPopover({ title, items, align = 'left' }: InfoPopoverProps) 
       {open && (
         <div
           onClick={(e) => e.stopPropagation()}
-          className={`absolute top-full mt-2 z-30 w-72 sm:w-80 rounded-lg border border-[#E0E3EB] bg-white p-3.5 shadow-lg text-left font-normal normal-case ${
-            align === 'right' ? 'right-0' : 'left-0'
+          className={`max-sm:fixed max-sm:left-4 max-sm:right-4 max-sm:top-20 max-sm:w-auto sm:absolute sm:top-full sm:mt-2 z-40 sm:w-80 rounded-lg border border-[#E0E3EB] bg-white p-3.5 shadow-xl text-left font-normal normal-case ${
+            align === 'right' ? 'sm:right-0' : 'sm:left-0'
           }`}
         >
           <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-[#F0F3FA]">

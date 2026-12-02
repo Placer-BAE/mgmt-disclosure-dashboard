@@ -17,9 +17,38 @@
     background-color: #ffffff;
     color: #131722;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 1023px) {
+  .overflow-x-auto > table th:first-child,
+  .overflow-x-auto > table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 10;
+    background-color: #ffffff;
+    box-shadow: 2px 0 6px -4px rgba(19, 23, 34, 0.16);
+  }
+
+  .overflow-x-auto > table tr[class*='bg-[#F0F3FA]'] td:first-child {
+    background-color: #f0f3fa;
+  }
 }

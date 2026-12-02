@@ -193,15 +193,15 @@ export function App() {
         </div>
       </header>
 
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-8 py-8 space-y-8">
-        {/* Editorial Hero Title + 4-Tab Pill Navigation */}
-        <section className="space-y-4">
-          <div className="text-xs font-medium text-[#787B86]">
+      <div className="mx-auto max-w-[1280px] px-3.5 sm:px-8 py-5 sm:py-8 space-y-6 sm:space-y-8">
+        {/* Editorial Hero Title + Tab Pill Navigation */}
+        <section className="space-y-3 sm:space-y-4">
+          <div className="text-[11px] sm:text-xs font-medium text-[#787B86]">
             경영공시 <span className="mx-1">/</span> 5대 금융지주 <span className="mx-1">/</span> {QUARTER_LABELS[selectedQuarter]}
           </div>
 
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <h1 className="text-[32px] sm:text-[36px] font-bold tracking-tight text-[#131722] leading-tight">
+          <div className="flex flex-wrap items-end justify-between gap-3 sm:gap-4">
+            <h1 className="text-[24px] sm:text-[34px] font-bold tracking-tight text-[#131722] leading-tight">
               국내 금융지주 경영공시
             </h1>
             <div className="relative md:hidden w-full">
@@ -216,7 +216,7 @@ export function App() {
             </div>
           </div>
 
-          <nav className="flex items-center gap-1.5 overflow-x-auto pb-1">
+          <nav className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 -mx-3.5 px-3.5 sm:mx-0 sm:px-0">
             {TABS.map((tab) => {
               const active = activeTab === tab.id;
               return (
@@ -224,7 +224,7 @@ export function App() {
                   key={tab.id}
                   type="button"
                   onClick={() => handleSelectTab(tab.id)}
-                  className={`shrink-0 rounded-full px-4 py-1.5 text-[13px] font-semibold transition-colors cursor-pointer ${
+                  className={`shrink-0 rounded-full px-3.5 sm:px-4 py-1.5 text-[13px] font-semibold transition-colors cursor-pointer ${
                     active ? 'bg-[#131722] text-white' : 'text-[#131722] hover:bg-[#F0F3FA]'
                   }`}
                 >
@@ -236,8 +236,8 @@ export function App() {
         </section>
 
         {/* Compact 5-Holding Selector Buttons (공통 선택 바) */}
-        <section className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
+        <section className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto no-scrollbar -mx-3.5 px-3.5 sm:mx-0 sm:px-0 pb-0.5 sm:pb-0">
             {filteredList.map((item) => {
               const selected = item.raw.id === raw.id;
               const showCet1 = activeTab === 'capital' && item.qoq.cet1Pct !== null;
@@ -246,7 +246,7 @@ export function App() {
                   key={item.raw.id}
                   type="button"
                   onClick={() => handleSelectHolding(item.raw.id)}
-                  className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-[13px] font-semibold transition-colors cursor-pointer ${
+                  className={`shrink-0 inline-flex items-center gap-2 rounded-lg border px-3 sm:px-3.5 py-2 text-[13px] font-semibold transition-colors cursor-pointer ${
                     selected
                       ? 'border-[#131722] bg-[#F0F3FA] text-[#131722]'
                       : 'border-[#E0E3EB] bg-white text-[#434651] hover:border-[#B2B5BE] hover:bg-[#F8F9FD]'
@@ -259,7 +259,7 @@ export function App() {
                     brandColor={item.raw.brandColor}
                     size="sm"
                   />
-                  <span>{item.raw.shortName}</span>
+                  <span className="whitespace-nowrap">{item.raw.shortName}</span>
                   {showCet1 && (
                     <span className="ml-0.5 tabular-nums text-xs font-bold text-[#2962FF]">
                       {item.qoq.cet1Pct!.toFixed(2)}%
@@ -270,7 +270,7 @@ export function App() {
             })}
           </div>
           {activeTab === 'capital' && (
-            <span className="text-[11px] font-medium text-[#787B86]">
+            <span className="text-[11px] font-medium text-[#787B86] shrink-0">
               표시 CET1 기준: {QUARTER_LABELS[selectedQuarter]}
             </span>
           )}
@@ -1025,11 +1025,13 @@ interface MetricItemProps {
 
 function MetricItem({ label, value, sub, positive }: MetricItemProps) {
   return (
-    <div className="px-0 md:px-5 first:md:pl-0 last:md:pr-0">
-      <div className="text-xs font-medium text-[#6A6D78]">{label}</div>
-      <div className="mt-1.5 text-[22px] font-bold tabular-nums text-[#131722] tracking-tight">{value}</div>
+    <div className="pr-3 sm:pr-0 md:px-5 first:md:pl-0 last:md:pr-0">
+      <div className="text-[11px] sm:text-xs font-medium text-[#6A6D78]">{label}</div>
+      <div className="mt-1 sm:mt-1.5 text-[18px] sm:text-[22px] font-bold tabular-nums text-[#131722] tracking-tight whitespace-nowrap">
+        {value}
+      </div>
       <div
-        className={`mt-1 text-xs font-medium tabular-nums ${
+        className={`mt-1 text-[11px] sm:text-xs font-medium tabular-nums ${
           positive === true ? 'text-[#089981]' : positive === false ? 'text-[#F23645]' : 'text-[#787B86]'
         }`}
       >
@@ -1047,7 +1049,7 @@ interface SubTabBarProps {
 
 function SubTabBar({ items, activeId, onChange }: SubTabBarProps) {
   return (
-    <div className="flex items-center gap-2 overflow-x-auto pb-1">
+    <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-3.5 px-3.5 sm:mx-0 sm:px-0">
       {items.map((item) => {
         const active = item.id === activeId;
         return (
