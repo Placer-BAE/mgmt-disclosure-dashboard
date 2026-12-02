@@ -13,6 +13,8 @@ export type DashboardTab = 'overview' | 'capital' | 'assetQuality' | 'comparison
 
 export type CapitalDetailSection = 'tiers' | 'ov1' | 'liquidity';
 
+export type OverviewDetailSection = 'income' | 'balance' | 'subsidiaries';
+
 export interface QuarterlySnapshot {
   group: HoldingId;
   quarter: QuarterId;
@@ -71,6 +73,25 @@ export interface QuarterlySnapshot {
     ciuEok: number;
     securitizationEok: number;
     threshold250Eok: number;
+  };
+  incomeStatement?: {
+    netInterestEok: number;
+    netFeeEok: number;
+    nonInterestEok: number;
+    totalOperatingRevEok: number;
+    gnaEok: number;
+    provisionEok: number;
+    operatingIncomeEok: number;
+    cirPct: number;
+    nonInterestSharePct: number;
+  };
+  balanceSheet?: {
+    totalAssetsEok: number;
+    totalLiabilitiesEok: number;
+    totalEquityEok: number;
+    controllingEquityEok?: number;
+    depositsEok?: number;
+    borrowingsAndBondsEok?: number;
   };
 }
 

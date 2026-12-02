@@ -20,7 +20,18 @@
       "nplPct": 1.15,
       "nplCoveragePct": 168.89,
       "roePct": 11.86,
-      "roaPct": 0.9
+      "roaPct": 0.9,
+      "incomeStatement": {
+        "netInterestEok": 32622,
+        "netFeeEok": 9340,
+        "nonInterestEok": 12920,
+        "totalOperatingRevEok": 45542,
+        "gnaEok": 16056,
+        "provisionEok": 6556,
+        "operatingIncomeEok": 22930,
+        "cirPct": 35.26,
+        "nonInterestSharePct": 28.37
+      }
     },
     "2025-2Q": {
       "group": "KB",
@@ -42,7 +53,18 @@
       "nplPct": 1.09,
       "nplCoveragePct": 189.1,
       "roePct": 11.86,
-      "roaPct": 0.9
+      "roaPct": 0.9,
+      "incomeStatement": {
+        "netInterestEok": 63687,
+        "netFeeEok": 19660,
+        "nonInterestEok": 27233,
+        "totalOperatingRevEok": 90920,
+        "gnaEok": 33553,
+        "provisionEok": 13107,
+        "operatingIncomeEok": 44260,
+        "cirPct": 36.9,
+        "nonInterestSharePct": 29.95
+      }
     },
     "2025-3Q": {
       "group": "KB",
@@ -64,7 +86,18 @@
       "nplPct": 1.08,
       "nplCoveragePct": 173.99,
       "roePct": 11.67,
-      "roaPct": 0.88
+      "roaPct": 0.88,
+      "incomeStatement": {
+        "netInterestEok": 97049,
+        "netFeeEok": 29524,
+        "nonInterestEok": 37390,
+        "totalOperatingRevEok": 134439,
+        "gnaEok": 50077,
+        "provisionEok": 16752,
+        "operatingIncomeEok": 67610,
+        "cirPct": 37.25,
+        "nonInterestSharePct": 27.81
+      }
     },
     "2025-4Q": {
       "group": "KB",
@@ -122,7 +155,15 @@
         "securitizationEok": 14039,
         "threshold250Eok": 131128
       },
-      "leverageRatioPct": 6.55
+      "leverageRatioPct": 6.55,
+      "balanceSheet": {
+        "totalAssetsEok": 7979230,
+        "totalLiabilitiesEok": 7370930,
+        "totalEquityEok": 608300,
+        "controllingEquityEok": 590482,
+        "depositsEok": 4623970,
+        "borrowingsAndBondsEok": 1507777
+      }
     },
     "2026-1Q": {
       "group": "KB",
@@ -189,7 +230,26 @@
         "securitizationEok": 13086,
         "threshold250Eok": 133168
       },
-      "leverageRatioPct": 6.31
+      "leverageRatioPct": 6.31,
+      "balanceSheet": {
+        "totalAssetsEok": 8297408,
+        "totalLiabilitiesEok": 7686007,
+        "totalEquityEok": 611401,
+        "controllingEquityEok": 593489,
+        "depositsEok": 4690931,
+        "borrowingsAndBondsEok": 1508350
+      },
+      "incomeStatement": {
+        "netInterestEok": 33348,
+        "netFeeEok": 13593,
+        "nonInterestEok": 16510,
+        "totalOperatingRevEok": 49858,
+        "gnaEok": 17649,
+        "provisionEok": 4933,
+        "operatingIncomeEok": 27276,
+        "cirPct": 35.4,
+        "nonInterestSharePct": 33.11
+      }
     },
     "2026-2Q": {
       "group": "KB",
@@ -256,7 +316,26 @@
         "securitizationEok": 13600,
         "threshold250Eok": 135989
       },
-      "leverageRatioPct": 6.14
+      "leverageRatioPct": 6.14,
+      "balanceSheet": {
+        "totalAssetsEok": 8668892,
+        "totalLiabilitiesEok": 8041874,
+        "totalEquityEok": 627018,
+        "controllingEquityEok": 608908,
+        "depositsEok": 4863435,
+        "borrowingsAndBondsEok": 1583705
+      },
+      "incomeStatement": {
+        "netInterestEok": 64783,
+        "netFeeEok": 29612,
+        "nonInterestEok": 36292,
+        "totalOperatingRevEok": 101075,
+        "gnaEok": 36544,
+        "provisionEok": 10130,
+        "operatingIncomeEok": 54401,
+        "cirPct": 36.16,
+        "nonInterestSharePct": 35.91
+      }
     },
     "2026-3Q": {
       "group": "KB",
@@ -277,7 +356,18 @@
       "nplPct": 0.98,
       "nplCoveragePct": 191.39,
       "roePct": 12.58,
-      "roaPct": 0.91
+      "roaPct": 0.91,
+      "incomeStatement": {
+        "netInterestEok": 99853,
+        "netFeeEok": 40878,
+        "nonInterestEok": 47588,
+        "totalOperatingRevEok": 147441,
+        "gnaEok": 53604,
+        "provisionEok": 15763,
+        "operatingIncomeEok": 78074,
+        "cirPct": 36.36,
+        "nonInterestSharePct": 32.28
+      }
     }
   },
   "SHINHAN": {
@@ -342,6 +432,14 @@
         "asfEok": 3328391,
         "rsfEok": 2987931,
         "nsfrPct": 111.39
+      },
+      "balanceSheet": {
+        "totalAssetsEok": 7462223,
+        "totalLiabilitiesEok": 6868747,
+        "totalEquityEok": 593476,
+        "controllingEquityEok": 568179,
+        "depositsEok": 4200238,
+        "borrowingsAndBondsEok": 1404103
       }
     },
     "2025-2Q": {
@@ -412,6 +510,25 @@
         "asfEok": 3301665,
         "rsfEok": 2976675,
         "nsfrPct": 110.92
+      },
+      "balanceSheet": {
+        "totalAssetsEok": 7526915,
+        "totalLiabilitiesEok": 6924956,
+        "totalEquityEok": 601959,
+        "controllingEquityEok": 571899,
+        "depositsEok": 4205707,
+        "borrowingsAndBondsEok": 1434515
+      },
+      "incomeStatement": {
+        "netInterestEok": 57188,
+        "netFeeEok": 14401,
+        "nonInterestEok": 21970,
+        "totalOperatingRevEok": 79158,
+        "gnaEok": 29001,
+        "provisionEok": 10572,
+        "operatingIncomeEok": 39585,
+        "cirPct": 36.64,
+        "nonInterestSharePct": 27.75
       }
     },
     "2025-3Q": {
@@ -482,6 +599,25 @@
         "asfEok": 3375648,
         "rsfEok": 3097004,
         "nsfrPct": 109.0
+      },
+      "balanceSheet": {
+        "totalAssetsEok": 7829403,
+        "totalLiabilitiesEok": 7223627,
+        "totalEquityEok": 605776,
+        "controllingEquityEok": 578706,
+        "depositsEok": 4378804,
+        "borrowingsAndBondsEok": 1436502
+      },
+      "incomeStatement": {
+        "netInterestEok": 86664,
+        "netFeeEok": 22082,
+        "nonInterestEok": 31531,
+        "totalOperatingRevEok": 118195,
+        "gnaEok": 44183,
+        "provisionEok": 14881,
+        "operatingIncomeEok": 59131,
+        "cirPct": 37.38,
+        "nonInterestSharePct": 26.68
       }
     },
     "2025-4Q": {
@@ -615,6 +751,25 @@
         "asfEok": 3451763,
         "rsfEok": 3215254,
         "nsfrPct": 107.36
+      },
+      "balanceSheet": {
+        "totalAssetsEok": 8167185,
+        "totalLiabilitiesEok": 7552442,
+        "totalEquityEok": 614744,
+        "controllingEquityEok": 590591,
+        "depositsEok": 4620305,
+        "borrowingsAndBondsEok": 1437855
+      },
+      "incomeStatement": {
+        "netInterestEok": 30241,
+        "netFeeEok": 9408,
+        "nonInterestEok": 11959,
+        "totalOperatingRevEok": 42200,
+        "gnaEok": 15454,
+        "provisionEok": 5201,
+        "operatingIncomeEok": 21545,
+        "cirPct": 36.62,
+        "nonInterestSharePct": 28.34
       }
     },
     "2026-2Q": {
@@ -685,6 +840,25 @@
         "asfEok": 3402623,
         "rsfEok": 3236059,
         "nsfrPct": 105.15
+      },
+      "balanceSheet": {
+        "totalAssetsEok": 8408943,
+        "totalLiabilitiesEok": 7783746,
+        "totalEquityEok": 625198,
+        "controllingEquityEok": 601007,
+        "depositsEok": 4754941,
+        "borrowingsAndBondsEok": 1521462
+      },
+      "incomeStatement": {
+        "netInterestEok": 61585,
+        "netFeeEok": 21298,
+        "nonInterestEok": 26647,
+        "totalOperatingRevEok": 88232,
+        "gnaEok": 32161,
+        "provisionEok": 9764,
+        "operatingIncomeEok": 46307,
+        "cirPct": 36.45,
+        "nonInterestSharePct": 30.2
       }
     },
     "2026-3Q": {
@@ -755,6 +929,25 @@
         "asfEok": 3403552,
         "rsfEok": 3195771,
         "nsfrPct": 106.5
+      },
+      "balanceSheet": {
+        "totalAssetsEok": 8298952,
+        "totalLiabilitiesEok": 7676973,
+        "totalEquityEok": 621979,
+        "controllingEquityEok": 597347,
+        "depositsEok": 4687254,
+        "borrowingsAndBondsEok": 1563173
+      },
+      "incomeStatement": {
+        "netInterestEok": 93493,
+        "netFeeEok": 29735,
+        "nonInterestEok": 34328,
+        "totalOperatingRevEok": 127821,
+        "gnaEok": 48038,
+        "provisionEok": 14377,
+        "operatingIncomeEok": 65406,
+        "cirPct": 37.58,
+        "nonInterestSharePct": 26.86
       }
     }
   },
@@ -824,6 +1017,25 @@
         "asfEok": 2910604,
         "rsfEok": 2656541,
         "nsfrPct": 109.56
+      },
+      "balanceSheet": {
+        "totalAssetsEok": 6443588,
+        "totalLiabilitiesEok": 6000219,
+        "totalEquityEok": 443369,
+        "controllingEquityEok": 434658,
+        "depositsEok": 3813444,
+        "borrowingsAndBondsEok": 1127733
+      },
+      "incomeStatement": {
+        "netInterestEok": 22728,
+        "netFeeEok": 6468,
+        "nonInterestEok": 6563,
+        "totalOperatingRevEok": 29291,
+        "gnaEok": 11430,
+        "provisionEok": 2972,
+        "operatingIncomeEok": 14889,
+        "cirPct": 39.02,
+        "nonInterestSharePct": 22.41
       }
     },
     "2025-2Q": {
@@ -891,6 +1103,25 @@
         "asfEok": 2888508,
         "rsfEok": 2708025,
         "nsfrPct": 106.66
+      },
+      "balanceSheet": {
+        "totalAssetsEok": 6420430,
+        "totalLiabilitiesEok": 5979946,
+        "totalEquityEok": 440485,
+        "controllingEquityEok": 431947,
+        "depositsEok": 3799202,
+        "borrowingsAndBondsEok": 1139300
+      },
+      "incomeStatement": {
+        "netInterestEok": 44891,
+        "netFeeEok": 13345,
+        "nonInterestEok": 13942,
+        "totalOperatingRevEok": 58833,
+        "gnaEok": 22672,
+        "provisionEok": 6339,
+        "operatingIncomeEok": 29822,
+        "cirPct": 38.54,
+        "nonInterestSharePct": 23.7
       }
     },
     "2025-3Q": {
@@ -958,6 +1189,25 @@
         "asfEok": 2994716,
         "rsfEok": 2747012,
         "nsfrPct": 109.02
+      },
+      "balanceSheet": {
+        "totalAssetsEok": 6590777,
+        "totalLiabilitiesEok": 6140810,
+        "totalEquityEok": 449967,
+        "controllingEquityEok": 439361,
+        "depositsEok": 3941249,
+        "borrowingsAndBondsEok": 1191359
+      },
+      "incomeStatement": {
+        "netInterestEok": 67803,
+        "netFeeEok": 20230,
+        "nonInterestEok": 20165,
+        "totalOperatingRevEok": 87968,
+        "gnaEok": 34132,
+        "provisionEok": 9231,
+        "operatingIncomeEok": 44605,
+        "cirPct": 38.8,
+        "nonInterestSharePct": 22.92
       }
     },
     "2025-4Q": {
@@ -1025,6 +1275,25 @@
         "asfEok": 3096447,
         "rsfEok": 2860363,
         "nsfrPct": 108.25
+      },
+      "balanceSheet": {
+        "totalAssetsEok": 6745907,
+        "totalLiabilitiesEok": 6289451,
+        "totalEquityEok": 456456,
+        "controllingEquityEok": 445800,
+        "depositsEok": 4093853,
+        "borrowingsAndBondsEok": 1232691
+      },
+      "incomeStatement": {
+        "netInterestEok": 91634,
+        "netFeeEok": 27190,
+        "nonInterestEok": 21669,
+        "totalOperatingRevEok": 113303,
+        "gnaEok": 46876,
+        "provisionEok": 12918,
+        "operatingIncomeEok": 53509,
+        "cirPct": 41.37,
+        "nonInterestSharePct": 19.12
       }
     },
     "2026-1Q": {
@@ -1092,6 +1361,25 @@
         "asfEok": 3040736,
         "rsfEok": 2872122,
         "nsfrPct": 105.87
+      },
+      "balanceSheet": {
+        "totalAssetsEok": 6853676,
+        "totalLiabilitiesEok": 6389254,
+        "totalEquityEok": 464422,
+        "controllingEquityEok": 453607,
+        "depositsEok": 4016297,
+        "borrowingsAndBondsEok": 1231428
+      },
+      "incomeStatement": {
+        "netInterestEok": 25053,
+        "netFeeEok": 7712,
+        "nonInterestEok": 5768,
+        "totalOperatingRevEok": 30821,
+        "gnaEok": 11984,
+        "provisionEok": 2301,
+        "operatingIncomeEok": 16536,
+        "cirPct": 38.88,
+        "nonInterestSharePct": 18.71
       }
     },
     "2026-2Q": {
@@ -1159,6 +1447,25 @@
         "asfEok": 3092936,
         "rsfEok": 2922448,
         "nsfrPct": 105.83
+      },
+      "balanceSheet": {
+        "totalAssetsEok": 7134628,
+        "totalLiabilitiesEok": 6650156,
+        "totalEquityEok": 484472,
+        "controllingEquityEok": 468765,
+        "depositsEok": 4156321,
+        "borrowingsAndBondsEok": 1299106
+      },
+      "incomeStatement": {
+        "netInterestEok": 48083,
+        "netFeeEok": 16648,
+        "nonInterestEok": 15925,
+        "totalOperatingRevEok": 64008,
+        "gnaEok": 24890,
+        "provisionEok": 6638,
+        "operatingIncomeEok": 32480,
+        "cirPct": 38.89,
+        "nonInterestSharePct": 24.88
       }
     },
     "2026-3Q": {
@@ -1226,6 +1533,25 @@
         "asfEok": 3022529,
         "rsfEok": 2832423,
         "nsfrPct": 106.71
+      },
+      "balanceSheet": {
+        "totalAssetsEok": 7056409,
+        "totalLiabilitiesEok": 6577649,
+        "totalEquityEok": 478760,
+        "controllingEquityEok": 456950,
+        "depositsEok": 4024572,
+        "borrowingsAndBondsEok": 1355605
+      },
+      "incomeStatement": {
+        "netInterestEok": 74832,
+        "netFeeEok": 24394,
+        "nonInterestEok": 21210,
+        "totalOperatingRevEok": 96042,
+        "gnaEok": 37034,
+        "provisionEok": 10215,
+        "operatingIncomeEok": 48793,
+        "cirPct": 38.56,
+        "nonInterestSharePct": 22.08
       }
     }
   },
@@ -1299,6 +1625,24 @@
         "asfEok": 2842956,
         "rsfEok": 2527670,
         "nsfrPct": 112.47
+      },
+      "balanceSheet": {
+        "totalAssetsEok": 5341128,
+        "totalLiabilitiesEok": 4983973,
+        "totalEquityEok": 357155,
+        "controllingEquityEok": 341755,
+        "depositsEok": 3694778
+      },
+      "incomeStatement": {
+        "netInterestEok": 45138,
+        "netFeeEok": 10338,
+        "nonInterestEok": 8863,
+        "totalOperatingRevEok": 54001,
+        "gnaEok": 24791,
+        "provisionEok": 9433,
+        "operatingIncomeEok": 19777,
+        "cirPct": 45.91,
+        "nonInterestSharePct": 16.41
       }
     },
     "2025-3Q": {
@@ -1366,6 +1710,24 @@
         "asfEok": 2869640,
         "rsfEok": 2571222,
         "nsfrPct": 111.61
+      },
+      "balanceSheet": {
+        "totalAssetsEok": 5869564,
+        "totalLiabilitiesEok": 5498049,
+        "totalEquityEok": 371515,
+        "controllingEquityEok": 353556,
+        "depositsEok": 3700708
+      },
+      "incomeStatement": {
+        "netInterestEok": 67306,
+        "netFeeEok": 15974,
+        "nonInterestEok": 14433,
+        "totalOperatingRevEok": 81739,
+        "gnaEok": 36892,
+        "provisionEok": 15190,
+        "operatingIncomeEok": 29657,
+        "cirPct": 45.13,
+        "nonInterestSharePct": 17.66
       }
     },
     "2025-4Q": {
@@ -1433,6 +1795,24 @@
         "asfEok": 2928176,
         "rsfEok": 2652454,
         "nsfrPct": 110.39
+      },
+      "balanceSheet": {
+        "totalAssetsEok": 6014573,
+        "totalLiabilitiesEok": 5635980,
+        "totalEquityEok": 378592,
+        "controllingEquityEok": 360173,
+        "depositsEok": 3765808
+      },
+      "incomeStatement": {
+        "netInterestEok": 90308,
+        "netFeeEok": 21604,
+        "nonInterestEok": 19264,
+        "totalOperatingRevEok": 109572,
+        "gnaEok": 51796,
+        "provisionEok": 21028,
+        "operatingIncomeEok": 36748,
+        "cirPct": 47.27,
+        "nonInterestSharePct": 17.58
       }
     },
     "2026-1Q": {
@@ -1500,6 +1880,24 @@
         "asfEok": 2962562,
         "rsfEok": 2687119,
         "nsfrPct": 110.25
+      },
+      "balanceSheet": {
+        "totalAssetsEok": 6125853,
+        "totalLiabilitiesEok": 5726790,
+        "totalEquityEok": 399063,
+        "controllingEquityEok": 380080,
+        "depositsEok": 3724248
+      },
+      "incomeStatement": {
+        "netInterestEok": 23032,
+        "netFeeEok": 5768,
+        "nonInterestEok": 4546,
+        "totalOperatingRevEok": 27578,
+        "gnaEok": 14228,
+        "provisionEok": 5268,
+        "operatingIncomeEok": 8082,
+        "cirPct": 51.59,
+        "nonInterestSharePct": 16.48
       }
     },
     "2026-2Q": {
@@ -1567,6 +1965,24 @@
         "asfEok": 2982649,
         "rsfEok": 2692251,
         "nsfrPct": 110.79
+      },
+      "balanceSheet": {
+        "totalAssetsEok": 6351795,
+        "totalLiabilitiesEok": 5942993,
+        "totalEquityEok": 408801,
+        "controllingEquityEok": 388847,
+        "depositsEok": 3780889
+      },
+      "incomeStatement": {
+        "netInterestEok": 46597,
+        "netFeeEok": 12788,
+        "nonInterestEok": 10630,
+        "totalOperatingRevEok": 57227,
+        "gnaEok": 26329,
+        "provisionEok": 9660,
+        "operatingIncomeEok": 21238,
+        "cirPct": 46.01,
+        "nonInterestSharePct": 18.58
       }
     },
     "2026-3Q": {
@@ -1634,6 +2050,24 @@
         "asfEok": 2919757,
         "rsfEok": 2711562,
         "nsfrPct": 107.68
+      },
+      "balanceSheet": {
+        "totalAssetsEok": 6360141,
+        "totalLiabilitiesEok": 5953207,
+        "totalEquityEok": 406934,
+        "controllingEquityEok": 391778,
+        "depositsEok": 3767395
+      },
+      "incomeStatement": {
+        "netInterestEok": 70360,
+        "netFeeEok": 18980,
+        "nonInterestEok": 16444,
+        "totalOperatingRevEok": 86804,
+        "gnaEok": 38576,
+        "provisionEok": 12800,
+        "operatingIncomeEok": 35428,
+        "cirPct": 44.44,
+        "nonInterestSharePct": 18.94
       }
     }
   },
@@ -1691,6 +2125,25 @@
         "asfEok": 2667035,
         "rsfEok": 2413101,
         "nsfrPct": 110.52
+      },
+      "balanceSheet": {
+        "totalAssetsEok": 5758911,
+        "totalLiabilitiesEok": 5395548,
+        "totalEquityEok": 363363,
+        "controllingEquityEok": 309273,
+        "depositsEok": 3438903,
+        "borrowingsAndBondsEok": 835543
+      },
+      "incomeStatement": {
+        "netInterestEok": 20642,
+        "netFeeEok": 4758,
+        "nonInterestEok": 6721,
+        "totalOperatingRevEok": 27363,
+        "gnaEok": 12282,
+        "provisionEok": 2211,
+        "operatingIncomeEok": 12870,
+        "cirPct": 44.89,
+        "nonInterestSharePct": 24.56
       }
     },
     "2025-2Q": {
@@ -1758,6 +2211,25 @@
         "ciuEok": 218566,
         "securitizationEok": 4713,
         "threshold250Eok": 76431
+      },
+      "balanceSheet": {
+        "totalAssetsEok": 5919786,
+        "totalLiabilitiesEok": 5539699,
+        "totalEquityEok": 380087,
+        "controllingEquityEok": 320643,
+        "depositsEok": 3547624,
+        "borrowingsAndBondsEok": 841645
+      },
+      "incomeStatement": {
+        "netInterestEok": 40977,
+        "netFeeEok": 9822,
+        "nonInterestEok": 15224,
+        "totalOperatingRevEok": 56201,
+        "gnaEok": 24797,
+        "provisionEok": 3312,
+        "operatingIncomeEok": 28092,
+        "cirPct": 44.12,
+        "nonInterestSharePct": 27.09
       }
     },
     "2025-3Q": {
@@ -1825,6 +2297,25 @@
         "ciuEok": 214684,
         "securitizationEok": 4043,
         "threshold250Eok": 80102
+      },
+      "balanceSheet": {
+        "totalAssetsEok": 6128192,
+        "totalLiabilitiesEok": 5737174,
+        "totalEquityEok": 391018,
+        "controllingEquityEok": 326809,
+        "depositsEok": 3681950,
+        "borrowingsAndBondsEok": 886162
+      },
+      "incomeStatement": {
+        "netInterestEok": 61863,
+        "netFeeEok": 15071,
+        "nonInterestEok": 21933,
+        "totalOperatingRevEok": 83796,
+        "gnaEok": 39115,
+        "provisionEok": 4931,
+        "operatingIncomeEok": 39750,
+        "cirPct": 46.68,
+        "nonInterestSharePct": 26.17
       }
     },
     "2025-4Q": {
@@ -1890,6 +2381,24 @@
         "asfEok": 2662270,
         "rsfEok": 2499328,
         "nsfrPct": 106.52
+      },
+      "balanceSheet": {
+        "totalAssetsEok": 6027534,
+        "totalLiabilitiesEok": 5628478,
+        "totalEquityEok": 399056,
+        "depositsEok": 3535723,
+        "borrowingsAndBondsEok": 998565
+      },
+      "incomeStatement": {
+        "netInterestEok": 84112,
+        "netFeeEok": 20727,
+        "nonInterestEok": 26377,
+        "totalOperatingRevEok": 110489,
+        "gnaEok": 54957,
+        "provisionEok": 6572,
+        "operatingIncomeEok": 48960,
+        "cirPct": 49.74,
+        "nonInterestSharePct": 23.87
       }
     },
     "2026-1Q": {
@@ -1957,6 +2466,25 @@
         "ciuEok": 248245,
         "securitizationEok": 3743,
         "threshold250Eok": 78040
+      },
+      "balanceSheet": {
+        "totalAssetsEok": 6320961,
+        "totalLiabilitiesEok": 5915869,
+        "totalEquityEok": 405092,
+        "controllingEquityEok": 334733,
+        "depositsEok": 3590890,
+        "borrowingsAndBondsEok": 1025398
+      },
+      "incomeStatement": {
+        "netInterestEok": 22143,
+        "netFeeEok": 7637,
+        "nonInterestEok": 10006,
+        "totalOperatingRevEok": 32149,
+        "gnaEok": 14484,
+        "provisionEok": 1554,
+        "operatingIncomeEok": 16111,
+        "cirPct": 45.05,
+        "nonInterestSharePct": 31.12
       }
     },
     "2026-2Q": {
@@ -2024,6 +2552,25 @@
         "ciuEok": 234412,
         "securitizationEok": 3369,
         "threshold250Eok": 83256
+      },
+      "balanceSheet": {
+        "totalAssetsEok": 6660348,
+        "totalLiabilitiesEok": 6226160,
+        "totalEquityEok": 434188,
+        "controllingEquityEok": 360841,
+        "depositsEok": 3758916,
+        "borrowingsAndBondsEok": 1119909
+      },
+      "incomeStatement": {
+        "netInterestEok": 44422,
+        "netFeeEok": 16814,
+        "nonInterestEok": 21311,
+        "totalOperatingRevEok": 65733,
+        "gnaEok": 29629,
+        "provisionEok": 4088,
+        "operatingIncomeEok": 32016,
+        "cirPct": 45.07,
+        "nonInterestSharePct": 32.42
       }
     },
     "2026-3Q": {
@@ -2091,6 +2638,25 @@
         "ciuEok": 247307,
         "securitizationEok": 998,
         "threshold250Eok": 84339
+      },
+      "balanceSheet": {
+        "totalAssetsEok": 6551864,
+        "totalLiabilitiesEok": 6120598,
+        "totalEquityEok": 431266,
+        "controllingEquityEok": 357366,
+        "depositsEok": 3753804,
+        "borrowingsAndBondsEok": 1104121
+      },
+      "incomeStatement": {
+        "netInterestEok": 66497,
+        "netFeeEok": 23496,
+        "nonInterestEok": 29172,
+        "totalOperatingRevEok": 95669,
+        "gnaEok": 45519,
+        "provisionEok": 4036,
+        "operatingIncomeEok": 46114,
+        "cirPct": 47.58,
+        "nonInterestSharePct": 30.49
       }
     }
   }

@@ -52,6 +52,24 @@ for (const id of requiredHoldings) {
         process.exit(1);
       }
     }
+    if (rec.balanceSheet) {
+      const bs = rec.balanceSheet;
+      if (Math.abs((bs.totalLiabilitiesEok + bs.totalEquityEok) - bs.totalAssetsEok) > 5) {
+        console.error(`Balance sheet identity mismatch for ${id} ${q}: L+E != A`);
+        process.exit(1);
+      }
+    }
+    if (rec.incomeStatement) {
+      const inc = rec.incomeStatement;
+      if (Math.abs((inc.operatingIncomeEok + inc.gnaEok + inc.provisionEok) - inc.totalOperatingRevEok) > 2) {
+        console.error(`Income statement identity mismatch for ${id} ${q}`);
+        process.exit(1);
+      }
+      if (inc.cirPct < 20 || inc.cirPct > 70) {
+        console.error(`CIR out of expected range for ${id} ${q}: ${inc.cirPct}%`);
+        process.exit(1);
+      }
+    }
     if (rec.ov1 && rec.creditRwaEok) {
       const ov1Sum =
         (rec.ov1.creditPureEok || 0) +

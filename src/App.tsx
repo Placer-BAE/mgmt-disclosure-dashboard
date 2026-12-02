@@ -5,6 +5,7 @@ import { CapitalDetailView } from './components/CapitalDetailView';
 import { Cet1DetailModal } from './components/Cet1DetailModal';
 import { HorizontalBarList } from './components/HorizontalBarList';
 import { MetricsGlossary } from './components/MetricsGlossary';
+import { OverviewDetailView } from './components/OverviewDetailView';
 import { PeerComparisonTable } from './components/PeerComparisonTable';
 import { SparklineCard } from './components/SparklineCard';
 import { TrendAreaChart } from './components/TrendAreaChart';
@@ -16,6 +17,7 @@ import type {
   DashboardTab,
   HoldingId,
   HoldingRawData,
+  OverviewDetailSection,
   QuarterId,
 } from './types/holding';
 import {
@@ -41,6 +43,7 @@ export function App() {
   const [selectedQuarter, setSelectedQuarter] = useState<QuarterId>('2026-2Q');
   const [selectedId, setSelectedId] = useState<HoldingId>('KB');
   const [activeTab, setActiveTab] = useState<DashboardTab>('overview');
+  const [overviewDetail, setOverviewDetail] = useState<OverviewDetailSection | null>(null);
   const [capitalDetail, setCapitalDetail] = useState<CapitalDetailSection | null>(null);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [cet1DetailIdx, setCet1DetailIdx] = useState<number | null>(null);
@@ -91,6 +94,7 @@ export function App() {
 
   const handleSelectTab = (tab: DashboardTab) => {
     setActiveTab(tab);
+    setOverviewDetail(null);
     setCapitalDetail(null);
     setCet1DetailIdx(null);
   };
@@ -237,63 +241,126 @@ export function App() {
 
         {/* Tab Content (중복 0%) */}
         <main key={`${raw.id}-${selectedQuarter}-${activeTab}`} className="space-y-10">
-          {activeTab === 'overview' && (
-            <>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:divide-x md:divide-[#E0E3EB] py-3 border-y border-[#E0E3EB]">
-                <MetricItem
-                  label="지배주주 연결순이익"
-                  value={qoq.netIncomeCumEok !== null ? formatEok(qoq.netIncomeCumEok) : '미제공'}
-                  sub={
-                    selectedQuarter.endsWith('-1Q')
-                      ? qoq.current?.netIncomeTotalCumEok
-                        ? `연결 총순익 ${formatEok(qoq.current.netIncomeTotalCumEok)}`
-                        : '1분기 연결 기준'
-                      : qoq.netIncomeQuarterEok !== null
-                        ? `당분기 연결 순증 +${formatEok(qoq.netIncomeQuarterEok)}`
-                        : '공시 기준 누적'
-                  }
-                  positive={qoq.netIncomeCumEok !== null ? qoq.netIncomeCumEok >= 0 : undefined}
-                />
-                <MetricItem
-                  label="연결 총자산"
-                  value={qoq.totalAssetsEok !== null ? formatEok(qoq.totalAssetsEok) : '미제공'}
-                  sub={
-                    qoq.totalAssetsEok !== null && qoq.previous?.totalAssetsEok
-                      ? `전분기 대비 ${qoq.totalAssetsEok - qoq.previous.totalAssetsEok >= 0 ? '+' : ''}${formatEok(qoq.totalAssetsEok - qoq.previous.totalAssetsEok)}`
-                      : '연결재무상태표 기준'
-                  }
-                />
-                <MetricItem
-                  label="ROE (연환산)"
-                  value={qoq.roePct !== null ? `${qoq.roePct.toFixed(2)}%` : '미제공'}
-                  sub={
-                    qoq.roeDiffQoQPp !== null
-                      ? `전분기 대비 ${qoq.roeDiffQoQPp > 0 ? '+' : ''}${qoq.roeDiffQoQPp.toFixed(2)}%p`
-                      : '연환산 기준'
-                  }
-                  positive={qoq.roeDiffQoQPp !== null ? qoq.roeDiffQoQPp >= 0 : undefined}
-                />
-                <MetricItem
-                  label="비은행 이익 기여도"
-                  value={`${metrics.nonBankProfitRatioPct.toFixed(1)}%`}
-                  sub="2026년 상반기 흑자 자회사 기준"
-                />
-              </div>
-
-              <HorizontalBarList
-                title={`${raw.name} 자회사별 당기순이익`}
-                subtitle="2026년 상반기(6월 말) 별도 기준 · 은행·카드·증권·생보·손보·캐피탈 순"
-                badgeText={`지배순익 ${formatEok(raw.netIncomeAttrEok)}`}
-                items={metrics.subsidiaryShares.map((sub) => ({
-                  name: sub.name,
-                  detail: sub.note,
-                  valueLabel: formatEok(sub.profitEok),
-                  sharePct: sub.sharePct,
-                  color: sub.color,
-                }))}
+          {activeTab === 'overview' &&
+            (overviewDetail !== null ? (
+              <OverviewDetailView
+                key={`${selectedQuarter}-${overviewDetail}`}
+                section={overviewDetail}
+                onChangeSection={setOverviewDetail}
+                onBack={() => setOverviewDetail(null)}
+                rows={filteredList}
+                selectedId={raw.id}
+                selectedQuarter={selectedQuarter}
+                onSelectHolding={handleSelectHolding}
               />
-            </>
-          )}
+            ) : (
+              <>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:divide-x md:divide-[#E0E3EB] py-3 border-y border-[#E0E3EB]">
+                  <MetricItem
+                    label="지배주주 연결순이익"
+                    value={qoq.netIncomeCumEok !== null ? formatEok(qoq.netIncomeCumEok) : '미제공'}
+                    sub={
+                      selectedQuarter.endsWith('-1Q')
+                        ? qoq.current?.netIncomeTotalCumEok
+                          ? `연결 총순익 ${formatEok(qoq.current.netIncomeTotalCumEok)}`
+                          : '1분기 연결 기준'
+                        : qoq.netIncomeQuarterEok !== null
+                          ? `당분기 연결 순증 +${formatEok(qoq.netIncomeQuarterEok)}`
+                          : '공시 기준 누적'
+                    }
+                    positive={qoq.netIncomeCumEok !== null ? qoq.netIncomeCumEok >= 0 : undefined}
+                  />
+                  <MetricItem
+                    label="연결 총자산"
+                    value={qoq.totalAssetsEok !== null ? formatEok(qoq.totalAssetsEok) : '미제공'}
+                    sub={
+                      qoq.totalAssetsEok !== null && qoq.previous?.totalAssetsEok
+                        ? `전분기 대비 ${qoq.totalAssetsEok - qoq.previous.totalAssetsEok >= 0 ? '+' : ''}${formatEok(qoq.totalAssetsEok - qoq.previous.totalAssetsEok)}`
+                        : '연결재무상태표 기준'
+                    }
+                  />
+                  <MetricItem
+                    label="ROE (연환산)"
+                    value={qoq.roePct !== null ? `${qoq.roePct.toFixed(2)}%` : '미제공'}
+                    sub={
+                      qoq.roeDiffQoQPp !== null
+                        ? `전분기 대비 ${qoq.roeDiffQoQPp > 0 ? '+' : ''}${qoq.roeDiffQoQPp.toFixed(2)}%p`
+                        : '연환산 기준'
+                    }
+                    positive={qoq.roeDiffQoQPp !== null ? qoq.roeDiffQoQPp >= 0 : undefined}
+                  />
+                  <MetricItem
+                    label="비은행 이익 기여도"
+                    value={`${metrics.nonBankProfitRatioPct.toFixed(1)}%`}
+                    sub="2026년 상반기 흑자 자회사 기준"
+                  />
+                </div>
+
+                {/* 경영개요 상세 비교 장표 드릴다운 진입 카드 3종 */}
+                <section className="space-y-3">
+                  <div className="flex items-baseline justify-between">
+                    <h3 className="text-sm font-bold text-[#131722]">세부 공시 장표 비교</h3>
+                    <span className="text-xs text-[#787B86]">항목을 선택하면 5대 지주 상세 비교표로 이동합니다</span>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setOverviewDetail('income')}
+                      className="group text-left rounded-lg border border-[#E0E3EB] bg-white hover:bg-[#F8F9FD] hover:border-[#131722] px-4 py-3.5 transition-colors cursor-pointer"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-[13px] font-bold text-[#131722]">연결 손익 · 수익성 (IS · CIR)</span>
+                        <ChevronRight className="h-4 w-4 text-[#787B86] group-hover:text-[#131722]" />
+                      </div>
+                      <p className="text-xs text-[#6A6D78] mt-1">
+                        순이자 · 순수수료 · 비이자이익 · 일반관리비 · CIR 5대 지주 비교
+                      </p>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setOverviewDetail('balance')}
+                      className="group text-left rounded-lg border border-[#E0E3EB] bg-white hover:bg-[#F8F9FD] hover:border-[#131722] px-4 py-3.5 transition-colors cursor-pointer"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-[13px] font-bold text-[#131722]">연결 재무상태표 (BS · 자본구조)</span>
+                        <ChevronRight className="h-4 w-4 text-[#787B86] group-hover:text-[#131722]" />
+                      </div>
+                      <p className="text-xs text-[#6A6D78] mt-1">
+                        총자산 · 총부채 · 자본총계 · 예수부채 · 자기자본비율 비교
+                      </p>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setOverviewDetail('subsidiaries')}
+                      className="group text-left rounded-lg border border-[#E0E3EB] bg-white hover:bg-[#F8F9FD] hover:border-[#131722] px-4 py-3.5 transition-colors cursor-pointer"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-[13px] font-bold text-[#131722]">업권별 자회사 순이익 비교</span>
+                        <ChevronRight className="h-4 w-4 text-[#787B86] group-hover:text-[#131722]" />
+                      </div>
+                      <p className="text-xs text-[#6A6D78] mt-1">
+                        은행 · 카드 · 증권 · 생보 · 손보 · 캐피탈 5대 지주 순익 비교
+                      </p>
+                    </button>
+                  </div>
+                </section>
+
+                <HorizontalBarList
+                  title={`${raw.name} 자회사별 당기순이익`}
+                  subtitle="2026년 상반기(6월 말) 별도 기준 · 은행·카드·증권·생보·손보·캐피탈 순"
+                  badgeText={`지배순익 ${formatEok(raw.netIncomeAttrEok)}`}
+                  items={metrics.subsidiaryShares.map((sub) => ({
+                    name: sub.name,
+                    detail: sub.note,
+                    valueLabel: formatEok(sub.profitEok),
+                    sharePct: sub.sharePct,
+                    color: sub.color,
+                  }))}
+                />
+              </>
+            ))}
 
           {activeTab === 'capital' &&
             (capitalDetail !== null ? (
