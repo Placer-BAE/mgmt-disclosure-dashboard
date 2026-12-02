@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Calendar, Search } from 'lucide-react';
+import { Calendar, ChevronRight, Search } from 'lucide-react';
 import { AssetQualityTable } from './components/AssetQualityTable';
+import { CapitalDetailView } from './components/CapitalDetailView';
 import { Cet1DetailModal } from './components/Cet1DetailModal';
 import { HorizontalBarList } from './components/HorizontalBarList';
 import { MetricsGlossary } from './components/MetricsGlossary';
@@ -10,7 +11,13 @@ import { TrendAreaChart } from './components/TrendAreaChart';
 import { WaterfallChart } from './components/WaterfallChart';
 import { HOLDINGS_RAW } from './data/holdingsRaw';
 import { fetchHoldingDisclosures } from './services/disclosureApi';
-import type { DashboardTab, HoldingId, HoldingRawData, QuarterId } from './types/holding';
+import type {
+  CapitalDetailSection,
+  DashboardTab,
+  HoldingId,
+  HoldingRawData,
+  QuarterId,
+} from './types/holding';
 import {
   computeHoldingMetrics,
   computeQuarterComparison,
@@ -34,6 +41,7 @@ export function App() {
   const [selectedQuarter, setSelectedQuarter] = useState<QuarterId>('2026-2Q');
   const [selectedId, setSelectedId] = useState<HoldingId>('KB');
   const [activeTab, setActiveTab] = useState<DashboardTab>('overview');
+  const [capitalDetail, setCapitalDetail] = useState<CapitalDetailSection | null>(null);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [cet1DetailIdx, setCet1DetailIdx] = useState<number | null>(null);
 
@@ -83,6 +91,7 @@ export function App() {
 
   const handleSelectTab = (tab: DashboardTab) => {
     setActiveTab(tab);
+    setCapitalDetail(null);
     setCet1DetailIdx(null);
   };
 
@@ -286,50 +295,113 @@ export function App() {
             </>
           )}
 
-          {activeTab === 'capital' && (
-            <>
-              <TrendAreaChart
-                raw={raw}
+          {activeTab === 'capital' &&
+            (capitalDetail !== null ? (
+              <CapitalDetailView
+                key={`${selectedQuarter}-${capitalDetail}`}
+                section={capitalDetail}
+                onChangeSection={setCapitalDetail}
+                onBack={() => setCapitalDetail(null)}
+                rows={filteredList}
+                selectedId={raw.id}
                 selectedQuarter={selectedQuarter}
-                onSelectQuarter={handleSelectQuarter}
+                onSelectHolding={handleSelectHolding}
               />
+            ) : (
+              <>
+                <TrendAreaChart
+                  raw={raw}
+                  selectedQuarter={selectedQuarter}
+                  onSelectQuarter={handleSelectQuarter}
+                />
 
-              <div className="grid grid-cols-2 md:grid-cols-5 gap-y-6 md:divide-x md:divide-[#E0E3EB] py-3 border-b border-[#E0E3EB]">
-                <MetricItem
-                  label={`보통주자본 (${selectedQuarter})`}
-                  value={qoq.current?.cet1CapitalEok ? formatEok(qoq.current.cet1CapitalEok) : '미제공'}
-                  sub={qoq.cet1Pct !== null ? `CET1 비율 ${qoq.cet1Pct.toFixed(2)}%` : '-'}
-                  positive
-                />
-                <MetricItem
-                  label="기본자본 (Tier 1)"
-                  value={qoq.current?.tier1CapitalEok ? formatEok(qoq.current.tier1CapitalEok) : '미제공'}
-                  sub={qoq.tier1Pct !== null ? `기본자본비율 ${qoq.tier1Pct.toFixed(2)}%` : '-'}
-                />
-                <MetricItem
-                  label="총자본 (BIS)"
-                  value={qoq.current?.bisCapitalEok ? formatEok(qoq.current.bisCapitalEok) : '미제공'}
-                  sub={qoq.bisPct !== null ? `총자본비율 ${qoq.bisPct.toFixed(2)}%` : '-'}
-                />
-                <MetricItem
-                  label="바젤Ⅲ 레버리지비율"
-                  value={
-                    qoq.current?.leverageRatioPct !== undefined && qoq.current?.leverageRatioPct !== null
-                      ? `${qoq.current.leverageRatioPct.toFixed(2)}%`
-                      : '미제공'
-                  }
-                  sub="기본자본 ÷ 총익스포저"
-                />
-                <MetricItem
-                  label="RWA 밀도"
-                  value={qoq.rwaDensityPct !== null ? `${qoq.rwaDensityPct.toFixed(2)}%` : '미제공'}
-                  sub={
-                    qoq.rwaDensityDiffQoQPp !== null
-                      ? `총RWA ÷ 연결총자산 (QoQ ${qoq.rwaDensityDiffQoQPp > 0 ? '+' : ''}${qoq.rwaDensityDiffQoQPp.toFixed(2)}%p)`
-                      : '총RWA ÷ 연결총자산'
-                  }
-                />
-              </div>
+                <div className="grid grid-cols-2 md:grid-cols-5 gap-y-6 md:divide-x md:divide-[#E0E3EB] py-3 border-b border-[#E0E3EB]">
+                  <MetricItem
+                    label={`보통주자본 (${selectedQuarter})`}
+                    value={qoq.current?.cet1CapitalEok ? formatEok(qoq.current.cet1CapitalEok) : '미제공'}
+                    sub={qoq.cet1Pct !== null ? `CET1 비율 ${qoq.cet1Pct.toFixed(2)}%` : '-'}
+                    positive
+                  />
+                  <MetricItem
+                    label="기본자본 (Tier 1)"
+                    value={qoq.current?.tier1CapitalEok ? formatEok(qoq.current.tier1CapitalEok) : '미제공'}
+                    sub={qoq.tier1Pct !== null ? `기본자본비율 ${qoq.tier1Pct.toFixed(2)}%` : '-'}
+                  />
+                  <MetricItem
+                    label="총자본 (BIS)"
+                    value={qoq.current?.bisCapitalEok ? formatEok(qoq.current.bisCapitalEok) : '미제공'}
+                    sub={qoq.bisPct !== null ? `총자본비율 ${qoq.bisPct.toFixed(2)}%` : '-'}
+                  />
+                  <MetricItem
+                    label="바젤Ⅲ 레버리지비율"
+                    value={
+                      qoq.current?.leverageRatioPct !== undefined && qoq.current?.leverageRatioPct !== null
+                        ? `${qoq.current.leverageRatioPct.toFixed(2)}%`
+                        : '미제공'
+                    }
+                    sub="기본자본 ÷ 총익스포저"
+                  />
+                  <MetricItem
+                    label="RWA 밀도"
+                    value={qoq.rwaDensityPct !== null ? `${qoq.rwaDensityPct.toFixed(2)}%` : '미제공'}
+                    sub={
+                      qoq.rwaDensityDiffQoQPp !== null
+                        ? `총RWA ÷ 연결총자산 (QoQ ${qoq.rwaDensityDiffQoQPp > 0 ? '+' : ''}${qoq.rwaDensityDiffQoQPp.toFixed(2)}%p)`
+                        : '총RWA ÷ 연결총자산'
+                    }
+                  />
+                </div>
+
+                {/* 상세 비교 장표 드릴다운 진입 카드 3종 */}
+                <section className="space-y-3">
+                  <div className="flex items-baseline justify-between">
+                    <h3 className="text-sm font-bold text-[#131722]">세부 공시 장표 비교</h3>
+                    <span className="text-xs text-[#787B86]">항목을 선택하면 5대 지주 상세 비교표로 이동합니다</span>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setCapitalDetail('tiers')}
+                      className="group text-left rounded-lg border border-[#E0E3EB] bg-white hover:bg-[#F8F9FD] hover:border-[#131722] px-4 py-3.5 transition-colors cursor-pointer"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-[13px] font-bold text-[#131722]">바젤Ⅲ 자본 계층 구성 (CC1)</span>
+                        <ChevronRight className="h-4 w-4 text-[#787B86] group-hover:text-[#131722]" />
+                      </div>
+                      <p className="text-xs text-[#6A6D78] mt-1">
+                        CET1 · 기타기본자본(AT1) · 보완자본(Tier2) 5대 지주 비교
+                      </p>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setCapitalDetail('ov1')}
+                      className="group text-left rounded-lg border border-[#E0E3EB] bg-white hover:bg-[#F8F9FD] hover:border-[#131722] px-4 py-3.5 transition-colors cursor-pointer"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-[13px] font-bold text-[#131722]">RWA 세부 산출 내역 (OV1)</span>
+                        <ChevronRight className="h-4 w-4 text-[#787B86] group-hover:text-[#131722]" />
+                      </div>
+                      <p className="text-xs text-[#6A6D78] mt-1">
+                        순수신용 · CCR · CVA · 주식 · 집합투자 · 250% · 시장 · 운영
+                      </p>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setCapitalDetail('liquidity')}
+                      className="group text-left rounded-lg border border-[#E0E3EB] bg-white hover:bg-[#F8F9FD] hover:border-[#131722] px-4 py-3.5 transition-colors cursor-pointer"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-[13px] font-bold text-[#131722]">유동성 지표 비교 (LCR · NSFR)</span>
+                        <ChevronRight className="h-4 w-4 text-[#787B86] group-hover:text-[#131722]" />
+                      </div>
+                      <p className="text-xs text-[#6A6D78] mt-1">
+                        고유동성자산(HQLA) · LCR · 안정자금가용(ASF) · NSFR 비교
+                      </p>
+                    </button>
+                  </div>
+                </section>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
                 <WaterfallChart
@@ -444,8 +516,8 @@ export function App() {
                   </section>
                 )}
               </div>
-            </>
-          )}
+              </>
+            ))}
 
           {activeTab === 'assetQuality' && (
             <>

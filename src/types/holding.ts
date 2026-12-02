@@ -11,6 +11,8 @@ export type QuarterId =
 
 export type DashboardTab = 'overview' | 'capital' | 'assetQuality' | 'comparison';
 
+export type CapitalDetailSection = 'tiers' | 'ov1' | 'liquidity';
+
 export interface QuarterlySnapshot {
   group: HoldingId;
   quarter: QuarterId;
@@ -49,6 +51,26 @@ export interface QuarterlySnapshot {
       amountEok: number;
       color: string;
     }>;
+  };
+  liquidity?: {
+    hqlaEok?: number;
+    netOutflowEok?: number;
+    lcrPct?: number;
+    asfEok?: number;
+    rsfEok?: number;
+    nsfrPct?: number;
+  };
+  ov1?: {
+    creditPureEok: number;
+    saCreditEok: number;
+    firbEok: number;
+    airbEok: number;
+    ccrEok: number;
+    cvaEok: number;
+    equityEok: number;
+    ciuEok: number;
+    securitizationEok: number;
+    threshold250Eok: number;
   };
 }
 
