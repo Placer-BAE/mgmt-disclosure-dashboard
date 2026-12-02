@@ -416,18 +416,18 @@
       "netIncomeAttrCumEok": 56435,
       "netIncomeTotalCumEok": 56916,
       "netIncomeQuarterEok": 17589,
-      "cet1CapitalEok": 506190,
-      "tier1CapitalEok": 557880,
-      "bisCapitalEok": 587610,
-      "totalRwaEok": 3689770,
+      "cet1CapitalEok": 506020,
+      "tier1CapitalEok": 557687,
+      "bisCapitalEok": 587348,
+      "totalRwaEok": 3688094,
       "cet1Pct": 13.72,
       "tier1Pct": 15.12,
       "bisPct": 15.93,
       "totalAssetsEok": 8514404,
-      "totalLoansEok": 5234740,
-      "nplAmountEok": 51200,
+      "totalLoansEok": 5234742,
+      "nplAmountEok": 51201,
       "nplPct": 0.98,
-      "nplCoveragePct": 191.39,
+      "nplCoveragePct": 112.92,
       "roePct": 12.58,
       "roaPct": 0.91,
       "incomeStatement": {
@@ -442,7 +442,70 @@
         "nonInterestSharePct": 32.28
       },
       "sources": {
-        "incomeStatement": "DART 보고서 P.2 · 연결포괄손익계산서"
+        "km1": "PDF P.131~132 · 주요 건전성 지표(KM1)",
+        "ov1": "PDF P.117 · 위험가중자산 개황(OV1)",
+        "balanceSheet": "PDF P.150~151 · 분기연결재무상태표",
+        "incomeStatement": "PDF P.152 / DART 보고서 · 연결포괄손익계산서",
+        "assetQuality": "PDF P.129~130(자산건전성 지표), P.93(무수익·고정이하여신)"
+      },
+      "leverageRatioPct": 6.31,
+      "marketRwaEok": 187466,
+      "operationalRwaEok": 412680,
+      "creditRwaEok": 3087948,
+      "rwaStructure": {
+        "label": "주력 은행자회사 vs 비은행·연결조정",
+        "items": [
+          {
+            "name": "KB국민은행",
+            "amountEok": 2442452,
+            "color": "#2962FF"
+          },
+          {
+            "name": "비은행 자회사 및 연결조정",
+            "amountEok": 1245642,
+            "color": "#6A6D78"
+          }
+        ]
+      },
+      "creditBorrowers": {
+        "corpEok": 1095860,
+        "retailEok": 830274,
+        "specialEok": 44737,
+        "otherEok": 1117077,
+        "totalCreditEok": 3087948
+      },
+      "liquidity": {
+        "hqlaEok": 863955,
+        "netOutflowEok": 820871,
+        "lcrPct": 105.38,
+        "asfEok": 3863376,
+        "rsfEok": 3334441,
+        "nsfrPct": 115.86
+      },
+      "ov1": {
+        "creditPureEok": 2413975,
+        "saCreditEok": 1137116,
+        "firbEok": 614938,
+        "airbEok": 661921,
+        "ccrEok": 67853,
+        "cvaEok": 34061,
+        "equityEok": 103008,
+        "ciuEok": 328401,
+        "securitizationEok": 5783,
+        "threshold250Eok": 134866
+      },
+      "balanceSheet": {
+        "totalAssetsEok": 8514404,
+        "totalLiabilitiesEok": 7889431,
+        "totalEquityEok": 624973,
+        "controllingEquityEok": 607175,
+        "depositsEok": 4955261,
+        "borrowingsAndBondsEok": 1523159
+      },
+      "assetQualityDetail": {
+        "nonAccrualEok": 43641,
+        "nonAccrualPct": 0.83,
+        "bankNplPct": 0.3
       }
     }
   },
