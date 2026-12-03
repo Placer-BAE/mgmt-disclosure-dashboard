@@ -233,25 +233,43 @@ export function OverviewDetailView({
             </p>
 
             {/* 접이식 보조표: 순비이자이익 세부 구성 (초기 상태 접힘) */}
-            <div className="mt-4 rounded-lg border border-[#E0E3EB] bg-[#F8F9FD]/50 overflow-hidden">
-              <button
-                type="button"
-                onClick={() => setNonInterestOpen((prev) => !prev)}
-                aria-expanded={nonInterestOpen}
-                className="w-full flex items-center justify-between px-4 py-2.5 text-xs font-semibold text-[#131722] hover:bg-[#F0F3FA]/70 transition-colors cursor-pointer"
-              >
-                <span>
-                  {nonInterestOpen ? '순비이자이익 세부 구성 접기' : '순비이자이익 세부 구성 보기'}
-                </span>
-                {nonInterestOpen ? (
-                  <ChevronUp className="h-4 w-4 text-[#6A6D78]" />
-                ) : (
-                  <ChevronDown className="h-4 w-4 text-[#6A6D78]" />
-                )}
-              </button>
+            <div className="mt-4 rounded-lg border border-[#E0E3EB] bg-[#F8F9FD]/50">
+              <div className="flex items-center justify-between px-4 py-2 hover:bg-[#F0F3FA]/70 transition-colors rounded-lg">
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setNonInterestOpen((prev) => !prev)}
+                    aria-expanded={nonInterestOpen}
+                    className="text-xs font-semibold text-[#131722] py-0.5 cursor-pointer"
+                  >
+                    {nonInterestOpen ? '순비이자이익 세부 구성 접기' : '순비이자이익 세부 구성 보기'}
+                  </button>
+                  <InfoPopover
+                    title="순비이자이익 세부 구성 산식 안내"
+                    items={[
+                      '순수수료이익 = 수수료수익 − 수수료비용',
+                      '보험손익 = 보험수익 − 보험비용 (KB 3Q DART: 보험서비스결과 + 기타보험금융손익). IFRS17 기준 변액·저축성보험 운용이익은 유가증권·파생손익으로, 대응 부채 증가분(보험금융비용)은 보험비용으로 계상되어 서로 상쇄될 수 있습니다.',
+                      '유가증권·외환·파생손익 = 유가증권·기타금융자산 평가/처분손익 + 배당금수익 + 외환거래손익 + 파생상품손익 (KB 3Q DART: FVPL 금융상품 순손익)',
+                      '기타영업손익 = 충당금환입 + 기타영업수익 − 제충당금전입 − 기타영업비용(예금보험료·신보/기보 출연금 등 법정 비용 포함). 신용손실충당금전입액은 메인 표의 충당금전입 열로 별도 분리됩니다.',
+                    ]}
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setNonInterestOpen((prev) => !prev)}
+                  aria-label={nonInterestOpen ? '순비이자이익 세부 구성 접기' : '순비이자이익 세부 구성 보기'}
+                  className="p-0.5 text-[#6A6D78] hover:text-[#131722] cursor-pointer"
+                >
+                  {nonInterestOpen ? (
+                    <ChevronUp className="h-4 w-4" />
+                  ) : (
+                    <ChevronDown className="h-4 w-4" />
+                  )}
+                </button>
+              </div>
 
               {nonInterestOpen && (
-                <div className="border-t border-[#E0E3EB] bg-white px-4 py-3 space-y-2.5">
+                <div className="border-t border-[#E0E3EB] bg-white px-4 py-3 space-y-2.5 rounded-b-lg">
                   {hasAnyNonInterestBreakdown ? (
                     <>
                       <div className="overflow-x-auto">
