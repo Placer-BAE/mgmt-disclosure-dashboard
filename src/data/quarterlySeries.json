@@ -194,7 +194,8 @@
         "specialEok": 38156,
         "otherEok": 1000947,
         "totalCreditEok": 2960544
-      }
+      },
+      "totalExposureEok": 8029007
     },
     "2025-2Q": {
       "group": "KB",
@@ -390,7 +391,8 @@
         "specialEok": 38359,
         "otherEok": 1034370,
         "totalCreditEok": 2972669
-      }
+      },
+      "totalExposureEok": 8138499
     },
     "2025-3Q": {
       "group": "KB",
@@ -586,7 +588,8 @@
         "specialEok": 42828,
         "otherEok": 1031542,
         "totalCreditEok": 3002638
-      }
+      },
+      "totalExposureEok": 8248128
     },
     "2025-4Q": {
       "group": "KB",
@@ -782,7 +785,8 @@
         "specialEok": 41449,
         "otherEok": 1044591,
         "totalCreditEok": 2986409
-      }
+      },
+      "totalExposureEok": 8283460
     },
     "2026-1Q": {
       "group": "KB",
@@ -978,7 +982,8 @@
           "note": "부동산신탁",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "totalExposureEok": 8620941
     },
     "2026-2Q": {
       "group": "KB",
@@ -1174,7 +1179,8 @@
           "note": "부동산신탁",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "totalExposureEok": 9057162
     },
     "2026-3Q": {
       "group": "KB",
@@ -1370,7 +1376,8 @@
           "note": "부동산신탁 · DART 종속기업 요약",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "totalExposureEok": 8838146
     }
   },
   "SHINHAN": {
@@ -1579,7 +1586,8 @@
         "specialEok": 267428,
         "otherEok": 887874,
         "totalCreditEok": 2896836
-      }
+      },
+      "totalExposureEok": 7920654
     },
     "2025-2Q": {
       "group": "SHINHAN",
@@ -1786,7 +1794,8 @@
           "note": "리츠운용",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "totalExposureEok": 7973776
     },
     "2025-3Q": {
       "group": "SHINHAN",
@@ -1993,7 +2002,8 @@
           "note": "리츠운용",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "totalExposureEok": 8291173
     },
     "2025-4Q": {
       "group": "SHINHAN",
@@ -2200,7 +2210,8 @@
         "specialEok": 262700,
         "otherEok": 908835,
         "totalCreditEok": 2969455
-      }
+      },
+      "totalExposureEok": 8363757
     },
     "2026-1Q": {
       "group": "SHINHAN",
@@ -2407,7 +2418,8 @@
           "note": "리츠운용",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "totalExposureEok": 8735331
     },
     "2026-2Q": {
       "group": "SHINHAN",
@@ -2614,7 +2626,8 @@
           "note": "리츠운용",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "totalExposureEok": 8986605
     },
     "2026-3Q": {
       "group": "SHINHAN",
@@ -2821,7 +2834,8 @@
           "note": "리츠운용",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "totalExposureEok": 8860362
     }
   },
   "HANA": {
@@ -3038,7 +3052,8 @@
           "note": "핀테크",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "totalExposureEok": 7235166
     },
     "2025-2Q": {
       "group": "HANA",
@@ -3253,7 +3268,8 @@
           "note": "핀테크",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "totalExposureEok": 7177298
     },
     "2025-3Q": {
       "group": "HANA",
@@ -3468,7 +3484,8 @@
           "note": "핀테크",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "totalExposureEok": 7446407
     },
     "2025-4Q": {
       "group": "HANA",
@@ -3683,7 +3700,8 @@
           "note": "핀테크",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "totalExposureEok": 7596672
     },
     "2026-1Q": {
       "group": "HANA",
@@ -3898,7 +3916,8 @@
           "note": "핀테크",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "totalExposureEok": 7745824
     },
     "2026-2Q": {
       "group": "HANA",
@@ -4113,7 +4132,8 @@
           "note": "핀테크",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "totalExposureEok": 7996933
     },
     "2026-3Q": {
       "group": "HANA",
@@ -4328,7 +4348,8 @@
           "note": "핀테크",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "totalExposureEok": 7915116
     }
   },
   "WOORI": {
@@ -4514,7 +4535,8 @@
         "specialEok": 65828,
         "otherEok": 653730,
         "totalCreditEok": 2088547
-      }
+      },
+      "totalExposureEok": 6008804
     },
     "2025-2Q": {
       "group": "WOORI",
@@ -4697,7 +4719,8 @@
           "note": "NPL 투자",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "totalExposureEok": 5992176
     },
     "2025-3Q": {
       "group": "WOORI",
@@ -4905,7 +4928,8 @@
           "note": "NPL 투자",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "totalExposureEok": 6011374
     },
     "2025-4Q": {
       "group": "WOORI",
@@ -5113,7 +5137,8 @@
           "note": "NPL 투자",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "totalExposureEok": 6149885
     },
     "2026-1Q": {
       "group": "WOORI",
@@ -5321,7 +5346,8 @@
           "note": "NPL 투자",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "totalExposureEok": 6308084
     },
     "2026-2Q": {
       "group": "WOORI",
@@ -5529,7 +5555,8 @@
           "note": "NPL 투자",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "totalExposureEok": 6535580
     },
     "2026-3Q": {
       "group": "WOORI",
@@ -5737,7 +5764,8 @@
           "note": "NPL 투자",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "totalExposureEok": 6578998
     }
   },
   "NH": {
@@ -5923,7 +5951,8 @@
         "ciuEok": 220347,
         "securitizationEok": 4764,
         "threshold250Eok": 76191
-      }
+      },
+      "totalExposureEok": 5688667
     },
     "2025-2Q": {
       "group": "NH",
@@ -6107,7 +6136,8 @@
           "note": "벤처투자",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "totalExposureEok": 5825144
     },
     "2025-3Q": {
       "group": "NH",
@@ -6291,7 +6321,8 @@
           "note": "벤처투자",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "totalExposureEok": 6054921
     },
     "2025-4Q": {
       "group": "NH",
@@ -6470,7 +6501,8 @@
           "note": "벤처투자",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "totalExposureEok": 5954275
     },
     "2026-1Q": {
       "group": "NH",
@@ -6654,7 +6686,8 @@
           "note": "벤처투자",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "totalExposureEok": 6279455
     },
     "2026-2Q": {
       "group": "NH",
@@ -6838,7 +6871,8 @@
           "note": "벤처투자",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "totalExposureEok": 6642682
     },
     "2026-3Q": {
       "group": "NH",
@@ -7022,7 +7056,8 @@
           "note": "벤처투자",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "totalExposureEok": 6549972
     }
   }
 }

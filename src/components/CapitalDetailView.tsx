@@ -39,7 +39,7 @@ export function CapitalDetailView({
       {/* Section 1: 자본비율 비교 + 자본 계층 구성 */}
       {section === 'tiers' && (
         <section className="space-y-8">
-          {/* 1) 바젤Ⅲ 자본비율 · 레버리지비율 · RWA 밀도 비교 */}
+          {/* 1) 바젤Ⅲ 자본비율 · 레버리지비율 · 평균 RW 비교 */}
           <div>
             <div className="flex items-baseline justify-between mb-3">
               <div>
@@ -52,8 +52,8 @@ export function CapitalDetailView({
                     title="자본비율 규제 기준 및 공시 출처 (KM1)"
                     items={[
                       'CET1 = 보통주자본 ÷ 총 RWA, Tier 1 = 기본자본 ÷ 총 RWA, BIS = 총자본 ÷ 총 RWA.',
-                      '레버리지비율 = 기본자본(Tier 1) ÷ 총 익스포저 (규제 하한 3.0%).',
-                      'RWA 밀도 = 총 RWA ÷ 연결 총자산 (낮을수록 저위험 자산 비중이 높음).',
+                      '레버리지비율 = 기본자본(Tier 1) ÷ 바젤Ⅲ 총 익스포저 (규제 하한 3.0%).',
+                      '평균 RW(평균 위험가중치) = 총 RWA ÷ 바젤Ⅲ 총 익스포저 (낮을수록 저위험 익스포저 비중이 높음 · Tier 1 비율 ≈ 레버리지비율 ÷ 평균 RW).',
                       ...rows.map(
                         ({ raw, qoq }) => `${raw.shortName}: ${qoq.current?.sources?.km1 ?? '공시 요약 기준'}`,
                       ),
@@ -61,7 +61,7 @@ export function CapitalDetailView({
                   />
                 </div>
                 <p className="text-xs text-[#6A6D78] mt-1">
-                  보통주자본비율(CET1) · 기본자본비율(Tier 1) · 총자본비율(BIS) · 레버리지비율 · RWA 밀도 5대 지주 비교
+                  보통주자본비율(CET1) · 기본자본비율(Tier 1) · 총자본비율(BIS) · 레버리지비율 · 평균 RW 5대 지주 비교
                 </p>
               </div>
             </div>
@@ -75,8 +75,8 @@ export function CapitalDetailView({
                 .map(({ qoq }) => qoq.current?.leverageRatioPct)
                 .filter((v): v is number => v !== undefined && v !== null);
               const bestLev = levVals.length > 0 ? Math.max(...levVals) : null;
-              const densVals = rows.map(({ qoq }) => qoq.rwaDensityPct).filter((v): v is number => v !== null);
-              const bestDens = densVals.length > 0 ? Math.min(...densVals) : null;
+              const rwVals = rows.map(({ qoq }) => qoq.avgRwPct).filter((v): v is number => v !== null);
+              const bestRw = rwVals.length > 0 ? Math.min(...rwVals) : null;
 
               return (
                 <div className="overflow-x-auto">
@@ -88,7 +88,7 @@ export function CapitalDetailView({
                         <th className="py-2.5 px-3 text-right whitespace-nowrap">기본자본비율 (Tier 1)</th>
                         <th className="py-2.5 px-3 text-right whitespace-nowrap">총자본비율 (BIS)</th>
                         <th className="py-2.5 px-3 text-right whitespace-nowrap">레버리지비율</th>
-                        <th className="py-2.5 pl-3 text-right whitespace-nowrap">RWA 밀도</th>
+                        <th className="py-2.5 pl-3 text-right whitespace-nowrap">평균 RW</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#F0F3FA] text-[13px]">
@@ -98,8 +98,7 @@ export function CapitalDetailView({
                         const isBestCet1 = qoq.cet1Pct !== null && bestCet1 !== null && qoq.cet1Pct === bestCet1;
                         const isBestBis = qoq.bisPct !== null && bestBis !== null && qoq.bisPct === bestBis;
                         const isBestLev = lev !== null && bestLev !== null && lev === bestLev;
-                        const isBestDens =
-                          qoq.rwaDensityPct !== null && bestDens !== null && qoq.rwaDensityPct === bestDens;
+                        const isBestRw = qoq.avgRwPct !== null && bestRw !== null && qoq.avgRwPct === bestRw;
 
                         return (
                           <tr
@@ -152,13 +151,13 @@ export function CapitalDetailView({
                               </span>
                             </td>
                             <td className="py-3.5 pl-3 text-right tabular-nums whitespace-nowrap">
-                              <div className={`font-semibold ${isBestDens ? 'text-[#089981]' : 'text-[#131722]'}`}>
-                                {qoq.rwaDensityPct !== null ? `${formatFixed(qoq.rwaDensityPct, 2)}%` : '-'}
+                              <div className={`font-semibold ${isBestRw ? 'text-[#089981]' : 'text-[#131722]'}`}>
+                                {qoq.avgRwPct !== null ? `${formatFixed(qoq.avgRwPct, 2)}%` : '-'}
                               </div>
-                              {qoq.rwaDensityDiffQoQPp !== null && (
+                              {qoq.avgRwDiffQoQPp !== null && (
                                 <div className="text-[11px] text-[#787B86]">
-                                  QoQ {qoq.rwaDensityDiffQoQPp > 0 ? '+' : ''}
-                                  {formatFixed(qoq.rwaDensityDiffQoQPp, 2)}%p
+                                  QoQ {qoq.avgRwDiffQoQPp > 0 ? '+' : ''}
+                                  {formatFixed(qoq.avgRwDiffQoQPp, 2)}%p
                                 </div>
                               )}
                             </td>

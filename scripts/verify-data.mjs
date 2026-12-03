@@ -45,6 +45,17 @@ for (const id of requiredHoldings) {
         process.exit(1);
       }
     }
+    if (!rec.totalExposureEok || rec.totalExposureEok <= 0) {
+      console.error(`Missing Basel III totalExposureEok for ${id} ${q}`);
+      process.exit(1);
+    }
+    if (rec.tier1CapitalEok && rec.leverageRatioPct) {
+      const calcLev = (rec.tier1CapitalEok / rec.totalExposureEok) * 100;
+      if (Math.abs(calcLev - rec.leverageRatioPct) > 0.05) {
+        console.error(`Leverage ratio mismatch for ${id} ${q}: calc=${calcLev.toFixed(2)}% vs pub=${rec.leverageRatioPct}%`);
+        process.exit(1);
+      }
+    }
     if (rec.rwaStructure && rec.rwaStructure.items && rec.totalRwaEok) {
       const structSum = rec.rwaStructure.items.reduce((acc, it) => acc + (it.amountEok || 0), 0);
       if (Math.abs(structSum - rec.totalRwaEok) > 15) {

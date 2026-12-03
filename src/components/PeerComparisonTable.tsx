@@ -40,7 +40,7 @@ export function PeerComparisonTable({ rows, selectedId, onSelect }: PeerComparis
               <th className="py-2.5 px-3 text-right">CET1 변동</th>
               <th className="py-2.5 px-3 text-right">총자본(BIS)</th>
               <th className="py-2.5 px-3 text-right">총 RWA</th>
-              <th className="py-2.5 px-3 text-right">RWA 밀도</th>
+              <th className="py-2.5 px-3 text-right">평균 RW</th>
               <th className="py-2.5 px-3 text-right">ROE</th>
               <th className="py-2.5 pl-3 text-right">NPL 비율</th>
             </tr>
@@ -99,7 +99,7 @@ export function PeerComparisonTable({ rows, selectedId, onSelect }: PeerComparis
                     )}
                   </td>
                   <td className="py-3.5 px-3 text-right tabular-nums text-[#131722] whitespace-nowrap">
-                    {qoq.rwaDensityPct !== null ? `${formatFixed(qoq.rwaDensityPct, 1)}%` : '-'}
+                    {qoq.avgRwPct !== null ? `${formatFixed(qoq.avgRwPct, 1)}%` : '-'}
                   </td>
                   <td className="py-3.5 px-3 text-right tabular-nums font-semibold text-[#131722] whitespace-nowrap">
                     {qoq.roePct !== null ? `${formatFixed(qoq.roePct, 2)}%` : '-'}

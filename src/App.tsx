@@ -502,12 +502,12 @@ export function App() {
                       sub="기본자본 ÷ 총익스포저"
                     />
                     <MetricItem
-                      label="RWA 밀도"
-                      value={qoq.rwaDensityPct !== null ? `${formatFixed(qoq.rwaDensityPct, 2)}%` : '미제공'}
+                      label="평균 RW"
+                      value={qoq.avgRwPct !== null ? `${formatFixed(qoq.avgRwPct, 2)}%` : '미제공'}
                       sub={
-                        qoq.rwaDensityDiffQoQPp !== null
-                          ? `총RWA ÷ 연결총자산 (QoQ ${qoq.rwaDensityDiffQoQPp > 0 ? '+' : ''}${formatFixed(qoq.rwaDensityDiffQoQPp, 2)}%p)`
-                          : '총RWA ÷ 연결총자산'
+                        qoq.avgRwDiffQoQPp !== null
+                          ? `총RWA ÷ 총익스포저 (QoQ ${qoq.avgRwDiffQoQPp > 0 ? '+' : ''}${formatFixed(qoq.avgRwDiffQoQPp, 2)}%p)`
+                          : '총RWA ÷ 바젤Ⅲ 총익스포저'
                       }
                     />
                   </div>
@@ -579,7 +579,7 @@ export function App() {
                     {riskBarItems.length > 0 ? (
                       <HorizontalBarList
                         title={`리스크 유형별 RWA (${selectedQuarter})`}
-                        subtitle={`총 RWA ${formatEok(rwaTotalForShare)}${qoq.rwaDensityPct ? ` · 밀도 ${formatFixed(qoq.rwaDensityPct, 2)}%` : ''}`}
+                        subtitle={`총 RWA ${formatEok(rwaTotalForShare)}${qoq.avgRwPct ? ` · 평균 RW ${formatFixed(qoq.avgRwPct, 2)}%` : ''}`}
                         badgeText="신용·시장·운영"
                         items={riskBarItems}
                       />

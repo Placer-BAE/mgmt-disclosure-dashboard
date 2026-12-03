@@ -75,9 +75,9 @@ const CHAPTER_GLOSSARY: Record<DashboardTab, { title: string; subtitle: string; 
         meaning: '보유 자산과 영업·시장 활동의 리스크 크기를 위험가중치로 환산한 자산 총액입니다.',
       },
       {
-        term: 'RWA 밀도',
-        formula: '총 RWA ÷ 연결 총자산 × 100',
-        meaning: '총자산 100원 중 위험가중자산 비중으로, 낮을수록 저위험 자산 비중이 높아 자본 효율성이 우수합니다.',
+        term: '평균 RW (평균 위험가중치)',
+        formula: '총 RWA ÷ 바젤Ⅲ 총 익스포저 × 100',
+        meaning: '부외항목·파생상품을 포함한 바젤Ⅲ 총 익스포저 대비 위험가중자산 비율로, 낮을수록 저위험 자산 비중이 높고 자본 효율성이 우수합니다(Tier 1 비율 ≈ 레버리지비율 ÷ 평균 RW).',
       },
       {
         term: '바젤Ⅲ 레버리지비율',
@@ -183,9 +183,9 @@ const CHAPTER_GLOSSARY: Record<DashboardTab, { title: string; subtitle: string; 
         meaning: '바젤Ⅲ 기준 금융지주의 전체 자기자본 적정성 종합 지표입니다.',
       },
       {
-        term: 'RWA 밀도',
-        formula: '총 RWA ÷ 연결 총자산 × 100',
-        meaning: '총자산 대비 위험가중자산 비중으로, 낮을수록 자본 효율성이 우수합니다.',
+        term: '평균 RW (평균 위험가중치)',
+        formula: '총 RWA ÷ 바젤Ⅲ 총 익스포저 × 100',
+        meaning: '바젤Ⅲ 총 익스포저 대비 위험가중자산 비율로, 낮을수록 저위험 익스포저 비중이 높아 자본 효율성이 우수합니다.',
       },
       {
         term: 'LCR / NSFR',

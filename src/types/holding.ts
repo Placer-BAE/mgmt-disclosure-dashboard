@@ -37,6 +37,7 @@ export interface QuarterlySnapshot {
   tier1Pct?: number;
   bisPct?: number;
   leverageRatioPct?: number | null;
+  totalExposureEok?: number;
   operationalRwaEok?: number;
   marketRwaEok?: number;
   creditRwaEok?: number;
@@ -224,7 +225,7 @@ export interface ComputedHoldingMetrics {
   cet1DiffYearBp: number;
   rwaGrowthYtdPct: number;
   rwaDiffYtdEok: number;
-  rwaDensityPct: number;
+  avgRwPct: number;
   nplPct: number;
   netIncomeYoYPct: number;
   cet1Surplus13Eok: number;
@@ -253,8 +254,9 @@ export interface QuarterComparisonMetrics {
   totalRwaEok: number | null;
   rwaDiffQoQEok: number | null;
   rwaGrowthQoQPct: number | null;
-  rwaDensityPct: number | null;
-  rwaDensityDiffQoQPp: number | null;
+  totalExposureEok: number | null;
+  avgRwPct: number | null;
+  avgRwDiffQoQPp: number | null;
   netIncomeQuarterEok: number | null;
   netIncomeQoQPct: number | null;
   netIncomeCumEok: number | null;

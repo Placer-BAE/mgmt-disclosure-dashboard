@@ -201,10 +201,10 @@ export function HoldingReportView({
               }
             />
             <ReportRow
-              label="총 위험가중자산 (RWA) / 밀도"
+              label="총 위험가중자산 (RWA) / 평균 RW"
               value={
                 qoq.totalRwaEok !== null
-                  ? `${formatEok(qoq.totalRwaEok)}${qoq.rwaDensityPct !== null ? ` (${formatFixed(qoq.rwaDensityPct, 1)}%)` : ''}`
+                  ? `${formatEok(qoq.totalRwaEok)}${qoq.avgRwPct !== null ? ` (${formatFixed(qoq.avgRwPct, 1)}%)` : ''}`
                   : '미제공'
               }
             />

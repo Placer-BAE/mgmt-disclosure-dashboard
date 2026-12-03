@@ -112,17 +112,18 @@ export function computeQuarterComparison(
       : null;
 
   const totalAssetsEok = current?.totalAssetsEok ?? null;
-  const prevAssets = previous?.totalAssetsEok ?? null;
-  const rwaDensityPct =
-    totalRwaEok !== null && totalAssetsEok && totalAssetsEok > 0
-      ? roundTo((totalRwaEok / totalAssetsEok) * 100, 2)
+  const totalExposureEok = current?.totalExposureEok ?? null;
+  const prevExposure = previous?.totalExposureEok ?? null;
+  const avgRwPct =
+    totalRwaEok !== null && totalExposureEok && totalExposureEok > 0
+      ? roundTo((totalRwaEok / totalExposureEok) * 100, 2)
       : null;
-  const prevDensity =
-    prevRwa !== null && prevAssets && prevAssets > 0
-      ? roundTo((prevRwa / prevAssets) * 100, 2)
+  const prevAvgRw =
+    prevRwa !== null && prevExposure && prevExposure > 0
+      ? roundTo((prevRwa / prevExposure) * 100, 2)
       : null;
-  const rwaDensityDiffQoQPp =
-    rwaDensityPct !== null && prevDensity !== null ? roundTo(rwaDensityPct - prevDensity, 2) : null;
+  const avgRwDiffQoQPp =
+    avgRwPct !== null && prevAvgRw !== null ? roundTo(avgRwPct - prevAvgRw, 2) : null;
 
   const netIncomeQuarterEok = current?.netIncomeQuarterEok ?? null;
   const prevNiQ = previous?.netIncomeQuarterEok ?? null;
@@ -220,8 +221,9 @@ export function computeQuarterComparison(
     totalRwaEok,
     rwaDiffQoQEok,
     rwaGrowthQoQPct,
-    rwaDensityPct,
-    rwaDensityDiffQoQPp,
+    totalExposureEok,
+    avgRwPct,
+    avgRwDiffQoQPp,
     netIncomeQuarterEok,
     netIncomeQoQPct,
     netIncomeCumEok: current?.netIncomeAttrCumEok ?? null,
@@ -250,7 +252,8 @@ export function computeHoldingMetrics(raw: HoldingRawData): ComputedHoldingMetri
 
   const rwaDiffYtdEok = raw.totalRwaEok - raw.prevYearEndRwaEok;
   const rwaGrowthYtdPct = roundTo((rwaDiffYtdEok / raw.prevYearEndRwaEok) * 100, 2);
-  const rwaDensityPct = roundTo((raw.totalRwaEok / raw.totalAssetsEok) * 100, 2);
+  const impliedExposureEok = raw.leverageRatioPct > 0 ? raw.tier1CapitalEok / (raw.leverageRatioPct / 100) : raw.totalAssetsEok;
+  const avgRwPct = roundTo((raw.totalRwaEok / impliedExposureEok) * 100, 2);
 
   const nplPct = roundTo((raw.nplAmountEok / raw.totalLoansEok) * 100, 2);
   const netIncomeYoYPct = roundTo(
@@ -311,7 +314,7 @@ export function computeHoldingMetrics(raw: HoldingRawData): ComputedHoldingMetri
     cet1DiffYearBp,
     rwaGrowthYtdPct,
     rwaDiffYtdEok,
-    rwaDensityPct,
+    avgRwPct,
     nplPct,
     netIncomeYoYPct,
     cet1Surplus13Eok,
