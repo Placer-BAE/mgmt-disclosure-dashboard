@@ -1423,7 +1423,7 @@ export function App() {
             </a>
           </div>
           <p className="text-[#9598A1] leading-relaxed">
-            본 대시보드는 각 금융지주 공식 경영공시·DART 보고서 기반의 참고용 자료이며, 투자 권유나 법적 효력을 갖지 않습니다. 공식 수치 확인은 원문 공시를 우선합니다.
+            본 대시보드는 각 금융지주 공식 경영공시·DART 보고서 기반의 참고용 자료이며, 투자 권유나 법적 효력을 갖지 않습니다. 수치가 공시와 다를 수 있으며, 공식 수치 확인은 원문 공시를 우선합니다.
           </p>
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-1 text-[11px] text-[#787B86]">
             <span className="font-medium text-[#434651]">© 2026 배건희. All rights reserved.</span>
