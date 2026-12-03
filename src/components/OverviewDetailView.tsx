@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import type {
   ComputedHoldingMetrics,
   HoldingId,
@@ -10,6 +12,21 @@ import type {
 import { formatEok, formatFixed, QUARTER_LABELS } from '../utils/metrics';
 import { HoldingLogo } from './HoldingLogo';
 import { InfoPopover } from './InfoPopover';
+
+function formatCumulativeQuarterBadge(q?: QuarterId): string | null {
+  if (!q) return null;
+  const [year, qPart] = q.split('-');
+  if (qPart === '4Q') return `${year}년 연간 누적 기준`;
+  const qNum = qPart.replace('Q', '');
+  return `${year}년 ${qNum}분기 누적 기준`;
+}
+
+function formatSignedEok(eok: number): string {
+  if (eok < 0) {
+    return `−${formatEok(Math.abs(eok))}`;
+  }
+  return formatEok(eok);
+}
 
 interface OverviewDetailRow {
   raw: HoldingRawData;
@@ -58,50 +75,99 @@ export function OverviewDetailView({
   onChangeSubsidiaryBasis,
   onSelectHolding,
 }: OverviewDetailViewProps) {
+  const [nonInterestOpen, setNonInterestOpen] = useState(false);
+
+  // Best (rank #1) values for CIR (lowest) and non-interest share (highest)
+  const cirValues = rows
+    .map(({ qoq }) => qoq.current?.incomeStatement?.cirPct)
+    .filter((v): v is number => v !== undefined);
+  const bestCir = cirValues.length > 0 ? Math.min(...cirValues) : null;
+
+  const nonIntShareValues = rows
+    .map(({ qoq }) => qoq.current?.incomeStatement?.nonInterestSharePct)
+    .filter((v): v is number => v !== undefined);
+  const bestNonIntShare = nonIntShareValues.length > 0 ? Math.max(...nonIntShareValues) : null;
+
+  const quarterBadge = formatCumulativeQuarterBadge(selectedQuarter);
+  const hasAnyNonInterestBreakdown = rows.some(
+    ({ qoq }) => qoq.current?.incomeStatement?.nonInterestBreakdown !== undefined,
+  );
+
   return (
     <div className="space-y-6">
       {/* Section 1: 연결 손익계산서 · 수익성 비교 */}
       {section === 'income' && (
         <section className="space-y-6">
           <div>
-            <div className="flex items-baseline justify-between mb-3">
-              <div>
-                <div className="flex items-center gap-1.5">
-                  <h3 className="text-base font-bold text-[#131722]">연결 손익계산서 및 수익성 구조 비교</h3>
-                  <InfoPopover
-                    title="공시 출처 (연결포괄손익계산서)"
-                    items={rows.map(
-                      ({ raw, qoq }) =>
-                        `${raw.shortName}: ${qoq.current?.sources?.incomeStatement ?? '해당 분기 미제공'}`,
-                    )}
-                  />
-                </div>
-                <p className="text-xs text-[#6A6D78] mt-0.5">
-                  연결포괄손익계산서 누적 기준 · 총영업이익(이자+비이자) − 일반관리비 − 충당금전입 = 영업이익 · CIR = 일반관리비 ÷ 총영업이익
-                </p>
+            <div className="mb-3 space-y-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="text-base font-bold text-[#131722]">연결 손익계산서 및 수익성 구조 비교</h3>
+                {quarterBadge && (
+                  <span className="rounded-full bg-[#F0F3FA] px-2.5 py-0.5 text-[11px] font-semibold text-[#2962FF]">
+                    {quarterBadge}
+                  </span>
+                )}
+                <InfoPopover
+                  title="공시 출처 (연결포괄손익계산서 · 부문별 수지상황)"
+                  items={rows.map(
+                    ({ raw, qoq }) =>
+                      `${raw.shortName}: ${qoq.current?.sources?.incomeStatement ?? '해당 분기 미제공'}`,
+                  )}
+                />
+              </div>
+
+              {/* 3 formula chips */}
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#434651]">
+                <span className="rounded-md bg-[#F8F9FD] border border-[#E0E3EB] px-2.5 py-1">
+                  <strong className="font-semibold text-[#131722]">영업이익</strong> = 순이자 + 순비이자 − 일반관리비 − 충당금
+                </span>
+                <span className="rounded-md bg-[#F8F9FD] border border-[#E0E3EB] px-2.5 py-1">
+                  <strong className="font-semibold text-[#131722]">CIR</strong> = 일반관리비 ÷ 총영업이익 (낮을수록 우수)
+                </span>
+                <span className="rounded-md bg-[#F8F9FD] border border-[#E0E3EB] px-2.5 py-1">
+                  <strong className="font-semibold text-[#131722]">비이자비중</strong> = 순비이자 ÷ 총영업이익 (높을수록 다각화)
+                </span>
               </div>
             </div>
 
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
+                  <tr className="border-b border-[#E0E3EB] text-[10.5px] font-semibold text-[#787B86]">
+                    <th rowSpan={2} className="py-2 pr-3 align-bottom whitespace-nowrap">
+                      금융지주
+                    </th>
+                    <th colSpan={7} className="py-1.5 px-2 text-center bg-[#F8F9FD]/70 border-b border-[#E0E3EB]">
+                      손익 구조 (누적 금액)
+                    </th>
+                    <th
+                      colSpan={2}
+                      className="py-1.5 px-2 text-center bg-[#F0F3FA]/50 border-b border-l border-[#E0E3EB]"
+                    >
+                      수익성 지표
+                    </th>
+                  </tr>
                   <tr className="border-b border-[#E0E3EB] text-[11px] font-medium text-[#787B86]">
-                    <th className="py-2.5 pr-4">금융지주</th>
-                    <th className="py-2.5 px-2.5 text-right">순이자이익</th>
-                    <th className="py-2.5 px-2.5 text-right">순수수료이익</th>
-                    <th className="py-2.5 px-2.5 text-right">순비이자이익</th>
-                    <th className="py-2.5 px-2.5 text-right">총영업이익</th>
-                    <th className="py-2.5 px-2.5 text-right">일반관리비</th>
-                    <th className="py-2.5 px-2.5 text-right">충당금전입</th>
-                    <th className="py-2.5 px-2.5 text-right">영업이익</th>
-                    <th className="py-2.5 px-2.5 text-right">CIR</th>
-                    <th className="py-2.5 pl-2.5 text-right">비이자비중</th>
+                    <th className="py-2 px-2 text-right whitespace-nowrap">순이자이익</th>
+                    <th className="py-2 px-2 text-right whitespace-nowrap">순비이자이익</th>
+                    <th className="py-2 px-2 text-right whitespace-nowrap bg-[#F8F9FD] border-x border-dashed border-[#D1D4DC] text-[#6A6D78]">
+                      (중 순수수료)*
+                    </th>
+                    <th className="py-2 px-2 text-right whitespace-nowrap">총영업이익</th>
+                    <th className="py-2 px-2 text-right whitespace-nowrap">일반관리비</th>
+                    <th className="py-2 px-2 text-right whitespace-nowrap">충당금전입</th>
+                    <th className="py-2 px-2 text-right whitespace-nowrap">영업이익</th>
+                    <th className="py-2 px-2.5 text-right whitespace-nowrap border-l border-[#E0E3EB]">CIR</th>
+                    <th className="py-2 pl-2.5 text-right whitespace-nowrap">비이자비중</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F0F3FA] text-[13px]">
+                <tbody className="divide-y divide-[#F0F3FA] text-[12.5px]">
                   {rows.map(({ raw, qoq }) => {
                     const active = raw.id === selectedId;
                     const inc = qoq.current?.incomeStatement;
+                    const isBestCir = inc !== undefined && bestCir !== null && inc.cirPct === bestCir;
+                    const isBestNonInt =
+                      inc !== undefined && bestNonIntShare !== null && inc.nonInterestSharePct === bestNonIntShare;
                     return (
                       <tr
                         key={raw.id}
@@ -110,50 +176,160 @@ export function OverviewDetailView({
                           active ? 'bg-[#F0F3FA]/80' : 'hover:bg-[#F8F9FD]'
                         }`}
                       >
-                        <td className="py-3 pr-4">
-                          <div className="flex items-center gap-2.5">
+                        <td className="py-3 pr-3">
+                          <div className="flex items-center gap-2">
                             <HoldingLogo id={raw.id} name={raw.shortName} ticker={raw.ticker} brandColor={raw.brandColor} size="sm" />
                             <span className="font-semibold text-[#131722] whitespace-nowrap">{raw.shortName}</span>
                           </div>
                         </td>
-                        <td className="py-3 px-2.5 text-right tabular-nums font-medium text-[#131722] whitespace-nowrap">
+                        <td className="py-3 px-2 text-right tabular-nums font-medium text-[#131722] whitespace-nowrap">
                           {inc ? formatEok(inc.netInterestEok) : '-'}
                         </td>
-                        <td className="py-3 px-2.5 text-right tabular-nums text-[#434651] whitespace-nowrap">
+                        <td className="py-3 px-2 text-right tabular-nums font-medium text-[#131722] whitespace-nowrap">
+                          {inc ? formatSignedEok(inc.nonInterestEok) : '-'}
+                        </td>
+                        <td className="py-3 px-2 text-right tabular-nums text-[#6A6D78] bg-[#F8F9FD]/80 border-x border-dashed border-[#D1D4DC] whitespace-nowrap">
                           {inc ? formatEok(inc.netFeeEok) : '-'}
                         </td>
-                        <td className="py-3 px-2.5 text-right tabular-nums text-[#434651] whitespace-nowrap">
-                          {inc ? formatEok(inc.nonInterestEok) : '-'}
-                        </td>
-                        <td className="py-3 px-2.5 text-right tabular-nums font-semibold text-[#131722] whitespace-nowrap">
+                        <td className="py-3 px-2 text-right tabular-nums font-semibold text-[#131722] whitespace-nowrap">
                           {inc ? formatEok(inc.totalOperatingRevEok) : '-'}
                         </td>
-                        <td className="py-3 px-2.5 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
+                        <td className="py-3 px-2 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
                           {inc ? formatEok(inc.gnaEok) : '-'}
                         </td>
-                        <td className="py-3 px-2.5 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
+                        <td className="py-3 px-2 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
                           {inc ? formatEok(inc.provisionEok) : '-'}
                         </td>
-                        <td className="py-3 px-2.5 text-right tabular-nums font-bold text-[#131722] whitespace-nowrap">
+                        <td className="py-3 px-2 text-right tabular-nums font-bold text-[#131722] whitespace-nowrap">
                           {inc ? formatEok(inc.operatingIncomeEok) : '-'}
                         </td>
-                        <td className="py-3 px-2.5 text-right tabular-nums font-semibold whitespace-nowrap">
+                        <td className="py-3 px-2.5 text-right tabular-nums font-semibold whitespace-nowrap border-l border-[#E0E3EB]">
                           {inc ? (
-                            <span className={inc.cirPct <= 40 ? 'text-[#089981]' : 'text-[#131722]'}>
+                            <span className={isBestCir ? 'text-[#089981] font-bold' : 'text-[#131722]'}>
                               {formatFixed(inc.cirPct, 1)}%
                             </span>
                           ) : (
                             '-'
                           )}
                         </td>
-                        <td className="py-3 pl-2.5 text-right tabular-nums font-semibold text-[#2962FF] whitespace-nowrap">
-                          {inc ? `${formatFixed(inc.nonInterestSharePct, 1)}%` : '-'}
+                        <td className="py-3 pl-2.5 text-right tabular-nums font-semibold whitespace-nowrap">
+                          {inc ? (
+                            <span className={isBestNonInt ? 'text-[#2962FF] font-bold' : 'text-[#131722]'}>
+                              {formatFixed(inc.nonInterestSharePct, 1)}%
+                            </span>
+                          ) : (
+                            '-'
+                          )}
                         </td>
                       </tr>
                     );
                   })}
                 </tbody>
               </table>
+            </div>
+
+            <p className="mt-2 text-[11px] text-[#787B86]">
+              * (중 순수수료)는 순비이자이익 내 주요 구성 항목(참고치)으로, 기타 비이자손익 적자 시 순비이자이익보다 클 수 있음
+            </p>
+
+            {/* 접이식 보조표: 순비이자이익 세부 구성 (초기 상태 접힘) */}
+            <div className="mt-4 rounded-lg border border-[#E0E3EB] bg-[#F8F9FD]/50 overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setNonInterestOpen((prev) => !prev)}
+                aria-expanded={nonInterestOpen}
+                className="w-full flex items-center justify-between px-4 py-2.5 text-xs font-semibold text-[#131722] hover:bg-[#F0F3FA]/70 transition-colors cursor-pointer"
+              >
+                <span>
+                  {nonInterestOpen ? '순비이자이익 세부 구성 접기' : '순비이자이익 세부 구성 보기'}
+                </span>
+                {nonInterestOpen ? (
+                  <ChevronUp className="h-4 w-4 text-[#6A6D78]" />
+                ) : (
+                  <ChevronDown className="h-4 w-4 text-[#6A6D78]" />
+                )}
+              </button>
+
+              {nonInterestOpen && (
+                <div className="border-t border-[#E0E3EB] bg-white px-4 py-3 space-y-2.5">
+                  {hasAnyNonInterestBreakdown ? (
+                    <>
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-left border-collapse">
+                          <thead>
+                            <tr className="border-b border-[#E0E3EB] text-[11px] font-medium text-[#787B86]">
+                              <th className="py-2 pr-3 whitespace-nowrap">금융지주</th>
+                              <th className="py-2 px-2.5 text-right whitespace-nowrap">순수수료이익</th>
+                              <th className="py-2 px-2.5 text-right whitespace-nowrap">보험손익</th>
+                              <th className="py-2 px-2.5 text-right whitespace-nowrap">유가증권·외환·파생손익</th>
+                              <th className="py-2 px-2.5 text-right whitespace-nowrap">기타영업손익</th>
+                              <th className="py-2 pl-2.5 text-right whitespace-nowrap">순비이자이익 합계</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-[#F0F3FA] text-[12.5px]">
+                            {rows.map(({ raw, qoq }) => {
+                              const active = raw.id === selectedId;
+                              const inc = qoq.current?.incomeStatement;
+                              const nb = inc?.nonInterestBreakdown;
+                              const cellTone = (v: number | null | undefined) =>
+                                v === null || v === undefined
+                                  ? 'text-[#B2B5BE]'
+                                  : v < 0
+                                    ? 'text-[#D93848] font-medium'
+                                    : 'text-[#434651]';
+
+                              return (
+                                <tr
+                                  key={`nb-${raw.id}`}
+                                  onClick={() => onSelectHolding(raw.id)}
+                                  className={`cursor-pointer transition-colors ${
+                                    active ? 'bg-[#F0F3FA]/80' : 'hover:bg-[#F8F9FD]'
+                                  }`}
+                                >
+                                  <td className="py-2.5 pr-3 whitespace-nowrap">
+                                    <div className="flex items-center gap-2">
+                                      <HoldingLogo
+                                        id={raw.id}
+                                        name={raw.shortName}
+                                        ticker={raw.ticker}
+                                        brandColor={raw.brandColor}
+                                        size="sm"
+                                      />
+                                      <span className="font-semibold text-[#131722]">{raw.shortName}</span>
+                                    </div>
+                                  </td>
+                                  <td className={`py-2.5 px-2.5 text-right tabular-nums whitespace-nowrap ${cellTone(nb?.netFeeEok)}`}>
+                                    {nb ? formatSignedEok(nb.netFeeEok) : '-'}
+                                  </td>
+                                  <td className={`py-2.5 px-2.5 text-right tabular-nums whitespace-nowrap ${cellTone(nb?.insuranceEok)}`}>
+                                    {nb && nb.insuranceEok !== null ? formatSignedEok(nb.insuranceEok) : '-'}
+                                  </td>
+                                  <td className={`py-2.5 px-2.5 text-right tabular-nums whitespace-nowrap ${cellTone(nb?.securitiesFxDerivEok)}`}>
+                                    {nb ? formatSignedEok(nb.securitiesFxDerivEok) : '-'}
+                                  </td>
+                                  <td className={`py-2.5 px-2.5 text-right tabular-nums whitespace-nowrap ${cellTone(nb?.otherOperatingEok)}`}>
+                                    {nb ? formatSignedEok(nb.otherOperatingEok) : '-'}
+                                  </td>
+                                  <td className="py-2.5 pl-2.5 text-right tabular-nums font-bold text-[#131722] whitespace-nowrap">
+                                    {inc ? formatSignedEok(inc.nonInterestEok) : '-'}
+                                  </td>
+                                </tr>
+                              );
+                            })}
+                          </tbody>
+                        </table>
+                      </div>
+                      <p className="text-[11px] text-[#787B86] leading-relaxed">
+                        ※ 각 금융지주 공식 경영공시 「부문별 수지상황」(KB 25.3Q·26.3Q는 DART 요약연결포괄손익계산서) 기준이며, 예보료·출연금·기타영업비용 등은 기타영업손익에 포함됩니다. 보험자회사 미보유(우리 25.1Q~2Q) 또는 별도 미구분(하나 25.1Q~26.1Q) 분기는 &apos;-&apos;로 표기됩니다.
+                      </p>
+                    </>
+                  ) : (
+                    <p className="text-xs text-[#787B86] py-1">
+                      해당 분기의 순비이자이익 세부 구성 데이터가 제공되지 않았습니다.
+                    </p>
+                  )}
+                </div>
+              )}
             </div>
           </div>
 

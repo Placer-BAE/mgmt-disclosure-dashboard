@@ -1285,6 +1285,7 @@ export function App() {
                     section="income"
                     rows={filteredList}
                     selectedId={raw.id}
+                    selectedQuarter={selectedQuarter}
                     onSelectHolding={handleSelectHolding}
                   />
                   <OverviewDetailView

@@ -69,6 +69,14 @@ for (const id of requiredHoldings) {
         console.error(`CIR out of expected range for ${id} ${q}: ${inc.cirPct}%`);
         process.exit(1);
       }
+      if (inc.nonInterestBreakdown) {
+        const nb = inc.nonInterestBreakdown;
+        const nbSum = nb.netFeeEok + (nb.insuranceEok ?? 0) + nb.securitiesFxDerivEok + nb.otherOperatingEok;
+        if (Math.abs(nbSum - inc.nonInterestEok) > 1) {
+          console.error(`Non-interest breakdown sum mismatch for ${id} ${q}: ${nbSum} != ${inc.nonInterestEok}`);
+          process.exit(1);
+        }
+      }
     }
     if (rec.assetQualityDetail) {
       const aq = rec.assetQualityDetail;

@@ -30,7 +30,13 @@
         "provisionEok": 6556,
         "operatingIncomeEok": 22930,
         "cirPct": 35.26,
-        "nonInterestSharePct": 28.37
+        "nonInterestSharePct": 28.37,
+        "nonInterestBreakdown": {
+          "netFeeEok": 9340,
+          "insuranceEok": 2982,
+          "securitiesFxDerivEok": 6764,
+          "otherOperatingEok": -6166
+        }
       },
       "liquidity": {
         "hqlaEok": 809113,
@@ -220,7 +226,13 @@
         "provisionEok": 13107,
         "operatingIncomeEok": 44260,
         "cirPct": 36.9,
-        "nonInterestSharePct": 29.95
+        "nonInterestSharePct": 29.95,
+        "nonInterestBreakdown": {
+          "netFeeEok": 19660,
+          "insuranceEok": 4366,
+          "securitiesFxDerivEok": 17634,
+          "otherOperatingEok": -14427
+        }
       },
       "liquidity": {
         "hqlaEok": 781918,
@@ -410,7 +422,13 @@
         "provisionEok": 16752,
         "operatingIncomeEok": 67610,
         "cirPct": 37.25,
-        "nonInterestSharePct": 27.81
+        "nonInterestSharePct": 27.81,
+        "nonInterestBreakdown": {
+          "netFeeEok": 29524,
+          "insuranceEok": 4804,
+          "securitiesFxDerivEok": 25630,
+          "otherOperatingEok": -22568
+        }
       },
       "liquidity": {
         "hqlaEok": 782359,
@@ -750,7 +768,13 @@
         "provisionEok": 23928,
         "operatingIncomeEok": 85177,
         "cirPct": 39.3,
-        "nonInterestSharePct": 27.27
+        "nonInterestSharePct": 27.27,
+        "nonInterestBreakdown": {
+          "netFeeEok": 40983,
+          "insuranceEok": 2766,
+          "securitiesFxDerivEok": 35524,
+          "otherOperatingEok": -30253
+        }
       },
       "creditBorrowers": {
         "corpEok": 1100104,
@@ -843,7 +867,13 @@
         "provisionEok": 4933,
         "operatingIncomeEok": 27276,
         "cirPct": 35.4,
-        "nonInterestSharePct": 33.11
+        "nonInterestSharePct": 33.11,
+        "nonInterestBreakdown": {
+          "netFeeEok": 13593,
+          "insuranceEok": -106,
+          "securitiesFxDerivEok": 9130,
+          "otherOperatingEok": -6107
+        }
       },
       "assetQualityDetail": {
         "nonAccrualEok": 46559,
@@ -1033,7 +1063,13 @@
         "provisionEok": 10130,
         "operatingIncomeEok": 54401,
         "cirPct": 36.16,
-        "nonInterestSharePct": 35.91
+        "nonInterestSharePct": 35.91,
+        "nonInterestBreakdown": {
+          "netFeeEok": 29612,
+          "insuranceEok": -12408,
+          "securitiesFxDerivEok": 33685,
+          "otherOperatingEok": -14597
+        }
       },
       "assetQualityDetail": {
         "nonAccrualEok": 45690,
@@ -1169,7 +1205,13 @@
         "provisionEok": 15763,
         "operatingIncomeEok": 78074,
         "cirPct": 36.36,
-        "nonInterestSharePct": 32.28
+        "nonInterestSharePct": 32.28,
+        "nonInterestBreakdown": {
+          "netFeeEok": 40878,
+          "insuranceEok": 853,
+          "securitiesFxDerivEok": 31571,
+          "otherOperatingEok": -25714
+        }
       },
       "sources": {
         "km1": "PDF P.131~132 · 주요 건전성 지표(KM1)",
@@ -1511,7 +1553,13 @@
         "provisionEok": 4499,
         "operatingIncomeEok": 19442,
         "cirPct": 37.13,
-        "nonInterestSharePct": 25.03
+        "nonInterestSharePct": 25.03,
+        "nonInterestBreakdown": {
+          "netFeeEok": 6781,
+          "insuranceEok": 1998,
+          "securitiesFxDerivEok": 5555,
+          "otherOperatingEok": -4802
+        }
       },
       "cms2": {
         "govEok": 24564,
@@ -1621,7 +1669,13 @@
         "provisionEok": 10572,
         "operatingIncomeEok": 39585,
         "cirPct": 36.64,
-        "nonInterestSharePct": 27.75
+        "nonInterestSharePct": 27.75,
+        "nonInterestBreakdown": {
+          "netFeeEok": 14401,
+          "insuranceEok": 1026,
+          "securitiesFxDerivEok": 17655,
+          "otherOperatingEok": -11112
+        }
       },
       "assetQualityDetail": {
         "nonAccrualEok": 31510,
@@ -1822,7 +1876,13 @@
         "provisionEok": 14881,
         "operatingIncomeEok": 59131,
         "cirPct": 37.38,
-        "nonInterestSharePct": 26.68
+        "nonInterestSharePct": 26.68,
+        "nonInterestBreakdown": {
+          "netFeeEok": 22082,
+          "insuranceEok": 390,
+          "securitiesFxDerivEok": 25035,
+          "otherOperatingEok": -15976
+        }
       },
       "assetQualityDetail": {
         "nonAccrualEok": 31230,
@@ -2106,7 +2166,13 @@
         "provisionEok": 20842,
         "operatingIncomeEok": 70234,
         "cirPct": 41.28,
-        "nonInterestSharePct": 24.6
+        "nonInterestSharePct": 24.6,
+        "nonInterestBreakdown": {
+          "netFeeEok": 29212,
+          "insuranceEok": -1355,
+          "securitiesFxDerivEok": 31344,
+          "otherOperatingEok": -21045
+        }
       },
       "balanceSheet": {
         "totalAssetsEok": 7860135,
@@ -2224,7 +2290,13 @@
         "provisionEok": 5201,
         "operatingIncomeEok": 21545,
         "cirPct": 36.62,
-        "nonInterestSharePct": 28.34
+        "nonInterestSharePct": 28.34,
+        "nonInterestBreakdown": {
+          "netFeeEok": 9408,
+          "insuranceEok": -1472,
+          "securitiesFxDerivEok": 9347,
+          "otherOperatingEok": -5324
+        }
       },
       "assetQualityDetail": {
         "nonAccrualEok": 35244,
@@ -2425,7 +2497,13 @@
         "provisionEok": 9764,
         "operatingIncomeEok": 46307,
         "cirPct": 36.45,
-        "nonInterestSharePct": 30.2
+        "nonInterestSharePct": 30.2,
+        "nonInterestBreakdown": {
+          "netFeeEok": 21298,
+          "insuranceEok": -19579,
+          "securitiesFxDerivEok": 35670,
+          "otherOperatingEok": -10742
+        }
       },
       "assetQualityDetail": {
         "nonAccrualEok": 34589,
@@ -2626,7 +2704,13 @@
         "provisionEok": 14377,
         "operatingIncomeEok": 65406,
         "cirPct": 37.58,
-        "nonInterestSharePct": 26.86
+        "nonInterestSharePct": 26.86,
+        "nonInterestBreakdown": {
+          "netFeeEok": 29735,
+          "insuranceEok": -9302,
+          "securitiesFxDerivEok": 30153,
+          "otherOperatingEok": -16258
+        }
       },
       "assetQualityDetail": {
         "nonAccrualEok": 34084,
@@ -2824,7 +2908,13 @@
         "provisionEok": 2972,
         "operatingIncomeEok": 14889,
         "cirPct": 39.02,
-        "nonInterestSharePct": 22.41
+        "nonInterestSharePct": 22.41,
+        "nonInterestBreakdown": {
+          "netFeeEok": 6468,
+          "insuranceEok": null,
+          "securitiesFxDerivEok": 4747,
+          "otherOperatingEok": -4652
+        }
       },
       "assetQualityDetail": {
         "nonAccrualEok": 22482,
@@ -3033,7 +3123,13 @@
         "provisionEok": 6339,
         "operatingIncomeEok": 29822,
         "cirPct": 38.54,
-        "nonInterestSharePct": 23.7
+        "nonInterestSharePct": 23.7,
+        "nonInterestBreakdown": {
+          "netFeeEok": 13345,
+          "insuranceEok": null,
+          "securitiesFxDerivEok": 9970,
+          "otherOperatingEok": -9373
+        }
       },
       "assetQualityDetail": {
         "nonAccrualEok": 24376,
@@ -3242,7 +3338,13 @@
         "provisionEok": 9231,
         "operatingIncomeEok": 44605,
         "cirPct": 38.8,
-        "nonInterestSharePct": 22.92
+        "nonInterestSharePct": 22.92,
+        "nonInterestBreakdown": {
+          "netFeeEok": 20230,
+          "insuranceEok": null,
+          "securitiesFxDerivEok": 14219,
+          "otherOperatingEok": -14284
+        }
       },
       "assetQualityDetail": {
         "nonAccrualEok": 24944,
@@ -3451,7 +3553,13 @@
         "provisionEok": 12918,
         "operatingIncomeEok": 53509,
         "cirPct": 41.37,
-        "nonInterestSharePct": 19.12
+        "nonInterestSharePct": 19.12,
+        "nonInterestBreakdown": {
+          "netFeeEok": 27190,
+          "insuranceEok": null,
+          "securitiesFxDerivEok": 14042,
+          "otherOperatingEok": -19563
+        }
       },
       "assetQualityDetail": {
         "nonAccrualEok": 23208,
@@ -3660,7 +3768,13 @@
         "provisionEok": 2301,
         "operatingIncomeEok": 16536,
         "cirPct": 38.88,
-        "nonInterestSharePct": 18.71
+        "nonInterestSharePct": 18.71,
+        "nonInterestBreakdown": {
+          "netFeeEok": 7712,
+          "insuranceEok": null,
+          "securitiesFxDerivEok": 2898,
+          "otherOperatingEok": -4842
+        }
       },
       "assetQualityDetail": {
         "nonAccrualEok": 25135,
@@ -3869,7 +3983,13 @@
         "provisionEok": 6638,
         "operatingIncomeEok": 32480,
         "cirPct": 38.89,
-        "nonInterestSharePct": 24.88
+        "nonInterestSharePct": 24.88,
+        "nonInterestBreakdown": {
+          "netFeeEok": 16648,
+          "insuranceEok": -232,
+          "securitiesFxDerivEok": 9347,
+          "otherOperatingEok": -9838
+        }
       },
       "assetQualityDetail": {
         "nonAccrualEok": 31964,
@@ -4078,7 +4198,13 @@
         "provisionEok": 10215,
         "operatingIncomeEok": 48793,
         "cirPct": 38.56,
-        "nonInterestSharePct": 22.08
+        "nonInterestSharePct": 22.08,
+        "nonInterestBreakdown": {
+          "netFeeEok": 24394,
+          "insuranceEok": -240,
+          "securitiesFxDerivEok": 12588,
+          "otherOperatingEok": -15532
+        }
       },
       "assetQualityDetail": {
         "nonAccrualEok": 32024,
@@ -4322,7 +4448,13 @@
         "provisionEok": 4560,
         "operatingIncomeEok": 8693,
         "cirPct": 49.64,
-        "nonInterestSharePct": 14.42
+        "nonInterestSharePct": 14.42,
+        "nonInterestBreakdown": {
+          "netFeeEok": 5114,
+          "insuranceEok": null,
+          "securitiesFxDerivEok": 3217,
+          "otherOperatingEok": -4536
+        }
       },
       "balanceSheet": {
         "totalAssetsEok": 5326963,
@@ -4466,7 +4598,13 @@
         "provisionEok": 9433,
         "operatingIncomeEok": 19777,
         "cirPct": 45.91,
-        "nonInterestSharePct": 16.41
+        "nonInterestSharePct": 16.41,
+        "nonInterestBreakdown": {
+          "netFeeEok": 10338,
+          "insuranceEok": null,
+          "securitiesFxDerivEok": 8119,
+          "otherOperatingEok": -9594
+        }
       },
       "assetQualityDetail": {
         "nonAccrualEok": 23315,
@@ -4644,7 +4782,13 @@
         "provisionEok": 15190,
         "operatingIncomeEok": 29657,
         "cirPct": 45.13,
-        "nonInterestSharePct": 17.66
+        "nonInterestSharePct": 17.66,
+        "nonInterestBreakdown": {
+          "netFeeEok": 15974,
+          "insuranceEok": -1229,
+          "securitiesFxDerivEok": 13690,
+          "otherOperatingEok": -14002
+        }
       },
       "assetQualityDetail": {
         "nonAccrualEok": 24224,
@@ -4846,7 +4990,13 @@
         "provisionEok": 21028,
         "operatingIncomeEok": 36748,
         "cirPct": 47.27,
-        "nonInterestSharePct": 17.58
+        "nonInterestSharePct": 17.58,
+        "nonInterestBreakdown": {
+          "netFeeEok": 21604,
+          "insuranceEok": 1039,
+          "securitiesFxDerivEok": 18640,
+          "otherOperatingEok": -22019
+        }
       },
       "assetQualityDetail": {
         "nonAccrualEok": 21723,
@@ -5048,7 +5198,13 @@
         "provisionEok": 5268,
         "operatingIncomeEok": 8082,
         "cirPct": 51.59,
-        "nonInterestSharePct": 16.48
+        "nonInterestSharePct": 16.48,
+        "nonInterestBreakdown": {
+          "netFeeEok": 5768,
+          "insuranceEok": 675,
+          "securitiesFxDerivEok": 4454,
+          "otherOperatingEok": -6351
+        }
       },
       "assetQualityDetail": {
         "nonAccrualEok": 23993,
@@ -5250,7 +5406,13 @@
         "provisionEok": 9660,
         "operatingIncomeEok": 21238,
         "cirPct": 46.01,
-        "nonInterestSharePct": 18.58
+        "nonInterestSharePct": 18.58,
+        "nonInterestBreakdown": {
+          "netFeeEok": 12788,
+          "insuranceEok": 835,
+          "securitiesFxDerivEok": 18517,
+          "otherOperatingEok": -21510
+        }
       },
       "assetQualityDetail": {
         "nonAccrualEok": 27549,
@@ -5452,7 +5614,13 @@
         "provisionEok": 12800,
         "operatingIncomeEok": 35428,
         "cirPct": 44.44,
-        "nonInterestSharePct": 18.94
+        "nonInterestSharePct": 18.94,
+        "nonInterestBreakdown": {
+          "netFeeEok": 18980,
+          "insuranceEok": 1473,
+          "securitiesFxDerivEok": 17374,
+          "otherOperatingEok": -21383
+        }
       },
       "assetQualityDetail": {
         "nonAccrualEok": 28366,
@@ -5644,7 +5812,13 @@
         "provisionEok": 2211,
         "operatingIncomeEok": 12870,
         "cirPct": 44.89,
-        "nonInterestSharePct": 24.56
+        "nonInterestSharePct": 24.56,
+        "nonInterestBreakdown": {
+          "netFeeEok": 4758,
+          "insuranceEok": 750,
+          "securitiesFxDerivEok": 3478,
+          "otherOperatingEok": -2265
+        }
       },
       "assetQualityDetail": {
         "nonAccrualEok": 19994,
@@ -5834,7 +6008,13 @@
         "provisionEok": 3312,
         "operatingIncomeEok": 28092,
         "cirPct": 44.12,
-        "nonInterestSharePct": 27.09
+        "nonInterestSharePct": 27.09,
+        "nonInterestBreakdown": {
+          "netFeeEok": 9822,
+          "insuranceEok": 1928,
+          "securitiesFxDerivEok": 10417,
+          "otherOperatingEok": -6943
+        }
       },
       "assetQualityDetail": {
         "nonAccrualEok": 16196,
@@ -6012,7 +6192,13 @@
         "provisionEok": 4931,
         "operatingIncomeEok": 39750,
         "cirPct": 46.68,
-        "nonInterestSharePct": 26.17
+        "nonInterestSharePct": 26.17,
+        "nonInterestBreakdown": {
+          "netFeeEok": 15071,
+          "insuranceEok": 3168,
+          "securitiesFxDerivEok": 14116,
+          "otherOperatingEok": -10422
+        }
       },
       "assetQualityDetail": {
         "nonAccrualEok": 15549,
@@ -6187,7 +6373,13 @@
         "provisionEok": 6572,
         "operatingIncomeEok": 48960,
         "cirPct": 49.74,
-        "nonInterestSharePct": 23.87
+        "nonInterestSharePct": 23.87,
+        "nonInterestBreakdown": {
+          "netFeeEok": 20727,
+          "insuranceEok": 3638,
+          "securitiesFxDerivEok": 16239,
+          "otherOperatingEok": -14227
+        }
       },
       "assetQualityDetail": {
         "nonAccrualEok": 11597,
@@ -6363,7 +6555,13 @@
         "provisionEok": 1554,
         "operatingIncomeEok": 16111,
         "cirPct": 45.05,
-        "nonInterestSharePct": 31.12
+        "nonInterestSharePct": 31.12,
+        "nonInterestBreakdown": {
+          "netFeeEok": 7637,
+          "insuranceEok": 970,
+          "securitiesFxDerivEok": 3562,
+          "otherOperatingEok": -2163
+        }
       },
       "assetQualityDetail": {
         "nonAccrualEok": 19219,
@@ -6541,7 +6739,13 @@
         "provisionEok": 4088,
         "operatingIncomeEok": 32016,
         "cirPct": 45.07,
-        "nonInterestSharePct": 32.42
+        "nonInterestSharePct": 32.42,
+        "nonInterestBreakdown": {
+          "netFeeEok": 16814,
+          "insuranceEok": 1713,
+          "securitiesFxDerivEok": 9196,
+          "otherOperatingEok": -6412
+        }
       },
       "assetQualityDetail": {
         "nonAccrualEok": 18567,
@@ -6719,7 +6923,13 @@
         "provisionEok": 4036,
         "operatingIncomeEok": 46114,
         "cirPct": 47.58,
-        "nonInterestSharePct": 30.49
+        "nonInterestSharePct": 30.49,
+        "nonInterestBreakdown": {
+          "netFeeEok": 23496,
+          "insuranceEok": 3186,
+          "securitiesFxDerivEok": 14853,
+          "otherOperatingEok": -12363
+        }
       },
       "assetQualityDetail": {
         "nonAccrualEok": 19265,

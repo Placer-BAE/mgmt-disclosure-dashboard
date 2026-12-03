@@ -92,6 +92,12 @@ export interface QuarterlySnapshot {
     operatingIncomeEok: number;
     cirPct: number;
     nonInterestSharePct: number;
+    nonInterestBreakdown?: {
+      netFeeEok: number;
+      insuranceEok: number | null;
+      securitiesFxDerivEok: number;
+      otherOperatingEok: number;
+    };
   };
   balanceSheet?: {
     totalAssetsEok: number;
