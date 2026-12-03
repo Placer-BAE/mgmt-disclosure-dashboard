@@ -320,12 +320,12 @@ export function App() {
                 />
                 <MetricItem
                   label="비은행 이익 기여도"
-                  value={`${formatFixed(metrics.nonBankProfitRatioPct, 1)}%`}
-                  sub={
-                    selectedQuarter === '2026-2Q'
-                      ? '2026년 상반기 흑자 자회사 기준'
-                      : '2026년 상반기(2Q) 고정 기준'
+                  value={
+                    qoq.nonBankProfitRatioPct !== null
+                      ? `${formatFixed(qoq.nonBankProfitRatioPct, 1)}%`
+                      : '미제공'
                   }
+                  sub={`${selectedQuarter} 흑자 자회사 기준`}
                 />
               </div>
 
@@ -415,25 +415,22 @@ export function App() {
                 </section>
               </div>
 
-              <div className="space-y-2">
-                {selectedQuarter !== '2026-2Q' && (
-                  <div className="rounded-lg border border-[#FDE68A] bg-[#FFFBEB] px-3.5 py-2 text-[11.5px] text-[#92400E]">
-                    자회사별 당기순이익 및 비은행 이익 기여도는 <strong>2026년 상반기(2Q 누적)</strong> 별도 공시 기준 고정 데이터입니다 (현재 선택 분기: {selectedQuarter}).
-                  </div>
-                )}
-                <HorizontalBarList
-                  title={`${raw.name} 자회사별 당기순이익`}
-                  subtitle="2026년 상반기(6월 말) 별도 기준 · 은행·카드·증권·생보·손보·캐피탈 순"
-                  badgeText={`지배순익 ${formatEok(raw.netIncomeAttrEok)}`}
-                  items={metrics.subsidiaryShares.map((sub) => ({
-                    name: sub.name,
-                    detail: sub.note,
-                    valueLabel: formatEok(sub.profitEok),
-                    sharePct: sub.sharePct,
-                    color: sub.color,
-                  }))}
-                />
-              </div>
+              <HorizontalBarList
+                title={`${raw.name} 자회사별 당기순이익 (${selectedQuarter})`}
+                subtitle={`${QUARTER_LABELS[selectedQuarter]} 누적 기준 · 은행·카드·증권·생보·손보·캐피탈 순`}
+                badgeText={
+                  qoq.netIncomeCumEok !== null
+                    ? `지배순익 ${formatEok(qoq.netIncomeCumEok)}`
+                    : undefined
+                }
+                items={qoq.subsidiaryShares.map((sub) => ({
+                  name: sub.name,
+                  detail: sub.note,
+                  valueLabel: formatEok(sub.profitEok),
+                  sharePct: sub.sharePct,
+                  color: sub.color,
+                }))}
+              />
             </div>
           )}
 

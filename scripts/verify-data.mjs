@@ -132,6 +132,10 @@ for (const id of requiredHoldings) {
         process.exit(1);
       }
     }
+    if (!Array.isArray(rec.subsidiaries) || rec.subsidiaries.length === 0) {
+      console.error(`Missing quarterly subsidiaries for ${id} ${q}`);
+      process.exit(1);
+    }
   }
 }
 

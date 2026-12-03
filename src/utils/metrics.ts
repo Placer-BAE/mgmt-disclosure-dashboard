@@ -142,6 +142,30 @@ export function computeQuarterComparison(
     })
     .filter((x): x is { quarter: string; cet1Pct: number } => x !== null);
 
+  const rawSubs = current?.subsidiaries ?? [];
+  const positiveSubSum = rawSubs.reduce(
+    (acc, item) => acc + (item.profitEok > 0 ? item.profitEok : 0),
+    0,
+  );
+  const subsidiaryShares = rawSubs.map((item) => ({
+    ...item,
+    sharePct:
+      item.profitEok > 0 && positiveSubSum > 0
+        ? roundTo((item.profitEok / positiveSubSum) * 100, 1)
+        : 0,
+  }));
+  const positiveBankSum = rawSubs.reduce(
+    (acc, item) =>
+      item.profitEok > 0 && item.name.includes('은행') && !item.name.includes('저축은행')
+        ? acc + item.profitEok
+        : acc,
+    0,
+  );
+  const nonBankProfitRatioPct =
+    positiveSubSum > 0
+      ? roundTo(((positiveSubSum - positiveBankSum) / positiveSubSum) * 100, 1)
+      : null;
+
   return {
     quarter,
     prevQuarter,
@@ -170,6 +194,8 @@ export function computeQuarterComparison(
     totalLoansEok: current?.totalLoansEok ?? null,
     qoqWaterfall,
     cet1SeriesUpToQuarter,
+    subsidiaryShares,
+    nonBankProfitRatioPct,
   };
 }
 

@@ -128,8 +128,12 @@ export function HoldingReportView({
             />
             <ReportRow
               label="비은행 이익 기여도"
-              value={`${formatFixed(metrics.nonBankProfitRatioPct, 1)}%`}
-              sub={selectedQuarter === '2026-2Q' ? '2026년 상반기 기준' : '2026년 상반기(2Q) 고정'}
+              value={
+                qoq.nonBankProfitRatioPct !== null
+                  ? `${formatFixed(qoq.nonBankProfitRatioPct, 1)}%`
+                  : `${formatFixed(metrics.nonBankProfitRatioPct, 1)}%`
+              }
+              sub={`${selectedQuarter} 누적 기준`}
             />
           </dl>
         </section>

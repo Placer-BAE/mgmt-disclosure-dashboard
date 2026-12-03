@@ -6,7 +6,7 @@ import type {
   QuarterComparisonMetrics,
   QuarterId,
 } from '../types/holding';
-import { formatEok, formatFixed } from '../utils/metrics';
+import { formatEok, formatFixed, QUARTER_LABELS } from '../utils/metrics';
 import { HoldingLogo } from './HoldingLogo';
 import { InfoPopover } from './InfoPopover';
 
@@ -37,8 +37,11 @@ function classifySector(name: string, note?: string): SectorKey | null {
   return null;
 }
 
-function sumSectorProfit(raw: HoldingRawData, sector: SectorKey): number | null {
-  const matched = raw.subsidiaries.filter((s) => classifySector(s.name, s.note) === sector);
+function sumSectorProfit(
+  subsidiaries: HoldingRawData['subsidiaries'],
+  sector: SectorKey,
+): number | null {
+  const matched = subsidiaries.filter((s) => classifySector(s.name, s.note) === sector);
   if (matched.length === 0) return null;
   return matched.reduce((acc, s) => acc + s.profitEok, 0);
 }
@@ -318,23 +321,18 @@ export function OverviewDetailView({
             <div>
               <div className="flex items-center gap-1.5 flex-wrap">
                 <h3 className="text-base font-bold text-[#131722]">5대 지주 업권별 핵심 자회사 순이익 비교</h3>
-                {selectedQuarter && selectedQuarter !== '2026-2Q' && (
-                  <span className="rounded bg-[#FFFBEB] border border-[#FDE68A] px-2 py-0.5 text-[11px] font-semibold text-[#B45309]">
-                    2026년 상반기 고정
-                  </span>
-                )}
                 <InfoPopover
                   title="업권별 집계 기준 안내"
                   items={[
                     '신한금융 은행 열 및 비은행 기여도는 신한은행·제주은행 합산 기준입니다.',
-                    '우리금융 생명보험은 동양생명·ABL생명 합산 기준입니다.',
+                    '우리금융 생명보험은 동양생명·ABL생명 합산 기준입니다(2025년 7월 편입 이후 반영).',
                     'NH농협금융은 카드 부문이 NH농협은행 내 사업부로 포함되어 있어 카드 열이 하이픈(-)으로 표기됩니다.',
-                    '자회사별 별도 순이익은 2026년 상반기(2Q 누적) 공시 기준으로 고정 제공됩니다.',
+                    'KB금융 2025.3Q·2026.3Q는 경영공시 원문이 이미지 파일이어서 DART 분기보고서 종속기업 요약재무정보 기준이 반영되어 있습니다.',
                   ]}
                 />
               </div>
               <p className="text-xs text-[#6A6D78] mt-0.5">
-                2026년 상반기(6월 말) 별도 기준 · 은행·카드·증권·생명보험·손해보험·캐피탈 업권 합산 비교
+                {selectedQuarter ? `${QUARTER_LABELS[selectedQuarter]} 누적 기준` : '누적 기준'} · 은행·카드·증권·생명보험·손해보험·캐피탈 업권 합산 비교
               </p>
             </div>
           </div>
@@ -355,9 +353,10 @@ export function OverviewDetailView({
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#F0F3FA] text-[13px]">
-                {rows.map(({ raw, metrics }) => {
+                {rows.map(({ raw, qoq }) => {
                   const active = raw.id === selectedId;
                   const sectors: SectorKey[] = ['bank', 'card', 'sec', 'life', 'nonlife', 'capital'];
+                  const subs = qoq.current?.subsidiaries ?? raw.subsidiaries;
                   return (
                     <tr
                       key={raw.id}
@@ -373,7 +372,7 @@ export function OverviewDetailView({
                         </div>
                       </td>
                       {sectors.map((sec) => {
-                        const v = sumSectorProfit(raw, sec);
+                        const v = sumSectorProfit(subs, sec);
                         return (
                           <td
                             key={sec}
@@ -392,10 +391,14 @@ export function OverviewDetailView({
                         );
                       })}
                       <td className="py-3 px-2.5 text-right tabular-nums font-semibold text-[#2962FF] whitespace-nowrap">
-                        {formatFixed(metrics.nonBankProfitRatioPct, 1)}%
+                        {qoq.nonBankProfitRatioPct !== null
+                          ? `${formatFixed(qoq.nonBankProfitRatioPct, 1)}%`
+                          : '-'}
                       </td>
                       <td className="py-3 pl-2.5 text-right tabular-nums font-bold text-[#131722] whitespace-nowrap">
-                        {formatEok(raw.netIncomeAttrEok)}
+                        {qoq.netIncomeCumEok !== null
+                          ? formatEok(qoq.netIncomeCumEok)
+                          : formatEok(raw.netIncomeAttrEok)}
                       </td>
                     </tr>
                   );

@@ -128,6 +128,7 @@ export interface QuarterlySnapshot {
     otherEok: number;
     totalEok: number;
   };
+  subsidiaries?: SubsidiaryProfitRaw[];
 }
 
 export interface SubsidiaryProfitRaw {
@@ -259,4 +260,6 @@ export interface QuarterComparisonMetrics {
   totalLoansEok: number | null;
   qoqWaterfall: CapitalWaterfallItem[];
   cet1SeriesUpToQuarter: { quarter: string; cet1Pct: number }[];
+  subsidiaryShares: Array<SubsidiaryProfitRaw & { sharePct: number }>;
+  nonBankProfitRatioPct: number | null;
 }
