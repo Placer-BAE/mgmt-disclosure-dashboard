@@ -1409,13 +1409,32 @@ export function App() {
 
         <MetricsGlossary activeTab={activeTab} />
 
-        <footer className="pt-4 pb-24 border-t border-[#E0E3EB] space-y-1.5 text-[11px] text-[#787B86]">
-          <div className="flex flex-wrap items-center justify-between gap-2">
+        <footer className="pt-5 pb-24 border-t border-[#E0E3EB] space-y-2.5 text-[11px] text-[#787B86]">
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
             <span>출처: 각 금융지주회사 분기별 경영공시 및 DART 정기보고서 (2025.1Q ~ 2026.3Q)</span>
+            <a
+              href="https://docs.google.com/forms/d/e/1FAIpQLScOuCO73lt-3djhp4C4TR-rMlueNGwGeZFb5ILrR73tNpaQUw/viewform"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-full border border-[#D1D4DC] bg-[#F8F9FD] px-3 py-1 text-[11px] font-semibold text-[#131722] transition-colors hover:border-[#2962FF] hover:bg-[#F0F3FA] hover:text-[#2962FF]"
+            >
+              <span>오류 제보 · 개선 제안</span>
+              <span aria-hidden="true" className="text-[10px]">↗</span>
+            </a>
           </div>
-          <p className="text-[#9598A1]">
+          <p className="text-[#9598A1] leading-relaxed">
             본 대시보드는 각 금융지주 공식 경영공시·DART 보고서 기반의 참고용 자료이며, 투자 권유나 법적 효력을 갖지 않습니다. 공식 수치 확인은 원문 공시를 우선합니다.
           </p>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-1 text-[11px] text-[#787B86]">
+            <span className="font-medium text-[#434651]">© 2026 배건희. All rights reserved.</span>
+            <span aria-hidden="true" className="text-[#D1D4DC]">·</span>
+            <a
+              href="mailto:bgh6825@gmail.com"
+              className="hover:text-[#2962FF] hover:underline transition-colors"
+            >
+              bgh6825@gmail.com
+            </a>
+          </div>
         </footer>
       </div>
 
