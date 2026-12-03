@@ -51,8 +51,6 @@ export function HoldingReportView({
 
   const eqRatio =
     bs && bs.totalAssetsEok > 0 ? (bs.totalEquityEok / bs.totalAssetsEok) * 100 : null;
-  const debtRatio =
-    bs && bs.totalEquityEok > 0 ? (bs.totalLiabilitiesEok / bs.totalEquityEok) * 100 : null;
 
   return (
     <div className="space-y-8">
@@ -170,12 +168,8 @@ export function HoldingReportView({
               value={bs?.depositsEok ? formatEok(bs.depositsEok) : '미제공'}
             />
             <ReportRow
-              label="자기자본비율 / 부채비율"
-              value={
-                eqRatio !== null && debtRatio !== null
-                  ? `${formatFixed(eqRatio, 2)}% / ${formatFixed(debtRatio, 0)}%`
-                  : '미제공'
-              }
+              label="자기자본비율"
+              value={eqRatio !== null ? `${formatFixed(eqRatio, 2)}%` : '미제공'}
             />
           </dl>
         </section>

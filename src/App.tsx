@@ -400,10 +400,6 @@ export function App() {
                           '자기자본비율',
                           `${formatFixed((qoq.current.balanceSheet.totalEquityEok / qoq.current.balanceSheet.totalAssetsEok) * 100, 2)}%`,
                         ],
-                        [
-                          '부채비율',
-                          `${formatFixed((qoq.current.balanceSheet.totalLiabilitiesEok / qoq.current.balanceSheet.totalEquityEok) * 100, 0)}%`,
-                        ],
                       ].map(([k, v]) => (
                         <div key={k} className="flex justify-between py-2">
                           <dt className="text-[#6A6D78]">{k}</dt>

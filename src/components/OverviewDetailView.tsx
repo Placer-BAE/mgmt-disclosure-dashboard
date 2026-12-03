@@ -9,7 +9,7 @@ import type {
   QuarterId,
   SubsidiaryBasis,
 } from '../types/holding';
-import { formatEok, formatFixed, QUARTER_LABELS } from '../utils/metrics';
+import { formatEok, formatFixed } from '../utils/metrics';
 import { HoldingLogo } from './HoldingLogo';
 import { InfoPopover } from './InfoPopover';
 
@@ -431,12 +431,12 @@ export function OverviewDetailView({
                       ({ raw, qoq }) =>
                         `${raw.shortName}: ${qoq.current?.sources?.balanceSheet ?? '해당 분기 미제공'}`,
                     ),
-                    '자기자본비율 = 연결 자본총계 ÷ 연결 총자산, 부채비율 = 연결 총부채 ÷ 연결 자본총계 기준입니다.',
+                    '자기자본비율 = 연결 자본총계 ÷ 연결 총자산 기준입니다.',
                   ]}
                 />
               </div>
               <p className="text-xs text-[#6A6D78] mt-0.5">
-                연결재무상태표 기말 기준 · 자기자본비율 = 자본총계 ÷ 자산총계 · 부채비율 = 부채총계 ÷ 자본총계
+                연결재무상태표 기말 기준 (자기자본비율 = 자본총계 ÷ 자산총계)
               </p>
             </div>
           </div>
@@ -452,8 +452,7 @@ export function OverviewDetailView({
                   <th className="py-2.5 px-2.5 text-right">지배주주지분</th>
                   <th className="py-2.5 px-2.5 text-right">예수부채</th>
                   <th className="py-2.5 px-2.5 text-right">차입·사채</th>
-                  <th className="py-2.5 px-2.5 text-right">자기자본비율</th>
-                  <th className="py-2.5 pl-2.5 text-right">부채비율</th>
+                  <th className="py-2.5 pl-2.5 text-right">자기자본비율</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#F0F3FA] text-[13px]">
@@ -462,8 +461,6 @@ export function OverviewDetailView({
                   const bs = qoq.current?.balanceSheet;
                   const eqRatio =
                     bs && bs.totalAssetsEok > 0 ? (bs.totalEquityEok / bs.totalAssetsEok) * 100 : null;
-                  const debtRatio =
-                    bs && bs.totalEquityEok > 0 ? (bs.totalLiabilitiesEok / bs.totalEquityEok) * 100 : null;
 
                   return (
                     <tr
@@ -497,11 +494,8 @@ export function OverviewDetailView({
                       <td className="py-3 px-2.5 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
                         {bs?.borrowingsAndBondsEok ? formatEok(bs.borrowingsAndBondsEok) : '-'}
                       </td>
-                      <td className="py-3 px-2.5 text-right tabular-nums font-semibold text-[#089981] whitespace-nowrap">
+                      <td className="py-3 pl-2.5 text-right tabular-nums font-semibold text-[#089981] whitespace-nowrap">
                         {eqRatio !== null ? `${formatFixed(eqRatio, 2)}%` : '-'}
-                      </td>
-                      <td className="py-3 pl-2.5 text-right tabular-nums text-[#131722] whitespace-nowrap">
-                        {debtRatio !== null ? `${formatFixed(debtRatio, 0)}%` : '-'}
                       </td>
                     </tr>
                   );
@@ -517,8 +511,13 @@ export function OverviewDetailView({
         <section>
           <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
             <div>
-              <div className="flex items-center gap-1.5 flex-wrap">
+              <div className="flex items-center gap-2 flex-wrap">
                 <h3 className="text-base font-bold text-[#131722]">5대 지주 업권별 핵심 자회사 순이익 비교</h3>
+                {quarterBadge && (
+                  <span className="rounded-full bg-[#F0F3FA] px-2.5 py-0.5 text-[11px] font-semibold text-[#2962FF]">
+                    {quarterBadge}
+                  </span>
+                )}
                 <InfoPopover
                   title="업권별 집계 및 지분율 기준 안내"
                   items={[
@@ -530,9 +529,10 @@ export function OverviewDetailView({
                   ]}
                 />
               </div>
-              <p className="text-xs text-[#6A6D78] mt-0.5">
-                {selectedQuarter ? `${QUARTER_LABELS[selectedQuarter]} 누적 기준` : '누적 기준'} ·{' '}
-                {subsidiaryBasis === 'ownership' ? '지주 보유 지분율 반영' : '자회사 별도 100% 기준'} · 업권 합산 비교
+              <p className="text-xs text-[#6A6D78] mt-1">
+                {subsidiaryBasis === 'ownership'
+                  ? '지주 보유 지분율 반영 기준 업권별 합산 비교'
+                  : '자회사 별도 100% 기준 업권별 합산 비교'}
               </p>
             </div>
             {onChangeSubsidiaryBasis && (

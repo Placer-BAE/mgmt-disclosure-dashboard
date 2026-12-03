@@ -44,9 +44,9 @@ const CHAPTER_GLOSSARY: Record<DashboardTab, { title: string; subtitle: string; 
         meaning: '은행 외 카드·증권·보험·캐피탈 등 비은행 계열사의 이익 기여 비중입니다.',
       },
       {
-        term: '자기자본비율 / 부채비율',
-        formula: '자본총계 ÷ 자산총계 / 부채총계 ÷ 자본총계 × 100',
-        meaning: '연결재무상태표 기준 재무 안정성과 레버리지 구조를 보여줍니다.',
+        term: '자기자본비율',
+        formula: '자본총계 ÷ 자산총계 × 100',
+        meaning: '연결재무상태표 기준 총자산 대비 자기자본 비중으로 재무 안정성을 보여줍니다.',
       },
     ],
   },
