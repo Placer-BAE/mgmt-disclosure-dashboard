@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { formatFixed } from '../utils/metrics';
 
 export interface BarListItem {
@@ -12,22 +13,32 @@ interface HorizontalBarListProps {
   title: string;
   subtitle?: string;
   badgeText?: string;
+  headerRight?: ReactNode;
   items: BarListItem[];
 }
 
-export function HorizontalBarList({ title, subtitle, badgeText, items }: HorizontalBarListProps) {
+export function HorizontalBarList({
+  title,
+  subtitle,
+  badgeText,
+  headerRight,
+  items,
+}: HorizontalBarListProps) {
   return (
     <section className="py-1">
-      <div className="flex items-baseline justify-between gap-2 pb-3 border-b border-[#E0E3EB]">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E0E3EB]">
         <div>
           <h3 className="text-base font-bold text-[#131722] tracking-tight">{title}</h3>
           {subtitle && <p className="text-xs text-[#6A6D78] mt-0.5">{subtitle}</p>}
         </div>
-        {badgeText && (
-          <span className="shrink-0 text-xs font-semibold text-[#6A6D78] tabular-nums whitespace-nowrap">
-            {badgeText}
-          </span>
-        )}
+        <div className="flex items-center gap-3 shrink-0">
+          {headerRight}
+          {badgeText && (
+            <span className="shrink-0 text-xs font-semibold text-[#6A6D78] tabular-nums whitespace-nowrap">
+              {badgeText}
+            </span>
+          )}
+        </div>
       </div>
 
       <div className="divide-y divide-[#F0F3FA]">

@@ -25,6 +25,7 @@ import type {
   HoldingRawData,
   QuarterId,
   QuarterlySnapshot,
+  SubsidiaryBasis,
 } from './types/holding';
 import {
   computeHoldingMetrics,
@@ -58,6 +59,7 @@ export function App() {
   const [selectedId, setSelectedId] = useState<HoldingId>('KB');
   const [activeTab, setActiveTab] = useState<DashboardTab>('overview');
   const [comparisonSection, setComparisonSection] = useState<ComparisonSection>('summary');
+  const [subsidiaryBasis, setSubsidiaryBasis] = useState<SubsidiaryBasis>('standalone');
   const [cet1DetailIdx, setCet1DetailIdx] = useState<number | null>(null);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const holdingRefs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -86,9 +88,9 @@ export function App() {
       holdings.map((raw) => ({
         raw,
         metrics: computeHoldingMetrics(raw),
-        qoq: computeQuarterComparison(raw.id, selectedQuarter),
+        qoq: computeQuarterComparison(raw.id, selectedQuarter, subsidiaryBasis),
       })),
-    [holdings, selectedQuarter],
+    [holdings, selectedQuarter, subsidiaryBasis],
   );
 
   const filteredList = computedList;
@@ -325,7 +327,7 @@ export function App() {
                       ? `${formatFixed(qoq.nonBankProfitRatioPct, 1)}%`
                       : '미제공'
                   }
-                  sub={`${selectedQuarter} 흑자 자회사 기준`}
+                  sub={`${selectedQuarter} · ${subsidiaryBasis === 'ownership' ? '지분율 반영' : '별도 100%'}`}
                 />
               </div>
 
@@ -417,15 +419,50 @@ export function App() {
 
               <HorizontalBarList
                 title={`${raw.name} 자회사별 당기순이익 (${selectedQuarter})`}
-                subtitle={`${QUARTER_LABELS[selectedQuarter]} 누적 기준 · 은행·카드·증권·생보·손보·캐피탈 순`}
+                subtitle={`${QUARTER_LABELS[selectedQuarter]} 누적 · ${
+                  subsidiaryBasis === 'ownership' ? '지주 보유 지분율 반영' : '자회사 별도 100% 기준'
+                }`}
                 badgeText={
                   qoq.netIncomeCumEok !== null
                     ? `지배순익 ${formatEok(qoq.netIncomeCumEok)}`
                     : undefined
                 }
+                headerRight={
+                  <div
+                    role="group"
+                    aria-label="자회사 순이익 산출 기준"
+                    className="inline-flex rounded-full bg-[#F0F3FA] p-0.5 text-[11px] font-semibold"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setSubsidiaryBasis('standalone')}
+                      className={`rounded-full px-2.5 py-1 transition-colors cursor-pointer ${
+                        subsidiaryBasis === 'standalone'
+                          ? 'bg-[#131722] text-white'
+                          : 'text-[#6A6D78] hover:text-[#131722]'
+                      }`}
+                    >
+                      별도 100%
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSubsidiaryBasis('ownership')}
+                      className={`rounded-full px-2.5 py-1 transition-colors cursor-pointer ${
+                        subsidiaryBasis === 'ownership'
+                          ? 'bg-[#131722] text-white'
+                          : 'text-[#6A6D78] hover:text-[#131722]'
+                      }`}
+                    >
+                      지분율 반영
+                    </button>
+                  </div>
+                }
                 items={qoq.subsidiaryShares.map((sub) => ({
                   name: sub.name,
-                  detail: sub.note,
+                  detail:
+                    subsidiaryBasis === 'ownership' && sub.ownershipPct < 100
+                      ? `${sub.note ? `${sub.note} · ` : ''}지분 ${formatFixed(sub.ownershipPct, 2)}%`
+                      : sub.note,
                   valueLabel: formatEok(sub.profitEok),
                   sharePct: sub.sharePct,
                   color: sub.color,
@@ -1258,11 +1295,13 @@ export function App() {
                     onSelectHolding={handleSelectHolding}
                   />
                   <OverviewDetailView
-                    key={`${selectedQuarter}-subsidiaries`}
+                    key={`${selectedQuarter}-${subsidiaryBasis}-subsidiaries`}
                     section="subsidiaries"
                     rows={filteredList}
                     selectedId={raw.id}
                     selectedQuarter={selectedQuarter}
+                    subsidiaryBasis={subsidiaryBasis}
+                    onChangeSubsidiaryBasis={setSubsidiaryBasis}
                     onSelectHolding={handleSelectHolding}
                   />
                 </div>
@@ -1366,6 +1405,7 @@ export function App() {
               metrics={metrics}
               qoq={qoq}
               selectedQuarter={selectedQuarter}
+              subsidiaryBasis={subsidiaryBasis}
             />
           )}
         </main>

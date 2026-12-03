@@ -7,6 +7,7 @@ import type {
   QuarterComparisonMetrics,
   QuarterId,
   QuarterlySnapshot,
+  SubsidiaryBasis,
 } from '../types/holding';
 
 export const QUARTER_ORDER: QuarterId[] = [
@@ -52,9 +53,37 @@ export function getPreviousQuarter(quarter: QuarterId): QuarterId | null {
   return idx > 0 ? QUARTER_ORDER[idx - 1] : null;
 }
 
+/**
+ * 각 금융지주 공식 경영공시 기준 자회사 지주 보유 지분율(%)
+ * (명시되지 않은 완전자회사는 100%)
+ */
+export function getSubsidiaryOwnershipPct(
+  holdingId: HoldingId,
+  quarter: QuarterId,
+  subName: string,
+): number {
+  if (holdingId === 'NH') {
+    if (subName === 'NH투자증권') return 60.25; // 총발행주식수 기준 (의결권 기준 63.33%)
+    if (subName === 'NH-Amundi자산운용') return 60.0;
+  }
+  if (holdingId === 'SHINHAN') {
+    if (subName === '제주은행') return 64.01;
+    if (subName === '신한EZ손해보험') return 91.72;
+  }
+  if (holdingId === 'WOORI') {
+    if (subName === '동양생명보험') {
+      if (quarter === '2026-3Q') return 100.0; // 2026년 8월 완전자회사화 완료
+      if (quarter === '2026-2Q') return 77.9;
+      return 75.34; // 2025년 7월 편입 당시 지분율
+    }
+  }
+  return 100.0;
+}
+
 export function computeQuarterComparison(
   holdingId: HoldingId,
   quarter: QuarterId,
+  subsidiaryBasis: SubsidiaryBasis = 'standalone',
 ): QuarterComparisonMetrics {
   const groupSeries = SERIES_DATA[holdingId] ?? {};
   const prevQuarter = getPreviousQuarter(quarter);
@@ -143,18 +172,30 @@ export function computeQuarterComparison(
     .filter((x): x is { quarter: string; cet1Pct: number } => x !== null);
 
   const rawSubs = current?.subsidiaries ?? [];
-  const positiveSubSum = rawSubs.reduce(
+  const adjustedSubs = rawSubs.map((item) => {
+    const ownershipPct = getSubsidiaryOwnershipPct(holdingId, quarter, item.name);
+    const profitEok =
+      subsidiaryBasis === 'ownership'
+        ? Math.round((item.profitEok * ownershipPct) / 100)
+        : item.profitEok;
+    return {
+      ...item,
+      profitEok,
+      ownershipPct,
+    };
+  });
+  const positiveSubSum = adjustedSubs.reduce(
     (acc, item) => acc + (item.profitEok > 0 ? item.profitEok : 0),
     0,
   );
-  const subsidiaryShares = rawSubs.map((item) => ({
+  const subsidiaryShares = adjustedSubs.map((item) => ({
     ...item,
     sharePct:
       item.profitEok > 0 && positiveSubSum > 0
         ? roundTo((item.profitEok / positiveSubSum) * 100, 1)
         : 0,
   }));
-  const positiveBankSum = rawSubs.reduce(
+  const positiveBankSum = adjustedSubs.reduce(
     (acc, item) =>
       item.profitEok > 0 && item.name.includes('은행') && !item.name.includes('저축은행')
         ? acc + item.profitEok

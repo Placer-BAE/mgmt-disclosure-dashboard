@@ -5,6 +5,7 @@ import type {
   OverviewDetailSection,
   QuarterComparisonMetrics,
   QuarterId,
+  SubsidiaryBasis,
 } from '../types/holding';
 import { formatEok, formatFixed, QUARTER_LABELS } from '../utils/metrics';
 import { HoldingLogo } from './HoldingLogo';
@@ -21,6 +22,8 @@ interface OverviewDetailViewProps {
   rows: OverviewDetailRow[];
   selectedId: HoldingId;
   selectedQuarter?: QuarterId;
+  subsidiaryBasis?: SubsidiaryBasis;
+  onChangeSubsidiaryBasis?: (basis: SubsidiaryBasis) => void;
   onSelectHolding: (id: HoldingId) => void;
 }
 
@@ -51,6 +54,8 @@ export function OverviewDetailView({
   rows,
   selectedId,
   selectedQuarter,
+  subsidiaryBasis = 'standalone',
+  onChangeSubsidiaryBasis,
   onSelectHolding,
 }: OverviewDetailViewProps) {
   return (
@@ -316,24 +321,56 @@ export function OverviewDetailView({
       {/* Section 3: 업권별 자회사 순이익 비교 */}
       {section === 'subsidiaries' && (
         <section>
-          <div className="flex items-baseline justify-between mb-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
             <div>
               <div className="flex items-center gap-1.5 flex-wrap">
                 <h3 className="text-base font-bold text-[#131722]">5대 지주 업권별 핵심 자회사 순이익 비교</h3>
                 <InfoPopover
-                  title="업권별 집계 기준 안내"
+                  title="업권별 집계 및 지분율 기준 안내"
                   items={[
-                    '신한금융 은행 열 및 비은행 기여도는 신한은행·제주은행 합산 기준입니다.',
-                    '우리금융 생명보험은 동양생명·ABL생명 합산 기준입니다(2025년 7월 편입 이후 반영).',
+                    '별도 100%: 각 자회사 별도(개별) 당기순이익 100% 원문 공시 기준입니다.',
+                    '지분율 반영: NH투자증권(60.25%)·NH-Amundi(60%)·제주은행(64.01%)·신한EZ손보(91.72%)·동양생명(25.3Q~26.1Q 75.34%, 26.2Q 77.90%, 26.3Q 100%) 등 비완전자회사에 지주 보유 지분율을 적용합니다.',
+                    '신한금융 은행 열 및 비은행 기여도는 신한은행·제주은행 합산 기준이며, 우리금융 생명보험은 동양생명·ABL생명 합산 기준입니다.',
                     'NH농협금융은 카드 부문이 NH농협은행 내 사업부로 포함되어 있어 카드 열이 하이픈(-)으로 표기됩니다.',
                     'KB금융 2025.3Q·2026.3Q는 경영공시 원문이 이미지 파일이어서 DART 분기보고서 종속기업 요약재무정보 기준이 반영되어 있습니다.',
                   ]}
                 />
               </div>
               <p className="text-xs text-[#6A6D78] mt-0.5">
-                {selectedQuarter ? `${QUARTER_LABELS[selectedQuarter]} 누적 기준` : '누적 기준'} · 은행·카드·증권·생명보험·손해보험·캐피탈 업권 합산 비교
+                {selectedQuarter ? `${QUARTER_LABELS[selectedQuarter]} 누적 기준` : '누적 기준'} ·{' '}
+                {subsidiaryBasis === 'ownership' ? '지주 보유 지분율 반영' : '자회사 별도 100% 기준'} · 업권 합산 비교
               </p>
             </div>
+            {onChangeSubsidiaryBasis && (
+              <div
+                role="group"
+                aria-label="자회사 순이익 산출 기준"
+                className="inline-flex rounded-full bg-[#F0F3FA] p-0.5 text-[11px] font-semibold"
+              >
+                <button
+                  type="button"
+                  onClick={() => onChangeSubsidiaryBasis('standalone')}
+                  className={`rounded-full px-3 py-1 transition-colors cursor-pointer ${
+                    subsidiaryBasis === 'standalone'
+                      ? 'bg-[#131722] text-white'
+                      : 'text-[#6A6D78] hover:text-[#131722]'
+                  }`}
+                >
+                  별도 100%
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onChangeSubsidiaryBasis('ownership')}
+                  className={`rounded-full px-3 py-1 transition-colors cursor-pointer ${
+                    subsidiaryBasis === 'ownership'
+                      ? 'bg-[#131722] text-white'
+                      : 'text-[#6A6D78] hover:text-[#131722]'
+                  }`}
+                >
+                  지분율 반영
+                </button>
+              </div>
+            )}
           </div>
 
           <div className="overflow-x-auto">
@@ -355,7 +392,7 @@ export function OverviewDetailView({
                 {rows.map(({ raw, qoq }) => {
                   const active = raw.id === selectedId;
                   const sectors: SectorKey[] = ['bank', 'card', 'sec', 'life', 'nonlife', 'capital'];
-                  const subs = qoq.current?.subsidiaries ?? raw.subsidiaries;
+                  const subs = qoq.subsidiaryShares.length > 0 ? qoq.subsidiaryShares : raw.subsidiaries;
                   return (
                     <tr
                       key={raw.id}

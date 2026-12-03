@@ -19,6 +19,8 @@ export type LiquidityDetailSection = 'ratios' | 'funding' | 'trend';
 
 export type OverviewDetailSection = 'income' | 'balance' | 'subsidiaries';
 
+export type SubsidiaryBasis = 'standalone' | 'ownership';
+
 export type AssetQualityDetailSection = 'npl' | 'creditCost' | 'trend';
 
 export interface QuarterlySnapshot {
@@ -260,6 +262,6 @@ export interface QuarterComparisonMetrics {
   totalLoansEok: number | null;
   qoqWaterfall: CapitalWaterfallItem[];
   cet1SeriesUpToQuarter: { quarter: string; cet1Pct: number }[];
-  subsidiaryShares: Array<SubsidiaryProfitRaw & { sharePct: number }>;
+  subsidiaryShares: Array<SubsidiaryProfitRaw & { sharePct: number; ownershipPct: number }>;
   nonBankProfitRatioPct: number | null;
 }

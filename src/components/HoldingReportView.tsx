@@ -7,6 +7,7 @@ import type {
   QuarterComparisonMetrics,
   QuarterId,
   QuarterlySnapshot,
+  SubsidiaryBasis,
 } from '../types/holding';
 import { formatEok, formatFixed, formatSignedBp, QUARTER_LABELS, QUARTER_ORDER } from '../utils/metrics';
 import { HoldingLogo } from './HoldingLogo';
@@ -20,6 +21,7 @@ interface HoldingReportViewProps {
   metrics: ComputedHoldingMetrics;
   qoq: QuarterComparisonMetrics;
   selectedQuarter: QuarterId;
+  subsidiaryBasis?: SubsidiaryBasis;
 }
 
 function annualizeFactor(q: QuarterId): number {
@@ -34,6 +36,7 @@ export function HoldingReportView({
   metrics,
   qoq,
   selectedQuarter,
+  subsidiaryBasis = 'standalone',
 }: HoldingReportViewProps) {
   const cur = qoq.current;
   const inc = cur?.incomeStatement;
@@ -133,7 +136,7 @@ export function HoldingReportView({
                   ? `${formatFixed(qoq.nonBankProfitRatioPct, 1)}%`
                   : `${formatFixed(metrics.nonBankProfitRatioPct, 1)}%`
               }
-              sub={`${selectedQuarter} 누적 기준`}
+              sub={`${selectedQuarter} · ${subsidiaryBasis === 'ownership' ? '지분율 반영' : '별도 100%'}`}
             />
           </dl>
         </section>
