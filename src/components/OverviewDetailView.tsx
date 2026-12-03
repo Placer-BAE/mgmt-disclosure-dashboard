@@ -233,7 +233,6 @@ export function OverviewDetailView({
                         `${raw.shortName}: ${qoq.current?.sources?.balanceSheet ?? '해당 분기 미제공'}`,
                     ),
                     '자기자본비율 = 연결 자본총계 ÷ 연결 총자산, 부채비율 = 연결 총부채 ÷ 연결 자본총계 기준입니다.',
-                    '우리금융은 연결재무상태표 요약 공시에서 차입·사채가 별도 구분되지 않아 하이픈(-)으로 표기(기타부채 합산)됩니다.',
                   ]}
                 />
               </div>

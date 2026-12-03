@@ -15,10 +15,10 @@
       "netIncomeTotalCumEok": 16991,
       "netIncomeQuarterEok": 16973,
       "totalAssetsEok": 7703271,
-      "totalLoansEok": 4951980,
-      "nplAmountEok": 56860,
+      "totalLoansEok": 4951982,
+      "nplAmountEok": 56857,
       "nplPct": 1.15,
-      "nplCoveragePct": 168.89,
+      "nplCoveragePct": 108.17,
       "roePct": 11.86,
       "roaPct": 0.9,
       "incomeStatement": {
@@ -41,8 +41,11 @@
         "nsfrPct": 115.25
       },
       "sources": {
-        "km1": "2025-4Q 경영공시 PDF P.158~159 · 주요 건전성 지표(KM1) 비교표",
-        "incomeStatement": "DART 보고서 P.179 · 연결포괄손익계산서"
+        "km1": "PDF P.61 · 자본적정성 지표(BIS·K-ICS)",
+        "incomeStatement": "DART 보고서 P.179 · 연결포괄손익계산서",
+        "balanceSheet": "DART 2025.1Q P.175 · 요약연결재무상태표",
+        "ov1": "PDF P.79~80 · 위험가중자산 개황(OV1·CMS2)",
+        "assetQuality": "PDF P.90(자산건전성 지표), P.57(무수익·고정이하여신)"
       },
       "subsidiaries": [
         {
@@ -111,7 +114,81 @@
           "note": "부동산신탁",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "creditRwaEok": 2960545,
+      "marketRwaEok": 165703,
+      "operationalRwaEok": 352305,
+      "balanceSheet": {
+        "totalAssetsEok": 7703271,
+        "totalLiabilitiesEok": 7101924,
+        "totalEquityEok": 601347,
+        "controllingEquityEok": 582350,
+        "depositsEok": 4343576,
+        "borrowingsAndBondsEok": 1444399
+      },
+      "ov1": {
+        "creditPureEok": 2269713,
+        "saCreditEok": 1069584,
+        "firbEok": 545505,
+        "airbEok": 654624,
+        "ccrEok": 113962,
+        "cvaEok": 46935,
+        "equityEok": 106363,
+        "ciuEok": 284941,
+        "securitizationEok": 12488,
+        "threshold250Eok": 126143
+      },
+      "cms2": {
+        "govEok": 17124,
+        "bankEok": 86662,
+        "equityEok": 232505,
+        "receivableEok": 0,
+        "corpEok": 1082662,
+        "retailEok": 838778,
+        "specialEok": 38156,
+        "realEstateEok": 0,
+        "otherEok": 664656,
+        "totalEok": 2960544
+      },
+      "rwaStructure": {
+        "label": "KB국민은행 67.7% · 비은행·조정 32.3%",
+        "items": [
+          {
+            "name": "KB국민은행",
+            "amountEok": 2354891,
+            "color": "#2563EB"
+          },
+          {
+            "name": "비은행 자회사 및 연결조정",
+            "amountEok": 1123661,
+            "color": "#8B5CF6"
+          }
+        ]
+      },
+      "kics": [
+        {
+          "name": "KB라이프생명",
+          "type": "생보",
+          "ratioPct": 236.63
+        },
+        {
+          "name": "KB손해보험",
+          "type": "손보",
+          "ratioPct": 182.1
+        }
+      ],
+      "assetQualityDetail": {
+        "nonAccrualEok": 52071,
+        "nonAccrualPct": 1.05,
+        "bankNplPct": 0.4
+      },
+      "creditBorrowers": {
+        "corpEok": 1082662,
+        "retailEok": 838778,
+        "specialEok": 38156,
+        "otherEok": 1000947,
+        "totalCreditEok": 2960544
+      }
     },
     "2025-2Q": {
       "group": "KB",
@@ -128,10 +205,10 @@
       "netIncomeTotalCumEok": 34467,
       "netIncomeQuarterEok": 17384,
       "totalAssetsEok": 7806227,
-      "totalLoansEok": 4987990,
-      "nplAmountEok": 54470,
+      "totalLoansEok": 4987988,
+      "nplAmountEok": 54467,
       "nplPct": 1.09,
-      "nplCoveragePct": 189.1,
+      "nplCoveragePct": 111.34,
       "roePct": 11.86,
       "roaPct": 0.9,
       "incomeStatement": {
@@ -154,8 +231,11 @@
         "nsfrPct": 113.83
       },
       "sources": {
-        "km1": "2025-4Q 경영공시 PDF P.158~159 · 주요 건전성 지표(KM1) 비교표",
-        "incomeStatement": "DART 보고서 P.2 · 연결포괄손익계산서"
+        "km1": "PDF P.74 · 자본적정성 지표(BIS·K-ICS)",
+        "incomeStatement": "DART 보고서 P.2 · 연결포괄손익계산서",
+        "balanceSheet": "DART 2025.2Q P.208 · 요약연결재무상태표",
+        "ov1": "PDF P.95~97 · 위험가중자산 개황(OV1·CMS2)",
+        "assetQuality": "PDF P.111(자산건전성 지표)"
       },
       "subsidiaries": [
         {
@@ -224,7 +304,81 @@
           "note": "부동산신탁",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "creditRwaEok": 2972669,
+      "marketRwaEok": 198612,
+      "operationalRwaEok": 363529,
+      "balanceSheet": {
+        "totalAssetsEok": 7806227,
+        "totalLiabilitiesEok": 7196687,
+        "totalEquityEok": 609540,
+        "controllingEquityEok": 590694,
+        "depositsEok": 4420868,
+        "borrowingsAndBondsEok": 1440413
+      },
+      "ov1": {
+        "creditPureEok": 2289476,
+        "saCreditEok": 1074999,
+        "firbEok": 564977,
+        "airbEok": 649500,
+        "ccrEok": 79494,
+        "cvaEok": 33402,
+        "equityEok": 112360,
+        "ciuEok": 315199,
+        "securitizationEok": 13387,
+        "threshold250Eok": 129351
+      },
+      "cms2": {
+        "govEok": 18868,
+        "bankEok": 93111,
+        "equityEok": 241710,
+        "receivableEok": 509,
+        "corpEok": 1073712,
+        "retailEok": 826226,
+        "specialEok": 38359,
+        "realEstateEok": 0,
+        "otherEok": 680172,
+        "totalEok": 2972669
+      },
+      "rwaStructure": {
+        "label": "KB국민은행 66.9% · 비은행·조정 33.1%",
+        "items": [
+          {
+            "name": "KB국민은행",
+            "amountEok": 2363763,
+            "color": "#2563EB"
+          },
+          {
+            "name": "비은행 자회사 및 연결조정",
+            "amountEok": 1171047,
+            "color": "#8B5CF6"
+          }
+        ]
+      },
+      "kics": [
+        {
+          "name": "KB라이프생명",
+          "type": "생보",
+          "ratioPct": 247.9
+        },
+        {
+          "name": "KB손해보험",
+          "type": "손보",
+          "ratioPct": 191.43
+        }
+      ],
+      "assetQualityDetail": {
+        "nonAccrualEok": 47094,
+        "nonAccrualPct": 0.94,
+        "bankNplPct": 0.35
+      },
+      "creditBorrowers": {
+        "corpEok": 1073712,
+        "retailEok": 826226,
+        "specialEok": 38359,
+        "otherEok": 1034370,
+        "totalCreditEok": 2972669
+      }
     },
     "2025-3Q": {
       "group": "KB",
@@ -241,10 +395,10 @@
       "netIncomeTotalCumEok": 51019,
       "netIncomeQuarterEok": 16860,
       "totalAssetsEok": 7960632,
-      "totalLoansEok": 5034290,
-      "nplAmountEok": 54430,
+      "totalLoansEok": 5034288,
+      "nplAmountEok": 54427,
       "nplPct": 1.08,
-      "nplCoveragePct": 173.99,
+      "nplCoveragePct": 109.2,
       "roePct": 11.67,
       "roaPct": 0.88,
       "incomeStatement": {
@@ -267,8 +421,11 @@
         "nsfrPct": 118.29
       },
       "sources": {
-        "km1": "2025-4Q 경영공시 PDF P.158~159 · 주요 건전성 지표(KM1) 비교표",
-        "incomeStatement": "DART 보고서 P.2 · 연결포괄손익계산서"
+        "km1": "PDF P.78~79 · 자본적정성 지표(BIS·K-ICS)",
+        "incomeStatement": "DART 보고서 P.2 · 연결포괄손익계산서",
+        "balanceSheet": "DART 2025.3Q P.174 · 요약연결재무상태표",
+        "ov1": "PDF P.100~102 · 위험가중자산 개황(OV1·CMS2)",
+        "assetQuality": "PDF P.112(자산건전성 지표)"
       },
       "subsidiaries": [
         {
@@ -337,7 +494,81 @@
           "note": "부동산신탁 · DART 종속기업 요약",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "creditRwaEok": 3002638,
+      "marketRwaEok": 216738,
+      "operationalRwaEok": 361041,
+      "balanceSheet": {
+        "totalAssetsEok": 7960632,
+        "totalLiabilitiesEok": 7346921,
+        "totalEquityEok": 613711,
+        "controllingEquityEok": 595823,
+        "depositsEok": 4487120,
+        "borrowingsAndBondsEok": 1459755
+      },
+      "ov1": {
+        "creditPureEok": 2312678,
+        "saCreditEok": 1093117,
+        "firbEok": 579763,
+        "airbEok": 639798,
+        "ccrEok": 87264,
+        "cvaEok": 35372,
+        "equityEok": 107678,
+        "ciuEok": 315414,
+        "securitizationEok": 12682,
+        "threshold250Eok": 131550
+      },
+      "cms2": {
+        "govEok": 17869,
+        "bankEok": 91251,
+        "equityEok": 239228,
+        "receivableEok": 567,
+        "corpEok": 1108715,
+        "retailEok": 819553,
+        "specialEok": 42828,
+        "realEstateEok": 0,
+        "otherEok": 682627,
+        "totalEok": 3002638
+      },
+      "rwaStructure": {
+        "label": "KB국민은행 67.4% · 비은행·조정 32.6%",
+        "items": [
+          {
+            "name": "KB국민은행",
+            "amountEok": 2412713,
+            "color": "#2563EB"
+          },
+          {
+            "name": "비은행 자회사 및 연결조정",
+            "amountEok": 1167704,
+            "color": "#8B5CF6"
+          }
+        ]
+      },
+      "kics": [
+        {
+          "name": "KB라이프생명",
+          "type": "생보",
+          "ratioPct": 254.21
+        },
+        {
+          "name": "KB손해보험",
+          "type": "손보",
+          "ratioPct": 191.79
+        }
+      ],
+      "assetQualityDetail": {
+        "nonAccrualEok": 47622,
+        "nonAccrualPct": 0.95,
+        "bankNplPct": 0.35
+      },
+      "creditBorrowers": {
+        "corpEok": 1108715,
+        "retailEok": 819553,
+        "specialEok": 42828,
+        "otherEok": 1031542,
+        "totalCreditEok": 3002638
+      }
     },
     "2025-4Q": {
       "group": "KB",
@@ -415,7 +646,8 @@
         "km1": "PDF P.158~159 · 주요 건전성 지표(KM1)",
         "ov1": "PDF P.136 · 위험가중자산 개황(OV1)",
         "balanceSheet": "PDF P.123~124 · 연결재무상태표",
-        "assetQuality": "PDF P.152(자산건전성 지표), P.111(무수익·고정이하여신)"
+        "assetQuality": "PDF P.152(자산건전성 지표), P.111(무수익·고정이하여신)",
+        "incomeStatement": "PDF P.46~47 · 부문별 수지상황(연결)"
       },
       "kics": [
         {
@@ -508,7 +740,25 @@
           "note": "부동산신탁",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "incomeStatement": {
+        "netInterestEok": 130731,
+        "netFeeEok": 40983,
+        "nonInterestEok": 49020,
+        "totalOperatingRevEok": 179751,
+        "gnaEok": 70646,
+        "provisionEok": 23928,
+        "operatingIncomeEok": 85177,
+        "cirPct": 39.3,
+        "nonInterestSharePct": 27.27
+      },
+      "creditBorrowers": {
+        "corpEok": 1100104,
+        "retailEok": 800267,
+        "specialEok": 41449,
+        "otherEok": 1044591,
+        "totalCreditEok": 2986409
+      }
     },
     "2026-1Q": {
       "group": "KB",
@@ -1163,7 +1413,8 @@
         "km1": "PDF P.96 · 주요 건전성 지표(KM1)",
         "ov1": "PDF P.79 · 위험가중자산 개황(OV1)",
         "balanceSheet": "PDF P.109~113 · 연결재무상태표",
-        "assetQuality": "PDF P.94(자산건전성 지표), P.63(무수익·고정이하여신)"
+        "assetQuality": "PDF P.94(자산건전성 지표), P.63(무수익·고정이하여신)",
+        "incomeStatement": "PDF P.16 · 부문별 수지상황(연결)"
       },
       "kics": [
         {
@@ -1250,7 +1501,37 @@
           "note": "리츠운용",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "incomeStatement": {
+        "netInterestEok": 28549,
+        "netFeeEok": 6781,
+        "nonInterestEok": 9532,
+        "totalOperatingRevEok": 38081,
+        "gnaEok": 14140,
+        "provisionEok": 4499,
+        "operatingIncomeEok": 19442,
+        "cirPct": 37.13,
+        "nonInterestSharePct": 25.03
+      },
+      "cms2": {
+        "govEok": 24564,
+        "bankEok": 67181,
+        "equityEok": 136337,
+        "receivableEok": 0,
+        "corpEok": 1039319,
+        "retailEok": 702215,
+        "specialEok": 267428,
+        "realEstateEok": 226175,
+        "otherEok": 659792,
+        "totalEok": 2896836
+      },
+      "creditBorrowers": {
+        "corpEok": 1039319,
+        "retailEok": 702215,
+        "specialEok": 267428,
+        "otherEok": 887874,
+        "totalCreditEok": 2896836
+      }
     },
     "2025-2Q": {
       "group": "SHINHAN",
@@ -1727,7 +2008,7 @@
         "km1": "PDF P.152 · 주요 건전성 지표(KM1)",
         "ov1": "PDF P.126 · 위험가중자산 개황(OV1)",
         "balanceSheet": "PDF P.48~49 · 연결재무상태표",
-        "incomeStatement": "PDF P.53 · 연결포괄손익계산서",
+        "incomeStatement": "PDF P.56 · 부문별 수지상황(연결)",
         "assetQuality": "PDF P.144(자산건전성 지표), P.105(무수익·고정이하여신)"
       },
       "kics": [
@@ -1815,7 +2096,45 @@
           "note": "리츠운용",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "incomeStatement": {
+        "netInterestEok": 116945,
+        "netFeeEok": 29212,
+        "nonInterestEok": 38156,
+        "totalOperatingRevEok": 155101,
+        "gnaEok": 64025,
+        "provisionEok": 20842,
+        "operatingIncomeEok": 70234,
+        "cirPct": 41.28,
+        "nonInterestSharePct": 24.6
+      },
+      "balanceSheet": {
+        "totalAssetsEok": 7860135,
+        "totalLiabilitiesEok": 7256412,
+        "totalEquityEok": 603723,
+        "controllingEquityEok": 579593,
+        "depositsEok": 4476490,
+        "borrowingsAndBondsEok": 1483863
+      },
+      "cms2": {
+        "govEok": 24114,
+        "bankEok": 60582,
+        "equityEok": 152768,
+        "receivableEok": 0,
+        "corpEok": 1118197,
+        "retailEok": 679723,
+        "specialEok": 262700,
+        "realEstateEok": 218738,
+        "otherEok": 671371,
+        "totalEok": 2969455
+      },
+      "creditBorrowers": {
+        "corpEok": 1118197,
+        "retailEok": 679723,
+        "specialEok": 262700,
+        "otherEok": 908835,
+        "totalCreditEok": 2969455
+      }
     },
     "2026-1Q": {
       "group": "SHINHAN",
@@ -3900,7 +4219,11 @@
         "nsfrPct": 113.4
       },
       "sources": {
-        "km1": "2025-2Q 경영공시 PDF P.89 · 주요 건전성 지표(KM1) 비교표"
+        "km1": "2025.2Q PDF P.89 · 주요 건전성 지표(KM1)",
+        "incomeStatement": "2026.1Q PDF P.17 · 부문별 수지상황(전기비교)",
+        "balanceSheet": "PDF P.101 · 연결재무상태표",
+        "ov1": "PDF P.75~76 · 위험가중자산 개황(OV1·CMS2)",
+        "assetQuality": "PDF P.84(자산건전성 지표 · 무수익여신 포함)"
       },
       "subsidiaries": [
         {
@@ -3969,7 +4292,97 @@
           "note": "NPL 투자",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "netIncomeAttrCumEok": 6167,
+      "netIncomeTotalCumEok": 6546,
+      "netIncomeQuarterEok": 6167,
+      "roePct": 7.27,
+      "roaPct": 0.47,
+      "cet1CapitalEok": 290282,
+      "tier1CapitalEok": 334332,
+      "bisCapitalEok": 367241,
+      "totalRwaEok": 2332023,
+      "cet1Pct": 12.45,
+      "tier1Pct": 14.34,
+      "bisPct": 15.75,
+      "creditRwaEok": 2088547,
+      "marketRwaEok": 30681,
+      "operationalRwaEok": 212795,
+      "totalAssetsEok": 5326963,
+      "totalLoansEok": 3860606,
+      "nplAmountEok": 26471,
+      "nplPct": 0.69,
+      "nplCoveragePct": 132.72,
+      "incomeStatement": {
+        "netInterestEok": 22520,
+        "netFeeEok": 5114,
+        "nonInterestEok": 3795,
+        "totalOperatingRevEok": 26315,
+        "gnaEok": 13062,
+        "provisionEok": 4560,
+        "operatingIncomeEok": 8693,
+        "cirPct": 49.64,
+        "nonInterestSharePct": 14.42
+      },
+      "balanceSheet": {
+        "totalAssetsEok": 5326963,
+        "totalLiabilitiesEok": 4971733,
+        "totalEquityEok": 355230,
+        "controllingEquityEok": 337278,
+        "depositsEok": 3684759,
+        "borrowingsAndBondsEok": 773315
+      },
+      "ov1": {
+        "creditPureEok": 1696177,
+        "saCreditEok": 756073,
+        "firbEok": 504951,
+        "airbEok": 435153,
+        "ccrEok": 60448,
+        "cvaEok": 25083,
+        "equityEok": 54456,
+        "ciuEok": 237178,
+        "securitizationEok": 412,
+        "threshold250Eok": 14793
+      },
+      "cms2": {
+        "govEok": 15773,
+        "bankEok": 25221,
+        "equityEok": 68743,
+        "receivableEok": 0,
+        "corpEok": 838909,
+        "retailEok": 530080,
+        "specialEok": 65828,
+        "realEstateEok": 65956,
+        "otherEok": 543993,
+        "totalEok": 2088547
+      },
+      "rwaStructure": {
+        "label": "우리은행 81.8% (190.7조) · 비은행 18.2% (42.5조)",
+        "items": [
+          {
+            "name": "우리은행",
+            "amountEok": 1906887,
+            "color": "#2563EB"
+          },
+          {
+            "name": "비은행 자회사 및 연결조정",
+            "amountEok": 425136,
+            "color": "#8B5CF6"
+          }
+        ]
+      },
+      "assetQualityDetail": {
+        "nonAccrualEok": 21051,
+        "nonAccrualPct": 0.55,
+        "bankNplPct": 0.32
+      },
+      "creditBorrowers": {
+        "corpEok": 838909,
+        "retailEok": 530080,
+        "specialEok": 65828,
+        "otherEok": 653730,
+        "totalCreditEok": 2088547
+      }
     },
     "2025-2Q": {
       "group": "WOORI",
@@ -4041,7 +4454,8 @@
         "totalLiabilitiesEok": 4983973,
         "totalEquityEok": 357155,
         "controllingEquityEok": 341755,
-        "depositsEok": 3694778
+        "depositsEok": 3694778,
+        "borrowingsAndBondsEok": 805851
       },
       "incomeStatement": {
         "netInterestEok": 45138,
@@ -4218,7 +4632,8 @@
         "totalLiabilitiesEok": 5498049,
         "totalEquityEok": 371515,
         "controllingEquityEok": 353556,
-        "depositsEok": 3700708
+        "depositsEok": 3700708,
+        "borrowingsAndBondsEok": 809947
       },
       "incomeStatement": {
         "netInterestEok": 67306,
@@ -4419,7 +4834,8 @@
         "totalLiabilitiesEok": 5635980,
         "totalEquityEok": 378592,
         "controllingEquityEok": 360173,
-        "depositsEok": 3765808
+        "depositsEok": 3765808,
+        "borrowingsAndBondsEok": 897667
       },
       "incomeStatement": {
         "netInterestEok": 90308,
@@ -4620,7 +5036,8 @@
         "totalLiabilitiesEok": 5726790,
         "totalEquityEok": 399063,
         "controllingEquityEok": 380080,
-        "depositsEok": 3724248
+        "depositsEok": 3724248,
+        "borrowingsAndBondsEok": 880908
       },
       "incomeStatement": {
         "netInterestEok": 23032,
@@ -4821,7 +5238,8 @@
         "totalLiabilitiesEok": 5942993,
         "totalEquityEok": 408801,
         "controllingEquityEok": 388847,
-        "depositsEok": 3780889
+        "depositsEok": 3780889,
+        "borrowingsAndBondsEok": 991939
       },
       "incomeStatement": {
         "netInterestEok": 46597,
@@ -5022,7 +5440,8 @@
         "totalLiabilitiesEok": 5953207,
         "totalEquityEok": 406934,
         "controllingEquityEok": 391778,
-        "depositsEok": 3767395
+        "depositsEok": 3767395,
+        "borrowingsAndBondsEok": 1014580
       },
       "incomeStatement": {
         "netInterestEok": 70360,
@@ -5318,7 +5737,19 @@
           "note": "벤처투자",
           "color": "#94A3B8"
         }
-      ]
+      ],
+      "ov1": {
+        "creditPureEok": 1349104,
+        "saCreditEok": 605620,
+        "firbEok": 346875,
+        "airbEok": 396609,
+        "ccrEok": 18345,
+        "cvaEok": 7987,
+        "equityEok": 82975,
+        "ciuEok": 220347,
+        "securitizationEok": 4764,
+        "threshold250Eok": 76191
+      }
     },
     "2025-2Q": {
       "group": "NH",
