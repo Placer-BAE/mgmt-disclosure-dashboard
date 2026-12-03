@@ -7,7 +7,7 @@ import type {
   QuarterId,
   QuarterlySnapshot,
 } from '../types/holding';
-import { formatEok, formatFixed, QUARTER_ORDER } from '../utils/metrics';
+import { formatEok, formatFixed, formatSignedBp, QUARTER_LABELS, QUARTER_ORDER } from '../utils/metrics';
 import { HoldingLogo } from './HoldingLogo';
 import { InfoPopover } from './InfoPopover';
 
@@ -36,89 +36,220 @@ export function CapitalDetailView({
 }: CapitalDetailViewProps) {
   return (
     <div className="space-y-6">
-      {/* Section 1: 자본 계층 구성 */}
+      {/* Section 1: 자본비율 비교 + 자본 계층 구성 */}
       {section === 'tiers' && (
-        <section>
-          <div className="flex items-baseline justify-between mb-3">
-            <div>
-              <div className="flex items-center gap-1.5">
-                <h3 className="text-base font-bold text-[#131722]">바젤Ⅲ 자기자본 계층 구성 비교</h3>
-                <InfoPopover
-                  title="공시 출처 (주요 건전성 지표 KM1)"
-                  items={rows.map(
-                    ({ raw, qoq }) => `${raw.shortName}: ${qoq.current?.sources?.km1 ?? '공시 요약 기준'}`,
-                  )}
-                />
+        <section className="space-y-8">
+          {/* 1) 바젤Ⅲ 자본비율 · 레버리지비율 · RWA 밀도 비교 */}
+          <div>
+            <div className="flex items-baseline justify-between mb-3">
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="text-base font-bold text-[#131722]">바젤Ⅲ 자본비율 및 레버리지비율 비교</h3>
+                  <span className="rounded-full bg-[#F0F3FA] px-2.5 py-0.5 text-[11px] font-semibold text-[#2962FF]">
+                    {QUARTER_LABELS[selectedQuarter]} 기준
+                  </span>
+                  <InfoPopover
+                    title="자본비율 규제 기준 및 공시 출처 (KM1)"
+                    items={[
+                      'CET1 = 보통주자본 ÷ 총 RWA, Tier 1 = 기본자본 ÷ 총 RWA, BIS = 총자본 ÷ 총 RWA.',
+                      '레버리지비율 = 기본자본(Tier 1) ÷ 총 익스포저 (규제 하한 3.0%).',
+                      'RWA 밀도 = 총 RWA ÷ 연결 총자산 (낮을수록 저위험 자산 비중이 높음).',
+                      ...rows.map(
+                        ({ raw, qoq }) => `${raw.shortName}: ${qoq.current?.sources?.km1 ?? '공시 요약 기준'}`,
+                      ),
+                    ]}
+                  />
+                </div>
+                <p className="text-xs text-[#6A6D78] mt-1">
+                  보통주자본비율(CET1) · 기본자본비율(Tier 1) · 총자본비율(BIS) · 레버리지비율 · RWA 밀도 5대 지주 비교
+                </p>
               </div>
-              <p className="text-xs text-[#6A6D78] mt-0.5">
-                보통주자본(CET1) · 기타기본자본(AT1 = Tier1 - CET1) · 보완자본(Tier2 = BIS - Tier1)
-              </p>
             </div>
+
+            {(() => {
+              const cet1Vals = rows.map(({ qoq }) => qoq.cet1Pct).filter((v): v is number => v !== null);
+              const bestCet1 = cet1Vals.length > 0 ? Math.max(...cet1Vals) : null;
+              const bisVals = rows.map(({ qoq }) => qoq.bisPct).filter((v): v is number => v !== null);
+              const bestBis = bisVals.length > 0 ? Math.max(...bisVals) : null;
+              const levVals = rows
+                .map(({ qoq }) => qoq.current?.leverageRatioPct)
+                .filter((v): v is number => v !== undefined && v !== null);
+              const bestLev = levVals.length > 0 ? Math.max(...levVals) : null;
+              const densVals = rows.map(({ qoq }) => qoq.rwaDensityPct).filter((v): v is number => v !== null);
+              const bestDens = densVals.length > 0 ? Math.min(...densVals) : null;
+
+              return (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse">
+                    <thead>
+                      <tr className="border-b border-[#E0E3EB] text-[11px] font-medium text-[#787B86]">
+                        <th className="py-2.5 pr-4 whitespace-nowrap">금융지주</th>
+                        <th className="py-2.5 px-3 text-right whitespace-nowrap">보통주자본비율 (CET1)</th>
+                        <th className="py-2.5 px-3 text-right whitespace-nowrap">기본자본비율 (Tier 1)</th>
+                        <th className="py-2.5 px-3 text-right whitespace-nowrap">총자본비율 (BIS)</th>
+                        <th className="py-2.5 px-3 text-right whitespace-nowrap">레버리지비율</th>
+                        <th className="py-2.5 pl-3 text-right whitespace-nowrap">RWA 밀도</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#F0F3FA] text-[13px]">
+                      {rows.map(({ raw, qoq }) => {
+                        const active = raw.id === selectedId;
+                        const lev = qoq.current?.leverageRatioPct ?? null;
+                        const isBestCet1 = qoq.cet1Pct !== null && bestCet1 !== null && qoq.cet1Pct === bestCet1;
+                        const isBestBis = qoq.bisPct !== null && bestBis !== null && qoq.bisPct === bestBis;
+                        const isBestLev = lev !== null && bestLev !== null && lev === bestLev;
+                        const isBestDens =
+                          qoq.rwaDensityPct !== null && bestDens !== null && qoq.rwaDensityPct === bestDens;
+
+                        return (
+                          <tr
+                            key={`ratio-${raw.id}`}
+                            onClick={() => onSelectHolding(raw.id)}
+                            className={`cursor-pointer transition-colors ${
+                              active ? 'bg-[#F0F3FA]/80' : 'hover:bg-[#F8F9FD]'
+                            }`}
+                          >
+                            <td className="py-3.5 pr-4 whitespace-nowrap">
+                              <div className="flex items-center gap-2.5">
+                                <HoldingLogo id={raw.id} ticker={raw.ticker} name={raw.name} brandColor={raw.brandColor} />
+                                <span className="font-semibold text-[#131722]">{raw.name}</span>
+                              </div>
+                            </td>
+                            <td className="py-3.5 px-3 text-right tabular-nums whitespace-nowrap">
+                              <div className={`font-bold ${isBestCet1 ? 'text-[#2962FF]' : 'text-[#131722]'}`}>
+                                {qoq.cet1Pct !== null ? `${formatFixed(qoq.cet1Pct, 2)}%` : '-'}
+                              </div>
+                              {qoq.cet1DiffQoQBp !== null && (
+                                <div
+                                  className={`text-[11px] font-medium ${
+                                    qoq.cet1DiffQoQBp >= 0 ? 'text-[#089981]' : 'text-[#F23645]'
+                                  }`}
+                                >
+                                  QoQ {formatSignedBp(qoq.cet1DiffQoQBp)}
+                                </div>
+                              )}
+                            </td>
+                            <td className="py-3.5 px-3 text-right tabular-nums font-medium text-[#131722] whitespace-nowrap">
+                              {qoq.tier1Pct !== null ? `${formatFixed(qoq.tier1Pct, 2)}%` : '-'}
+                            </td>
+                            <td className="py-3.5 px-3 text-right tabular-nums whitespace-nowrap">
+                              <div className={`font-semibold ${isBestBis ? 'text-[#2962FF]' : 'text-[#131722]'}`}>
+                                {qoq.bisPct !== null ? `${formatFixed(qoq.bisPct, 2)}%` : '-'}
+                              </div>
+                              {qoq.bisDiffQoQBp !== null && (
+                                <div
+                                  className={`text-[11px] font-medium ${
+                                    qoq.bisDiffQoQBp >= 0 ? 'text-[#089981]' : 'text-[#F23645]'
+                                  }`}
+                                >
+                                  QoQ {formatSignedBp(qoq.bisDiffQoQBp)}
+                                </div>
+                              )}
+                            </td>
+                            <td className="py-3.5 px-3 text-right tabular-nums whitespace-nowrap">
+                              <span className={`font-semibold ${isBestLev ? 'text-[#089981]' : 'text-[#131722]'}`}>
+                                {lev !== null ? `${formatFixed(lev, 2)}%` : '-'}
+                              </span>
+                            </td>
+                            <td className="py-3.5 pl-3 text-right tabular-nums whitespace-nowrap">
+                              <div className={`font-semibold ${isBestDens ? 'text-[#089981]' : 'text-[#131722]'}`}>
+                                {qoq.rwaDensityPct !== null ? `${formatFixed(qoq.rwaDensityPct, 2)}%` : '-'}
+                              </div>
+                              {qoq.rwaDensityDiffQoQPp !== null && (
+                                <div className="text-[11px] text-[#787B86]">
+                                  QoQ {qoq.rwaDensityDiffQoQPp > 0 ? '+' : ''}
+                                  {formatFixed(qoq.rwaDensityDiffQoQPp, 2)}%p
+                                </div>
+                              )}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              );
+            })()}
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="border-b border-[#E0E3EB] text-[11px] font-medium text-[#787B86]">
-                  <th className="py-2.5 pr-4">금융지주</th>
-                  <th className="py-2.5 px-3 text-right">보통주자본 (CET1)</th>
-                  <th className="py-2.5 px-3 text-right">기타기본자본 (AT1)</th>
-                  <th className="py-2.5 px-3 text-right">보완자본 (Tier2)</th>
-                  <th className="py-2.5 px-3 text-right">총자본 (BIS)</th>
-                  <th className="py-2.5 px-3 text-right">CET1 구성비</th>
-                  <th className="py-2.5 pl-3 text-right">레버리지비율</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#F0F3FA] text-[13px]">
-                {rows.map(({ raw, qoq }) => {
-                  const active = raw.id === selectedId;
-                  const cet1 = qoq.current?.cet1CapitalEok ?? null;
-                  const tier1 = qoq.current?.tier1CapitalEok ?? null;
-                  const bis = qoq.current?.bisCapitalEok ?? null;
-                  const at1 = cet1 !== null && tier1 !== null ? tier1 - cet1 : null;
-                  const tier2 = tier1 !== null && bis !== null ? bis - tier1 : null;
-                  const cet1Share = cet1 !== null && bis && bis > 0 ? (cet1 / bis) * 100 : null;
-                  const lev = qoq.current?.leverageRatioPct ?? null;
+          {/* 2) 바젤Ⅲ 자기자본 계층 구성 비교 (금액 및 CET1 구성비) */}
+          <div>
+            <div className="flex items-baseline justify-between mb-3">
+              <div>
+                <div className="flex items-center gap-1.5">
+                  <h3 className="text-base font-bold text-[#131722]">바젤Ⅲ 자기자본 계층 구성 비교</h3>
+                  <InfoPopover
+                    title="자기자본 계층 구성 기준 (KM1)"
+                    items={[
+                      '기타기본자본(AT1) = 기본자본(Tier 1) − 보통주자본(CET1) (신종자본증권 등).',
+                      '보완자본(Tier 2) = 총자본(BIS) − 기본자본(Tier 1) (후순위채 등).',
+                      'CET1 구성비 = 보통주자본(CET1) ÷ 총자본(BIS) × 100.',
+                    ]}
+                  />
+                </div>
+                <p className="text-xs text-[#6A6D78] mt-0.5">
+                  보통주자본(CET1) · 기타기본자본(AT1 = Tier1 − CET1) · 보완자본(Tier2 = BIS − Tier1) · 총자본(BIS)
+                </p>
+              </div>
+            </div>
 
-                  return (
-                    <tr
-                      key={raw.id}
-                      onClick={() => onSelectHolding(raw.id)}
-                      className={`cursor-pointer transition-colors ${
-                        active ? 'bg-[#F0F3FA]/80' : 'hover:bg-[#F8F9FD]'
-                      }`}
-                    >
-                      <td className="py-3.5 pr-4 whitespace-nowrap">
-                        <div className="flex items-center gap-2.5">
-                          <HoldingLogo id={raw.id} ticker={raw.ticker} name={raw.name} brandColor={raw.brandColor} />
-                          <span className="font-semibold text-[#131722]">{raw.name}</span>
-                        </div>
-                      </td>
-                      <td className="py-3.5 px-3 text-right tabular-nums whitespace-nowrap">
-                        <div className="font-bold text-[#131722]">{cet1 !== null ? formatEok(cet1) : '-'}</div>
-                        <div className="text-[11px] text-[#787B86]">{qoq.cet1Pct !== null ? `${formatFixed(qoq.cet1Pct, 2)}%` : ''}</div>
-                      </td>
-                      <td className="py-3.5 px-3 text-right tabular-nums text-[#131722] whitespace-nowrap">
-                        {at1 !== null ? formatEok(at1) : '-'}
-                      </td>
-                      <td className="py-3.5 px-3 text-right tabular-nums text-[#131722] whitespace-nowrap">
-                        {tier2 !== null ? formatEok(tier2) : '-'}
-                      </td>
-                      <td className="py-3.5 px-3 text-right tabular-nums whitespace-nowrap">
-                        <div className="font-semibold text-[#131722]">{bis !== null ? formatEok(bis) : '-'}</div>
-                        <div className="text-[11px] text-[#787B86]">{qoq.bisPct !== null ? `${formatFixed(qoq.bisPct, 2)}%` : ''}</div>
-                      </td>
-                      <td className="py-3.5 px-3 text-right tabular-nums font-semibold text-[#2962FF] whitespace-nowrap">
-                        {cet1Share !== null ? `${formatFixed(cet1Share, 1)}%` : '-'}
-                      </td>
-                      <td className="py-3.5 pl-3 text-right tabular-nums font-medium text-[#131722] whitespace-nowrap">
-                        {lev !== null ? `${formatFixed(lev, 2)}%` : '-'}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-[#E0E3EB] text-[11px] font-medium text-[#787B86]">
+                    <th className="py-2.5 pr-4 whitespace-nowrap">금융지주</th>
+                    <th className="py-2.5 px-3 text-right whitespace-nowrap">보통주자본 (CET1)</th>
+                    <th className="py-2.5 px-3 text-right whitespace-nowrap">기타기본자본 (AT1)</th>
+                    <th className="py-2.5 px-3 text-right whitespace-nowrap">보완자본 (Tier2)</th>
+                    <th className="py-2.5 px-3 text-right whitespace-nowrap">총자본 (BIS)</th>
+                    <th className="py-2.5 pl-3 text-right whitespace-nowrap">CET1 구성비</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#F0F3FA] text-[13px]">
+                  {rows.map(({ raw, qoq }) => {
+                    const active = raw.id === selectedId;
+                    const cet1 = qoq.current?.cet1CapitalEok ?? null;
+                    const tier1 = qoq.current?.tier1CapitalEok ?? null;
+                    const bis = qoq.current?.bisCapitalEok ?? null;
+                    const at1 = cet1 !== null && tier1 !== null ? tier1 - cet1 : null;
+                    const tier2 = tier1 !== null && bis !== null ? bis - tier1 : null;
+                    const cet1Share = cet1 !== null && bis && bis > 0 ? (cet1 / bis) * 100 : null;
+
+                    return (
+                      <tr
+                        key={raw.id}
+                        onClick={() => onSelectHolding(raw.id)}
+                        className={`cursor-pointer transition-colors ${
+                          active ? 'bg-[#F0F3FA]/80' : 'hover:bg-[#F8F9FD]'
+                        }`}
+                      >
+                        <td className="py-3.5 pr-4 whitespace-nowrap">
+                          <div className="flex items-center gap-2.5">
+                            <HoldingLogo id={raw.id} ticker={raw.ticker} name={raw.name} brandColor={raw.brandColor} />
+                            <span className="font-semibold text-[#131722]">{raw.name}</span>
+                          </div>
+                        </td>
+                        <td className="py-3.5 px-3 text-right tabular-nums font-bold text-[#131722] whitespace-nowrap">
+                          {cet1 !== null ? formatEok(cet1) : '-'}
+                        </td>
+                        <td className="py-3.5 px-3 text-right tabular-nums text-[#131722] whitespace-nowrap">
+                          {at1 !== null ? formatEok(at1) : '-'}
+                        </td>
+                        <td className="py-3.5 px-3 text-right tabular-nums text-[#131722] whitespace-nowrap">
+                          {tier2 !== null ? formatEok(tier2) : '-'}
+                        </td>
+                        <td className="py-3.5 px-3 text-right tabular-nums font-semibold text-[#131722] whitespace-nowrap">
+                          {bis !== null ? formatEok(bis) : '-'}
+                        </td>
+                        <td className="py-3.5 pl-3 text-right tabular-nums font-semibold text-[#2962FF] whitespace-nowrap">
+                          {cet1Share !== null ? `${formatFixed(cet1Share, 1)}%` : '-'}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           </div>
         </section>
       )}
