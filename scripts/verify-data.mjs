@@ -104,6 +104,19 @@ for (const id of requiredHoldings) {
         console.error(`CMS2 sum mismatch for ${id} ${q}: sum=${cmsSum} vs total=${c.totalEok}`);
         process.exit(1);
       }
+      if (rec.creditBorrowers) {
+        const b = rec.creditBorrowers;
+        const cmsOther = c.govEok + c.bankEok + c.equityEok + c.receivableEok + c.otherEok;
+        if (
+          Math.abs(c.corpEok - b.corpEok) > 2 ||
+          Math.abs(c.retailEok - b.retailEok) > 2 ||
+          Math.abs(c.specialEok - b.specialEok) > 2 ||
+          Math.abs(cmsOther - b.otherEok) > 2
+        ) {
+          console.error(`CMS2 vs creditBorrowers mismatch for ${id} ${q}`);
+          process.exit(1);
+        }
+      }
     }
     if (rec.ov1 && rec.creditRwaEok) {
       const ov1Sum =

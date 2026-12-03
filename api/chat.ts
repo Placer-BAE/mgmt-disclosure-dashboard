@@ -107,35 +107,50 @@ ${localDraft ?? '없음'}
 [공시 데이터 JSON (2025-1Q ~ 2026-3Q)]
 ${JSON.stringify(context ?? {})}`;
 
+  const candidateModels = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.5-flash-lite'];
+  let lastStatus = 0;
+
   try {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
-        contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
-        generationConfig: {
-          temperature: 0.15,
-          maxOutputTokens: 1500,
-          thinkingConfig: { thinkingBudget: 0 },
-        },
-      }),
-    });
+    for (const model of candidateModels) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const generationConfig: Record<string, unknown> = {
+        temperature: 0.15,
+        maxOutputTokens: 1500,
+      };
+      if (model.startsWith('gemini-2.5')) {
+        generationConfig.thinkingConfig = { thinkingBudget: 0 };
+      }
 
-    if (!response.ok) {
-      return res.status(200).json({ mode: 'fallback', reason: `http_${response.status}` });
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+          contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+          generationConfig,
+        }),
+      });
+
+      if (!response.ok) {
+        lastStatus = response.status;
+        if (response.status === 404 || response.status === 503 || response.status === 429) {
+          continue;
+        }
+        return res.status(200).json({ mode: 'fallback', reason: `http_${response.status}` });
+      }
+
+      const json = (await response.json()) as {
+        candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+      };
+      const text = json.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+      if (text) {
+        return res.status(200).json({ mode: 'ai', answer: text });
+      }
     }
 
-    const json = (await response.json()) as {
-      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
-    };
-    const text = json.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-    if (!text) {
-      return res.status(200).json({ mode: 'fallback', reason: 'empty_text' });
-    }
-
-    return res.status(200).json({ mode: 'ai', answer: text });
+    return res
+      .status(200)
+      .json({ mode: 'fallback', reason: lastStatus ? `http_${lastStatus}` : 'empty_text' });
   } catch {
     return res.status(200).json({ mode: 'fallback', reason: 'exception' });
   }

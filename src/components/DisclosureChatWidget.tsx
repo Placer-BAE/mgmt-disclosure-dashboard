@@ -160,10 +160,10 @@ export function DisclosureChatWidget({
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#131722] hover:bg-[#2A2E39] text-white px-4 py-3 text-xs font-semibold shadow-lg transition-colors cursor-pointer"
+          className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-1.5 rounded-full bg-[#131722] hover:bg-[#2A2E39] text-white px-3.5 py-2.5 text-xs font-semibold shadow-lg transition-colors cursor-pointer"
           aria-label="공시 Q&A 열기"
         >
-          <MessageSquare className="h-4 w-4" />
+          <MessageSquare className="h-3.5 w-3.5" />
           <span>공시 Q&A</span>
         </button>
       )}
@@ -222,9 +222,7 @@ export function DisclosureChatWidget({
                 </div>
                 {msg.mode && (
                   <span className="mt-1 px-1 text-[10px] text-[#9598A1]">
-                    {msg.mode === 'ai'
-                      ? '공시 원문 심층 분석'
-                      : `공시 정량 분석${msg.fallbackReason ? ` (${msg.fallbackReason})` : ''}`}
+                    {msg.mode === 'ai' ? '공시 원문 심층 분석' : '공시 정량 분석'}
                   </span>
                 )}
               </div>

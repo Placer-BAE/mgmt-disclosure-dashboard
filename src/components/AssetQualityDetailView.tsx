@@ -7,7 +7,7 @@ import type {
   QuarterId,
   QuarterlySnapshot,
 } from '../types/holding';
-import { formatEok, QUARTER_ORDER } from '../utils/metrics';
+import { formatEok, formatFixed, QUARTER_ORDER } from '../utils/metrics';
 import { HoldingLogo } from './HoldingLogo';
 import { InfoPopover } from './InfoPopover';
 
@@ -129,20 +129,20 @@ export function AssetQualityDetailView({
                         <td className="py-3 px-2.5 text-right tabular-nums font-bold whitespace-nowrap">
                           {groupNpl !== null ? (
                             <span className={groupNpl >= 0.9 ? 'text-[#F23645]' : 'text-[#131722]'}>
-                              {groupNpl.toFixed(2)}%
+                              {formatFixed(groupNpl, 2)}%
                             </span>
                           ) : (
                             '-'
                           )}
                         </td>
                         <td className="py-3 px-2.5 text-right tabular-nums text-[#434651] whitespace-nowrap">
-                          {aq?.nonAccrualPct !== undefined ? `${aq.nonAccrualPct.toFixed(2)}%` : '-'}
+                          {aq?.nonAccrualPct !== undefined ? `${formatFixed(aq.nonAccrualPct, 2)}%` : '-'}
                         </td>
                         <td className="py-3 px-2.5 text-right tabular-nums font-semibold text-[#089981] whitespace-nowrap">
-                          {bankNpl !== null ? `${bankNpl.toFixed(2)}%` : '-'}
+                          {bankNpl !== null ? `${formatFixed(bankNpl, 2)}%` : '-'}
                         </td>
                         <td className="py-3 pl-2.5 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
-                          {spread !== null ? `+${spread.toFixed(2)}%p` : '-'}
+                          {spread !== null ? `+${formatFixed(spread, 2)}%p` : '-'}
                         </td>
                       </tr>
                     );
@@ -172,7 +172,7 @@ export function AssetQualityDetailView({
                       <div className="flex items-center justify-between text-[11px]">
                         <span className="text-[#6A6D78]">그룹</span>
                         <span className="tabular-nums font-bold text-[#131722]">
-                          {groupNpl !== null ? `${groupNpl.toFixed(2)}%` : '-'}
+                          {groupNpl !== null ? `${formatFixed(groupNpl, 2)}%` : '-'}
                         </span>
                       </div>
                       <div className="h-1.5 w-full rounded-full bg-[#F0F3FA] overflow-hidden">
@@ -186,7 +186,7 @@ export function AssetQualityDetailView({
                       <div className="flex items-center justify-between text-[11px]">
                         <span className="text-[#6A6D78]">은행</span>
                         <span className="tabular-nums font-semibold text-[#089981]">
-                          {bankNpl !== null ? `${bankNpl.toFixed(2)}%` : '-'}
+                          {bankNpl !== null ? `${formatFixed(bankNpl, 2)}%` : '-'}
                         </span>
                       </div>
                       <div className="h-1.5 w-full rounded-full bg-[#F0F3FA] overflow-hidden">
@@ -275,7 +275,7 @@ export function AssetQualityDetailView({
                       <td className="py-3 px-3 text-right tabular-nums font-bold whitespace-nowrap">
                         {cov !== null ? (
                           <span className={cov >= 120 ? 'text-[#089981]' : 'text-[#131722]'}>
-                            {cov.toFixed(2)}%
+                            {formatFixed(cov, 2)}%
                           </span>
                         ) : (
                           '-'
@@ -285,10 +285,10 @@ export function AssetQualityDetailView({
                         {prov !== null ? formatEok(prov) : '-'}
                       </td>
                       <td className="py-3 px-3 text-right tabular-nums font-bold text-[#2962FF] whitespace-nowrap">
-                        {ccrBp !== null ? `${ccrBp.toFixed(1)} bp` : '-'}
+                        {ccrBp !== null ? `${formatFixed(ccrBp, 1)} bp` : '-'}
                       </td>
                       <td className="py-3 pl-3 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
-                        {provToRev !== null ? `${provToRev.toFixed(1)}%` : '-'}
+                        {provToRev !== null ? `${formatFixed(provToRev, 1)}%` : '-'}
                       </td>
                     </tr>
                   );
@@ -362,7 +362,7 @@ export function AssetQualityDetailView({
                                 isSel ? 'font-bold bg-[#F0F3FA]/60 text-[#131722]' : 'text-[#434651]'
                               }`}
                             >
-                              {v !== undefined && v !== null ? `${v.toFixed(2)}%` : '-'}
+                              {v !== undefined && v !== null ? `${formatFixed(v, 2)}%` : '-'}
                             </td>
                           );
                         })}
@@ -444,7 +444,7 @@ export function AssetQualityDetailView({
                                 isSel ? 'font-bold bg-[#F0F3FA]/60 text-[#131722]' : 'text-[#434651]'
                               }`}
                             >
-                              {v !== undefined && v !== null ? `${v.toFixed(1)}%` : '-'}
+                              {v !== undefined && v !== null ? `${formatFixed(v, 1)}%` : '-'}
                             </td>
                           );
                         })}

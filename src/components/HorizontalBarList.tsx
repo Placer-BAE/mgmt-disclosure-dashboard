@@ -1,3 +1,5 @@
+import { formatFixed } from '../utils/metrics';
+
 export interface BarListItem {
   name: string;
   detail?: string;
@@ -38,7 +40,7 @@ export function HorizontalBarList({ title, subtitle, badgeText, items }: Horizon
               </div>
               <div className="shrink-0 tabular-nums font-semibold text-[#131722] whitespace-nowrap text-right">
                 {item.valueLabel}
-                <span className="ml-1.5 text-xs font-normal text-[#787B86]">{item.sharePct.toFixed(1)}%</span>
+                <span className="ml-1.5 text-xs font-normal text-[#787B86]">{formatFixed(item.sharePct, 1)}%</span>
               </div>
             </div>
             <div className="h-1.5 w-full rounded-full bg-[#F0F3FA] overflow-hidden">

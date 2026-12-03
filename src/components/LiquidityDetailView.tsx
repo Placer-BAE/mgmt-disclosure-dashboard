@@ -7,7 +7,7 @@ import type {
   QuarterId,
   QuarterlySnapshot,
 } from '../types/holding';
-import { formatEok, QUARTER_ORDER } from '../utils/metrics';
+import { formatEok, formatFixed, QUARTER_ORDER } from '../utils/metrics';
 import { HoldingLogo } from './HoldingLogo';
 import { InfoPopover } from './InfoPopover';
 
@@ -47,6 +47,7 @@ export function LiquidityDetailView({
                   title="LCR · NSFR 규제 기준 및 공시 출처"
                   items={[
                     'LCR(유동성커버리지비율) = 고유동성자산 ÷ 30일간 순현금유출액 (규제 하한 100%).',
+                    'LCR은 분기 중 일평균·월말 평균 기준이 적용되어 표기된 고유동성자산 ÷ 순현금유출 단순 나눗셈과 소폭 차이가 날 수 있습니다(원본 공시 수치 기준).',
                     'NSFR(순안정자금조달비율) = 안정자금가용금액(ASF) ÷ 안정자금조달필요금액(RSF) (규제 하한 100%).',
                     ...rows.map(
                       ({ raw, qoq }) => `${raw.shortName}: ${qoq.current?.sources?.km1 ?? '해당 분기 미제공'}`,
@@ -115,12 +116,12 @@ export function LiquidityDetailView({
                       </td>
                       <td className="py-3 px-2.5 text-right tabular-nums whitespace-nowrap">
                         <div className="font-bold text-[#131722]">
-                          {liq?.lcrPct !== undefined ? `${liq.lcrPct.toFixed(2)}%` : '-'}
+                          {liq?.lcrPct !== undefined ? `${formatFixed(liq.lcrPct, 2)}%` : '-'}
                         </div>
                         {lcrDiff !== null && (
                           <div className={`text-[11px] font-medium ${lcrDiff >= 0 ? 'text-[#089981]' : 'text-[#F23645]'}`}>
                             {lcrDiff > 0 ? '+' : ''}
-                            {lcrDiff.toFixed(2)}%p
+                            {formatFixed(lcrDiff, 2)}%p
                           </div>
                         )}
                       </td>
@@ -132,12 +133,12 @@ export function LiquidityDetailView({
                       </td>
                       <td className="py-3 pl-2.5 text-right tabular-nums whitespace-nowrap">
                         <div className="font-bold text-[#131722]">
-                          {liq?.nsfrPct !== undefined ? `${liq.nsfrPct.toFixed(2)}%` : '-'}
+                          {liq?.nsfrPct !== undefined ? `${formatFixed(liq.nsfrPct, 2)}%` : '-'}
                         </div>
                         {nsfrDiff !== null && (
                           <div className={`text-[11px] font-medium ${nsfrDiff >= 0 ? 'text-[#089981]' : 'text-[#F23645]'}`}>
                             {nsfrDiff > 0 ? '+' : ''}
-                            {nsfrDiff.toFixed(2)}%p
+                            {formatFixed(nsfrDiff, 2)}%p
                           </div>
                         )}
                       </td>
@@ -147,6 +148,9 @@ export function LiquidityDetailView({
               </tbody>
             </table>
           </div>
+          <p className="mt-2 text-[11px] text-[#787B86]">
+            ※ 공시 LCR은 분기 중 일평균(또는 월말 평균) 산출 기준이 적용되어 표기된 고유동성자산 ÷ 순현금유출액 단순 계산치와 소폭 차이가 날 수 있습니다.
+          </p>
         </section>
       )}
 
@@ -163,6 +167,7 @@ export function LiquidityDetailView({
                     items={[
                       '예수금 조달 비중 = 예수부채 ÷ 연결 총부채 (핵심 저원가·안정 자금 비중).',
                       '시장성 조달 비중 = (차입부채 + 사채) ÷ 연결 총부채.',
+                      '우리금융은 연결재무상태표 요약 공시에서 차입·사채가 별도 구분되지 않아 하이픈(-)으로 표기(기타부채 합산)됩니다.',
                       '연결 예대비율 = 연결 총여신 ÷ 예수부채 (참고 지표; 은행 원화 예대율 규제 산식과는 다릅니다).',
                     ]}
                   />
@@ -227,13 +232,13 @@ export function LiquidityDetailView({
                           {mkt ? formatEok(mkt) : '-'}
                         </td>
                         <td className="py-3 px-2.5 text-right tabular-nums font-bold text-[#089981] whitespace-nowrap">
-                          {depShare !== null ? `${depShare.toFixed(1)}%` : '-'}
+                          {depShare !== null ? `${formatFixed(depShare, 1)}%` : '-'}
                         </td>
                         <td className="py-3 px-2.5 text-right tabular-nums text-[#6A6D78] whitespace-nowrap">
-                          {mktShare !== null ? `${mktShare.toFixed(1)}%` : '-'}
+                          {mktShare !== null ? `${formatFixed(mktShare, 1)}%` : '-'}
                         </td>
                         <td className="py-3 pl-2.5 text-right tabular-nums font-semibold text-[#2962FF] whitespace-nowrap">
-                          {ldr !== null ? `${ldr.toFixed(1)}%` : '-'}
+                          {ldr !== null ? `${formatFixed(ldr, 1)}%` : '-'}
                         </td>
                       </tr>
                     );
@@ -308,7 +313,7 @@ export function LiquidityDetailView({
                                 isSel ? 'font-bold bg-[#F0F3FA]/60 text-[#131722]' : 'text-[#434651]'
                               }`}
                             >
-                              {v !== undefined ? `${v.toFixed(2)}%` : '-'}
+                              {v !== undefined ? `${formatFixed(v, 2)}%` : '-'}
                             </td>
                           );
                         })}
@@ -380,7 +385,7 @@ export function LiquidityDetailView({
                                 isSel ? 'font-bold bg-[#F0F3FA]/60 text-[#131722]' : 'text-[#434651]'
                               }`}
                             >
-                              {v !== undefined ? `${v.toFixed(2)}%` : '-'}
+                              {v !== undefined ? `${formatFixed(v, 2)}%` : '-'}
                             </td>
                           );
                         })}

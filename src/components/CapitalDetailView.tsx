@@ -7,7 +7,7 @@ import type {
   QuarterId,
   QuarterlySnapshot,
 } from '../types/holding';
-import { formatEok, QUARTER_ORDER } from '../utils/metrics';
+import { formatEok, formatFixed, QUARTER_ORDER } from '../utils/metrics';
 import { HoldingLogo } from './HoldingLogo';
 import { InfoPopover } from './InfoPopover';
 
@@ -96,7 +96,7 @@ export function CapitalDetailView({
                       </td>
                       <td className="py-3.5 px-3 text-right tabular-nums whitespace-nowrap">
                         <div className="font-bold text-[#131722]">{cet1 !== null ? formatEok(cet1) : '-'}</div>
-                        <div className="text-[11px] text-[#787B86]">{qoq.cet1Pct !== null ? `${qoq.cet1Pct.toFixed(2)}%` : ''}</div>
+                        <div className="text-[11px] text-[#787B86]">{qoq.cet1Pct !== null ? `${formatFixed(qoq.cet1Pct, 2)}%` : ''}</div>
                       </td>
                       <td className="py-3.5 px-3 text-right tabular-nums text-[#131722] whitespace-nowrap">
                         {at1 !== null ? formatEok(at1) : '-'}
@@ -106,13 +106,13 @@ export function CapitalDetailView({
                       </td>
                       <td className="py-3.5 px-3 text-right tabular-nums whitespace-nowrap">
                         <div className="font-semibold text-[#131722]">{bis !== null ? formatEok(bis) : '-'}</div>
-                        <div className="text-[11px] text-[#787B86]">{qoq.bisPct !== null ? `${qoq.bisPct.toFixed(2)}%` : ''}</div>
+                        <div className="text-[11px] text-[#787B86]">{qoq.bisPct !== null ? `${formatFixed(qoq.bisPct, 2)}%` : ''}</div>
                       </td>
                       <td className="py-3.5 px-3 text-right tabular-nums font-semibold text-[#2962FF] whitespace-nowrap">
-                        {cet1Share !== null ? `${cet1Share.toFixed(1)}%` : '-'}
+                        {cet1Share !== null ? `${formatFixed(cet1Share, 1)}%` : '-'}
                       </td>
                       <td className="py-3.5 pl-3 text-right tabular-nums font-medium text-[#131722] whitespace-nowrap">
-                        {lev !== null ? `${lev.toFixed(2)}%` : '-'}
+                        {lev !== null ? `${formatFixed(lev, 2)}%` : '-'}
                       </td>
                     </tr>
                   );
@@ -181,19 +181,19 @@ export function CapitalDetailView({
                         <td className="py-3.5 px-3 text-right tabular-nums whitespace-nowrap">
                           <div className="font-semibold text-[#131722]">{cr !== null ? formatEok(cr) : '-'}</div>
                           {cr !== null && tot > 0 && (
-                            <div className="text-[11px] text-[#787B86]">{((cr / tot) * 100).toFixed(1)}%</div>
+                            <div className="text-[11px] text-[#787B86]">{formatFixed((cr / tot) * 100, 1)}%</div>
                           )}
                         </td>
                         <td className="py-3.5 px-3 text-right tabular-nums whitespace-nowrap">
                           <div className="font-medium text-[#131722]">{mk !== null ? formatEok(mk) : '-'}</div>
                           {mk !== null && tot > 0 && (
-                            <div className="text-[11px] text-[#787B86]">{((mk / tot) * 100).toFixed(1)}%</div>
+                            <div className="text-[11px] text-[#787B86]">{formatFixed((mk / tot) * 100, 1)}%</div>
                           )}
                         </td>
                         <td className="py-3.5 px-3 text-right tabular-nums whitespace-nowrap">
                           <div className="font-medium text-[#131722]">{op !== null ? formatEok(op) : '-'}</div>
                           {op !== null && tot > 0 && (
-                            <div className="text-[11px] text-[#787B86]">{((op / tot) * 100).toFixed(1)}%</div>
+                            <div className="text-[11px] text-[#787B86]">{formatFixed((op / tot) * 100, 1)}%</div>
                           )}
                         </td>
                         <td className="py-3.5 pl-3 text-right tabular-nums whitespace-nowrap">
@@ -201,7 +201,7 @@ export function CapitalDetailView({
                           {growth !== null && (
                             <div className={`text-[11px] font-medium ${growth <= 0 ? 'text-[#089981]' : 'text-[#F23645]'}`}>
                               {growth > 0 ? '+' : ''}
-                              {growth.toFixed(1)}%
+                              {formatFixed(growth, 1)}%
                             </div>
                           )}
                         </td>
@@ -224,6 +224,7 @@ export function CapitalDetailView({
                     items={[
                       '각 금융지주 경영공시 「신용리스크 표준방법과 내부등급법의 비교」 서식의 합계(내부모형+표준방법) 기준입니다.',
                       '특수금융 셀 하단의 "부동산" 수치는 특수금융 내 수익창출 부동산·고변동성 상업용 부동산(내역 항목)입니다.',
+                      '우리금융의 경우 원본 공시(CMS2) 표기 기준상 부동산 익스포저가 특수금융 합계보다 크게 기재되어 있으며, 원본 공시 수치를 그대로 반영했습니다.',
                     ]}
                   />
                 </div>
@@ -233,28 +234,29 @@ export function CapitalDetailView({
               </div>
             </div>
 
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto table-scroll">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[#E0E3EB] text-[11px] font-medium text-[#787B86]">
-                    <th className="py-2.5 pr-4">금융지주</th>
-                    <th className="py-2.5 px-2 text-right">정부</th>
-                    <th className="py-2.5 px-2 text-right">은행·기타금융</th>
-                    <th className="py-2.5 px-2 text-right">주식</th>
-                    <th className="py-2.5 px-2 text-right">적격매출채권</th>
-                    <th className="py-2.5 px-2 text-right">기업</th>
-                    <th className="py-2.5 px-2 text-right">소매</th>
-                    <th className="py-2.5 px-2 text-right">특수금융(부동산)</th>
-                    <th className="py-2.5 px-2 text-right">기타</th>
-                    <th className="py-2.5 pl-2 text-right">신용 RWA 합계</th>
+                    <th className="py-2.5 pr-3 whitespace-nowrap">금융지주</th>
+                    <th className="py-2.5 px-1.5 text-right whitespace-nowrap">정부</th>
+                    <th className="py-2.5 px-1.5 text-right whitespace-nowrap">은행·기타금융</th>
+                    <th className="py-2.5 px-1.5 text-right whitespace-nowrap">주식</th>
+                    <th className="py-2.5 px-1.5 text-right whitespace-nowrap">적격매출채권</th>
+                    <th className="py-2.5 px-1.5 text-right whitespace-nowrap">기업</th>
+                    <th className="py-2.5 px-1.5 text-right whitespace-nowrap">소매</th>
+                    <th className="py-2.5 px-1.5 text-right whitespace-nowrap">특수금융(부동산)</th>
+                    <th className="py-2.5 px-1.5 text-right whitespace-nowrap">기타</th>
+                    <th className="py-2.5 pl-1.5 text-right whitespace-nowrap">신용 RWA 합계</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F0F3FA] text-[12.5px]">
+                <tbody className="divide-y divide-[#F0F3FA] text-[12px]">
                   {rows.map(({ raw, qoq }) => {
                     const active = raw.id === selectedId;
                     const c = qoq.current?.cms2;
                     const tot = c?.totalEok ?? 0;
-                    const share = (v: number) => (tot > 0 ? `${((v / tot) * 100).toFixed(1)}%` : null);
+                    const share = (v: number) => (tot > 0 ? `${formatFixed((v / tot) * 100, 1)}%` : null);
+                    const realEstateExceedsSpecial = Boolean(c && c.realEstateEok > c.specialEok);
                     return (
                       <tr
                         key={raw.id}
@@ -263,25 +265,25 @@ export function CapitalDetailView({
                           active ? 'bg-[#F0F3FA]/80' : 'hover:bg-[#F8F9FD]'
                         }`}
                       >
-                        <td className="py-3.5 pr-4 whitespace-nowrap">
+                        <td className="py-3 pr-3 whitespace-nowrap">
                           <div className="flex items-center gap-2">
                             <HoldingLogo id={raw.id} ticker={raw.ticker} name={raw.name} brandColor={raw.brandColor} size="sm" />
                             <span className="font-semibold text-[#131722]">{raw.shortName}</span>
                           </div>
                         </td>
-                        <td className="py-3.5 px-2 text-right tabular-nums whitespace-nowrap">
+                        <td className="py-3 px-1.5 text-right tabular-nums whitespace-nowrap">
                           <div className="text-[#6A6D78]">{c ? formatEok(c.govEok) : '-'}</div>
                           {c && tot > 0 && <div className="text-[11px] text-[#787B86]">{share(c.govEok)}</div>}
                         </td>
-                        <td className="py-3.5 px-2 text-right tabular-nums whitespace-nowrap">
+                        <td className="py-3 px-1.5 text-right tabular-nums whitespace-nowrap">
                           <div className="text-[#6A6D78]">{c ? formatEok(c.bankEok) : '-'}</div>
                           {c && tot > 0 && <div className="text-[11px] text-[#787B86]">{share(c.bankEok)}</div>}
                         </td>
-                        <td className="py-3.5 px-2 text-right tabular-nums whitespace-nowrap">
+                        <td className="py-3 px-1.5 text-right tabular-nums whitespace-nowrap">
                           <div className="text-[#6A6D78]">{c ? formatEok(c.equityEok) : '-'}</div>
                           {c && tot > 0 && <div className="text-[11px] text-[#787B86]">{share(c.equityEok)}</div>}
                         </td>
-                        <td className="py-3.5 px-2 text-right tabular-nums whitespace-nowrap">
+                        <td className="py-3 px-1.5 text-right tabular-nums whitespace-nowrap">
                           <div className="text-[#6A6D78]">
                             {c && c.receivableEok > 0 ? formatEok(c.receivableEok) : '-'}
                           </div>
@@ -289,29 +291,30 @@ export function CapitalDetailView({
                             <div className="text-[11px] text-[#787B86]">{share(c.receivableEok)}</div>
                           )}
                         </td>
-                        <td className="py-3.5 px-2 text-right tabular-nums whitespace-nowrap">
+                        <td className="py-3 px-1.5 text-right tabular-nums whitespace-nowrap">
                           <div className="font-semibold text-[#131722]">{c ? formatEok(c.corpEok) : '-'}</div>
                           {c && tot > 0 && <div className="text-[11px] text-[#787B86]">{share(c.corpEok)}</div>}
                         </td>
-                        <td className="py-3.5 px-2 text-right tabular-nums whitespace-nowrap">
+                        <td className="py-3 px-1.5 text-right tabular-nums whitespace-nowrap">
                           <div className="font-medium text-[#131722]">{c ? formatEok(c.retailEok) : '-'}</div>
                           {c && tot > 0 && <div className="text-[11px] text-[#787B86]">{share(c.retailEok)}</div>}
                         </td>
-                        <td className="py-3.5 px-2 text-right tabular-nums whitespace-nowrap">
+                        <td className="py-3 px-1.5 text-right tabular-nums whitespace-nowrap">
                           <div className="text-[#434651]">{c ? formatEok(c.specialEok) : '-'}</div>
                           {c && tot > 0 && <div className="text-[11px] text-[#787B86]">{share(c.specialEok)}</div>}
                           {c && c.realEstateEok > 0 && (
                             <div className="text-[10.5px] text-[#787B86]">
                               부동산 {formatEok(c.realEstateEok)}
                               {tot > 0 ? ` (${share(c.realEstateEok)})` : ''}
+                              {realEstateExceedsSpecial ? '*' : ''}
                             </div>
                           )}
                         </td>
-                        <td className="py-3.5 px-2 text-right tabular-nums whitespace-nowrap">
+                        <td className="py-3 px-1.5 text-right tabular-nums whitespace-nowrap">
                           <div className="text-[#6A6D78]">{c ? formatEok(c.otherEok) : '-'}</div>
                           {c && tot > 0 && <div className="text-[11px] text-[#787B86]">{share(c.otherEok)}</div>}
                         </td>
-                        <td className="py-3.5 pl-2 text-right tabular-nums whitespace-nowrap">
+                        <td className="py-3 pl-1.5 text-right tabular-nums whitespace-nowrap">
                           <div className="font-bold text-[#131722]">
                             {c ? formatEok(c.totalEok) : qoq.current?.creditRwaEok ? formatEok(qoq.current.creditRwaEok) : '-'}
                           </div>
@@ -323,6 +326,11 @@ export function CapitalDetailView({
                 </tbody>
               </table>
             </div>
+            {rows.some(({ qoq }) => qoq.current?.cms2 && qoq.current.cms2.realEstateEok > qoq.current.cms2.specialEok) && (
+              <p className="mt-2 text-[11px] text-[#787B86]">
+                * 우리금융의 부동산 익스포저가 특수금융 합계보다 크게 표기된 항목은 원본 경영공시(CMS2) 기재 기준을 그대로 반영한 것입니다.
+              </p>
+            )}
           </div>
         </section>
       )}
@@ -421,13 +429,13 @@ export function CapitalDetailView({
                             </span>
                           </td>
                           <td className="py-3 px-3 text-right tabular-nums font-bold text-[#131722] whitespace-nowrap">
-                            {ins.ratioPct.toFixed(2)}%
+                            {formatFixed(ins.ratioPct, 2)}%
                           </td>
                           <td className="py-3 px-3 text-right tabular-nums font-medium whitespace-nowrap">
                             {diff !== null ? (
                               <span className={diff >= 0 ? 'text-[#089981]' : 'text-[#F23645]'}>
                                 {diff > 0 ? '+' : ''}
-                                {diff.toFixed(2)}%p
+                                {formatFixed(diff, 2)}%p
                               </span>
                             ) : (
                               <span className="text-[#787B86]">-</span>
@@ -436,7 +444,7 @@ export function CapitalDetailView({
                           <td className="py-3 px-3 text-right tabular-nums font-semibold whitespace-nowrap">
                             <span className={buffer >= 20 ? 'text-[#089981]' : buffer >= 0 ? 'text-[#2962FF]' : 'text-[#F23645]'}>
                               {buffer >= 0 ? '+' : ''}
-                              {buffer.toFixed(1)}%p
+                              {formatFixed(buffer, 1)}%p
                             </span>
                           </td>
                           <td className="py-3 pl-3 hidden sm:table-cell">
@@ -515,7 +523,7 @@ export function CapitalDetailView({
                                 isSel ? 'font-bold bg-[#F0F3FA]/60 text-[#131722]' : 'text-[#434651]'
                               }`}
                             >
-                              {match ? `${match.ratioPct.toFixed(1)}%` : '-'}
+                              {match ? `${formatFixed(match.ratioPct, 1)}%` : '-'}
                             </td>
                           );
                         })}

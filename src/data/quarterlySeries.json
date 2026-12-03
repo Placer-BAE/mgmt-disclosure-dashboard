@@ -378,7 +378,7 @@
       "nplPct": 1.01,
       "nplCoveragePct": 112.16,
       "totalAssetsEok": 8668892,
-      "roePct": 13.0,
+      "roePct": 13,
       "operationalRwaEok": 397916,
       "marketRwaEok": 171330,
       "creditRwaEok": 3127400,
@@ -466,7 +466,7 @@
         {
           "name": "KB손해보험",
           "type": "손보",
-          "ratioPct": 186.0
+          "ratioPct": 186
         }
       ],
       "cms2": {
@@ -898,7 +898,7 @@
         "lcrPct": 104.59,
         "asfEok": 3375648,
         "rsfEok": 3097004,
-        "nsfrPct": 109.0
+        "nsfrPct": 109
       },
       "balanceSheet": {
         "totalAssetsEok": 7829403,
@@ -971,7 +971,7 @@
       "leverageRatioPct": 6.34,
       "marketRwaEok": 196427,
       "operationalRwaEok": 363194,
-      "roaPct": 3.0,
+      "roaPct": 3,
       "roePct": 8.69,
       "totalLoansEok": 4787399,
       "nplAmountEok": 35366,
@@ -1111,7 +1111,7 @@
       "liquidity": {
         "hqlaEok": 985041,
         "netOutflowEok": 930028,
-        "lcrPct": 106.0,
+        "lcrPct": 106,
         "asfEok": 3451763,
         "rsfEok": 3215254,
         "nsfrPct": 107.36
@@ -1455,8 +1455,8 @@
       "creditBorrowers": {
         "corpEok": 1004342,
         "retailEok": 550093,
-        "specialEok": 217191,
-        "otherEok": 669115,
+        "specialEok": 216663,
+        "otherEok": 669643,
         "totalCreditEok": 2440741
       },
       "rwaStructure": {
@@ -1524,7 +1524,7 @@
         "ov1": "PDF P.78 · 위험가중자산 개황(OV1)",
         "balanceSheet": "PDF P.71~72 · 연결재무상태표",
         "incomeStatement": "PDF P.111 · 연결포괄손익계산서",
-        "assetQuality": "PDF P.89(자산건전성 지표)"
+        "assetQuality": "PDF P.89(자산건전성 지표 · 무수익여신 포함)"
       },
       "kics": [
         {
@@ -1578,8 +1578,8 @@
       "creditBorrowers": {
         "corpEok": 976550,
         "retailEok": 557305,
-        "specialEok": 221081,
-        "otherEok": 666524,
+        "specialEok": 220563,
+        "otherEok": 667042,
         "totalCreditEok": 2421460
       },
       "rwaStructure": {
@@ -1647,7 +1647,7 @@
         "ov1": "PDF P.78 · 위험가중자산 개황(OV1)",
         "balanceSheet": "PDF P.71~72 · 연결재무상태표",
         "incomeStatement": "PDF P.133 · 연결포괄손익계산서",
-        "assetQuality": "PDF P.92(자산건전성 지표)"
+        "assetQuality": "PDF P.92(자산건전성 지표 · 무수익여신 포함)"
       },
       "kics": [
         {
@@ -1701,8 +1701,8 @@
       "creditBorrowers": {
         "corpEok": 1020481,
         "retailEok": 558367,
-        "specialEok": 229792,
-        "otherEok": 677752,
+        "specialEok": 229294,
+        "otherEok": 678250,
         "totalCreditEok": 2486392
       },
       "rwaStructure": {
@@ -1770,7 +1770,7 @@
         "ov1": "PDF P.78 · 위험가중자산 개황(OV1)",
         "balanceSheet": "PDF P.71~72 · 연결재무상태표",
         "incomeStatement": "PDF P.111 · 연결포괄손익계산서",
-        "assetQuality": "PDF P.89(자산건전성 지표)"
+        "assetQuality": "PDF P.89(자산건전성 지표 · 무수익여신 포함)"
       },
       "kics": [
         {
@@ -1824,8 +1824,8 @@
       "creditBorrowers": {
         "corpEok": 1014953,
         "retailEok": 554905,
-        "specialEok": 228571,
-        "otherEok": 683815,
+        "specialEok": 228061,
+        "otherEok": 684324,
         "totalCreditEok": 2482244
       },
       "rwaStructure": {
@@ -1947,8 +1947,8 @@
       "creditBorrowers": {
         "corpEok": 1068707,
         "retailEok": 568055,
-        "specialEok": 232398,
-        "otherEok": 722144,
+        "specialEok": 231875,
+        "otherEok": 722666,
         "totalCreditEok": 2591304
       },
       "rwaStructure": {
@@ -2016,7 +2016,7 @@
         "ov1": "PDF P.78 · 위험가중자산 개황(OV1)",
         "balanceSheet": "PDF P.71~72 · 연결재무상태표",
         "incomeStatement": "PDF P.111 · 연결포괄손익계산서",
-        "assetQuality": "PDF P.89(자산건전성 지표)"
+        "assetQuality": "PDF P.89(자산건전성 지표 · 무수익여신 포함)"
       },
       "kics": [
         {
@@ -2070,8 +2070,8 @@
       "creditBorrowers": {
         "corpEok": 1082073,
         "retailEok": 577381,
-        "specialEok": 237033,
-        "otherEok": 774275,
+        "specialEok": 236581,
+        "otherEok": 774726,
         "totalCreditEok": 2670762
       },
       "rwaStructure": {
@@ -2139,7 +2139,7 @@
         "ov1": "PDF P.82 · 위험가중자산 개황(OV1)",
         "balanceSheet": "PDF P.75~76 · 연결재무상태표",
         "incomeStatement": "PDF P.138 · 연결포괄손익계산서",
-        "assetQuality": "PDF P.96(자산건전성 지표)"
+        "assetQuality": "PDF P.96(자산건전성 지표 · 무수익여신 포함)"
       },
       "kics": [
         {
@@ -2193,8 +2193,8 @@
       "creditBorrowers": {
         "corpEok": 1021884,
         "retailEok": 579300,
-        "specialEok": 230106,
-        "otherEok": 762217,
+        "specialEok": 229654,
+        "otherEok": 762669,
         "totalCreditEok": 2593507
       },
       "rwaStructure": {
@@ -2262,7 +2262,7 @@
         "ov1": "PDF P.77 · 위험가중자산 개황(OV1)",
         "balanceSheet": "PDF P.70~71 · 연결재무상태표",
         "incomeStatement": "PDF P.110 · 연결포괄손익계산서",
-        "assetQuality": "PDF P.88(자산건전성 지표)"
+        "assetQuality": "PDF P.88(자산건전성 지표 · 무수익여신 포함)"
       },
       "kics": [
         {
@@ -3064,8 +3064,8 @@
       "creditBorrowers": {
         "corpEok": 552063,
         "retailEok": 457759,
-        "specialEok": 0,
-        "otherEok": 749891,
+        "specialEok": 86881,
+        "otherEok": 663010,
         "totalCreditEok": 1759713
       },
       "liquidity": {
@@ -3174,8 +3174,8 @@
       "creditBorrowers": {
         "corpEok": 545781,
         "retailEok": 467482,
-        "specialEok": 0,
-        "otherEok": 765425,
+        "specialEok": 111610,
+        "otherEok": 653815,
         "totalCreditEok": 1778688
       },
       "liquidity": {
@@ -3296,8 +3296,8 @@
       "creditBorrowers": {
         "corpEok": 573849,
         "retailEok": 471625,
-        "specialEok": 0,
-        "otherEok": 767215,
+        "specialEok": 108321,
+        "otherEok": 658894,
         "totalCreditEok": 1812689
       },
       "liquidity": {

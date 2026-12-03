@@ -1,11 +1,12 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Calendar, Search } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Calendar } from 'lucide-react';
 import { AssetQualityDetailView } from './components/AssetQualityDetailView';
 import { CapitalDetailView } from './components/CapitalDetailView';
 import { Cet1DetailModal } from './components/Cet1DetailModal';
 import { DisclosureChatWidget } from './components/DisclosureChatWidget';
 import { HoldingLogo } from './components/HoldingLogo';
 import { HoldingReportView } from './components/HoldingReportView';
+import { HoldingSearchInput } from './components/HoldingSearchInput';
 import { HorizontalBarList } from './components/HorizontalBarList';
 import { InfoPopover } from './components/InfoPopover';
 import { LiquidityDetailView } from './components/LiquidityDetailView';
@@ -29,6 +30,7 @@ import {
   computeHoldingMetrics,
   computeQuarterComparison,
   formatEok,
+  formatFixed,
   formatSignedBp,
   QUARTER_LABELS,
   QUARTER_ORDER,
@@ -56,8 +58,9 @@ export function App() {
   const [selectedId, setSelectedId] = useState<HoldingId>('KB');
   const [activeTab, setActiveTab] = useState<DashboardTab>('overview');
   const [comparisonSection, setComparisonSection] = useState<ComparisonSection>('summary');
-  const [searchQuery, setSearchQuery] = useState<string>('');
   const [cet1DetailIdx, setCet1DetailIdx] = useState<number | null>(null);
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const holdingRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   useEffect(() => {
     let active = true;
@@ -70,6 +73,14 @@ export function App() {
     };
   }, []);
 
+  useEffect(() => {
+    tabRefs.current[activeTab]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }, [activeTab]);
+
+  useEffect(() => {
+    holdingRefs.current[selectedId]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }, [selectedId]);
+
   const computedList = useMemo(
     () =>
       holdings.map((raw) => ({
@@ -80,16 +91,7 @@ export function App() {
     [holdings, selectedQuarter],
   );
 
-  const filteredList = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) return computedList;
-    return computedList.filter(
-      ({ raw }) =>
-        raw.name.toLowerCase().includes(q) ||
-        raw.shortName.toLowerCase().includes(q) ||
-        raw.subsidiaries.some((s) => s.name.toLowerCase().includes(q)),
-    );
-  }, [computedList, searchQuery]);
+  const filteredList = computedList;
 
   const current = useMemo(
     () => computedList.find((item) => item.raw.id === selectedId) ?? computedList[0],
@@ -147,22 +149,18 @@ export function App() {
     <div className="min-h-screen bg-white text-[#131722]">
       {/* TradingView-style minimal flat top bar */}
       <header className="border-b border-[#E0E3EB] bg-white sticky top-0 z-30">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-8 h-14 flex items-center justify-between gap-4">
+        <div className="mx-auto max-w-[1400px] px-4 sm:px-6 xl:px-8 h-14 flex items-center justify-between gap-4">
           <div className="flex items-center gap-6">
             <span className="text-[17px] font-extrabold tracking-tight text-[#131722] whitespace-nowrap">
               금융지주 경영공시
             </span>
 
-            <div className="relative hidden md:block w-64">
-              <Search className="h-3.5 w-3.5 text-[#787B86] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="금융지주 · 자회사 검색"
-                className="w-full rounded-full bg-[#F0F3FA] pl-9 pr-4 py-1.5 text-xs text-[#131722] placeholder:text-[#787B86] focus:outline-none focus:ring-1 focus:ring-[#131722]"
-              />
-            </div>
+            <HoldingSearchInput
+              holdings={holdings}
+              onSelectHolding={handleSelectHolding}
+              className="hidden md:block w-72"
+              inputClassName="py-1.5"
+            />
           </div>
 
           <div className="flex items-center gap-2.5">
@@ -185,7 +183,7 @@ export function App() {
         </div>
       </header>
 
-      <div className="mx-auto max-w-[1280px] px-3.5 sm:px-8 py-5 sm:py-8 space-y-6 sm:space-y-8">
+      <div className="mx-auto max-w-[1400px] px-3.5 sm:px-6 xl:px-8 py-5 sm:py-8 space-y-6 sm:space-y-8">
         {/* Editorial Hero Title + Tab Pill Navigation */}
         <section className="space-y-3 sm:space-y-4">
           <div className="text-[11px] sm:text-xs font-medium text-[#787B86]">
@@ -196,70 +194,84 @@ export function App() {
             <h1 className="text-[24px] sm:text-[34px] font-bold tracking-tight text-[#131722] leading-tight">
               국내 금융지주 경영공시
             </h1>
-            <div className="relative md:hidden w-full">
-              <Search className="h-3.5 w-3.5 text-[#787B86] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="금융지주 · 자회사 검색"
-                className="w-full rounded-full bg-[#F0F3FA] pl-9 pr-4 py-2 text-xs text-[#131722] placeholder:text-[#787B86] focus:outline-none"
-              />
-            </div>
+            <HoldingSearchInput
+              holdings={holdings}
+              onSelectHolding={handleSelectHolding}
+              className="md:hidden w-full"
+              inputClassName="py-2"
+            />
           </div>
 
-          <nav className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 -mx-3.5 px-3.5 sm:mx-0 sm:px-0">
-            {TABS.map((tab) => {
-              const active = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => handleSelectTab(tab.id)}
-                  className={`shrink-0 rounded-full px-3.5 sm:px-4 py-1.5 text-[13px] font-semibold transition-colors cursor-pointer ${
-                    active ? 'bg-[#131722] text-white' : 'text-[#131722] hover:bg-[#F0F3FA]'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </nav>
+          <div className="relative -mx-3.5 sm:mx-0">
+            <nav className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 px-3.5 pr-10 sm:px-0">
+              {TABS.map((tab) => {
+                const active = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    ref={(el) => {
+                      tabRefs.current[tab.id] = el;
+                    }}
+                    type="button"
+                    onClick={() => handleSelectTab(tab.id)}
+                    className={`shrink-0 rounded-full px-3.5 sm:px-4 py-1.5 text-[13px] font-semibold transition-colors cursor-pointer ${
+                      active ? 'bg-[#131722] text-white' : 'text-[#131722] hover:bg-[#F0F3FA]'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </nav>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute right-0 top-0 bottom-1 w-9 bg-gradient-to-l from-white via-white/80 to-transparent sm:hidden"
+            />
+          </div>
         </section>
 
         {/* Compact 5-Holding Selector Buttons (공통 선택 바) */}
         <section className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto no-scrollbar -mx-3.5 px-3.5 sm:mx-0 sm:px-0 pb-0.5 sm:pb-0">
-            {filteredList.map((item) => {
-              const selected = item.raw.id === raw.id;
-              const showCet1 = activeTab === 'capital' && item.qoq.cet1Pct !== null;
-              return (
-                <button
-                  key={item.raw.id}
-                  type="button"
-                  onClick={() => handleSelectHolding(item.raw.id)}
-                  className={`shrink-0 inline-flex items-center gap-2 rounded-lg border px-3 sm:px-3.5 py-2 text-[13px] font-semibold transition-colors cursor-pointer ${
-                    selected
-                      ? 'border-[#131722] bg-[#F0F3FA] text-[#131722]'
-                      : 'border-[#E0E3EB] bg-white text-[#434651] hover:border-[#B2B5BE] hover:bg-[#F8F9FD]'
-                  }`}
-                >
-                  <HoldingLogo
-                    id={item.raw.id}
-                    name={item.raw.shortName}
-                    ticker={item.raw.ticker}
-                    brandColor={item.raw.brandColor}
-                    size="sm"
-                  />
-                  <span className="whitespace-nowrap">{item.raw.shortName}</span>
-                  {showCet1 && (
-                    <span className="ml-0.5 tabular-nums text-xs font-bold text-[#2962FF]">
-                      {item.qoq.cet1Pct!.toFixed(2)}%
-                    </span>
-                  )}
-                </button>
-              );
-            })}
+          <div className="relative -mx-3.5 sm:mx-0">
+            <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto no-scrollbar px-3.5 pr-10 sm:px-0 pb-0.5 sm:pb-0">
+              {filteredList.map((item) => {
+                const selected = item.raw.id === raw.id;
+                const showCet1 = activeTab === 'capital' && item.qoq.cet1Pct !== null;
+                return (
+                  <button
+                    key={item.raw.id}
+                    ref={(el) => {
+                      holdingRefs.current[item.raw.id] = el;
+                    }}
+                    type="button"
+                    onClick={() => handleSelectHolding(item.raw.id)}
+                    className={`shrink-0 inline-flex items-center gap-2 rounded-lg border px-3 sm:px-3.5 py-2 text-[13px] font-semibold transition-colors cursor-pointer ${
+                      selected
+                        ? 'border-[#131722] bg-[#F0F3FA] text-[#131722]'
+                        : 'border-[#E0E3EB] bg-white text-[#434651] hover:border-[#B2B5BE] hover:bg-[#F8F9FD]'
+                    }`}
+                  >
+                    <HoldingLogo
+                      id={item.raw.id}
+                      name={item.raw.shortName}
+                      ticker={item.raw.ticker}
+                      brandColor={item.raw.brandColor}
+                      size="sm"
+                    />
+                    <span className="whitespace-nowrap">{item.raw.shortName}</span>
+                    {showCet1 && (
+                      <span className="ml-0.5 tabular-nums text-xs font-bold text-[#2962FF]">
+                        {formatFixed(item.qoq.cet1Pct!, 2)}%
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute right-0 top-0 bottom-0.5 w-9 bg-gradient-to-l from-white via-white/80 to-transparent sm:hidden"
+            />
           </div>
           {activeTab === 'capital' && (
             <span className="text-[11px] font-medium text-[#787B86] shrink-0">
@@ -298,18 +310,22 @@ export function App() {
                 />
                 <MetricItem
                   label="ROE (연환산)"
-                  value={qoq.roePct !== null ? `${qoq.roePct.toFixed(2)}%` : '미제공'}
+                  value={qoq.roePct !== null ? `${formatFixed(qoq.roePct, 2)}%` : '미제공'}
                   sub={
                     qoq.roeDiffQoQPp !== null
-                      ? `전분기 대비 ${qoq.roeDiffQoQPp > 0 ? '+' : ''}${qoq.roeDiffQoQPp.toFixed(2)}%p`
+                      ? `전분기 대비 ${qoq.roeDiffQoQPp > 0 ? '+' : ''}${formatFixed(qoq.roeDiffQoQPp, 2)}%p`
                       : '연환산 기준'
                   }
                   positive={qoq.roeDiffQoQPp !== null ? qoq.roeDiffQoQPp >= 0 : undefined}
                 />
                 <MetricItem
                   label="비은행 이익 기여도"
-                  value={`${metrics.nonBankProfitRatioPct.toFixed(1)}%`}
-                  sub="2026년 상반기 흑자 자회사 기준"
+                  value={`${formatFixed(metrics.nonBankProfitRatioPct, 1)}%`}
+                  sub={
+                    selectedQuarter === '2026-2Q'
+                      ? '2026년 상반기 흑자 자회사 기준'
+                      : '2026년 상반기(2Q) 고정 기준'
+                  }
                 />
               </div>
 
@@ -338,13 +354,14 @@ export function App() {
                         ['순수수료이익', formatEok(qoq.current.incomeStatement.netFeeEok)],
                         [
                           '순비이자이익 (비중)',
-                          `${formatEok(qoq.current.incomeStatement.nonInterestEok)} (${qoq.current.incomeStatement.nonInterestSharePct.toFixed(1)}%)`,
+                          `${formatEok(qoq.current.incomeStatement.nonInterestEok)} (${formatFixed(qoq.current.incomeStatement.nonInterestSharePct, 1)}%)`,
                         ],
                         ['총영업이익', formatEok(qoq.current.incomeStatement.totalOperatingRevEok)],
                         [
                           '일반관리비 (CIR)',
-                          `${formatEok(qoq.current.incomeStatement.gnaEok)} (${qoq.current.incomeStatement.cirPct.toFixed(1)}%)`,
+                          `${formatEok(qoq.current.incomeStatement.gnaEok)} (${formatFixed(qoq.current.incomeStatement.cirPct, 1)}%)`,
                         ],
+                        ['신용손실충당금전입액', formatEok(qoq.current.incomeStatement.provisionEok)],
                         ['영업이익', formatEok(qoq.current.incomeStatement.operatingIncomeEok)],
                       ].map(([k, v]) => (
                         <div key={k} className="flex justify-between py-2">
@@ -379,11 +396,11 @@ export function App() {
                         ],
                         [
                           '자기자본비율',
-                          `${((qoq.current.balanceSheet.totalEquityEok / qoq.current.balanceSheet.totalAssetsEok) * 100).toFixed(2)}%`,
+                          `${formatFixed((qoq.current.balanceSheet.totalEquityEok / qoq.current.balanceSheet.totalAssetsEok) * 100, 2)}%`,
                         ],
                         [
                           '부채비율',
-                          `${((qoq.current.balanceSheet.totalLiabilitiesEok / qoq.current.balanceSheet.totalEquityEok) * 100).toFixed(0)}%`,
+                          `${formatFixed((qoq.current.balanceSheet.totalLiabilitiesEok / qoq.current.balanceSheet.totalEquityEok) * 100, 0)}%`,
                         ],
                       ].map(([k, v]) => (
                         <div key={k} className="flex justify-between py-2">
@@ -398,18 +415,25 @@ export function App() {
                 </section>
               </div>
 
-              <HorizontalBarList
-                title={`${raw.name} 자회사별 당기순이익`}
-                subtitle="2026년 상반기(6월 말) 별도 기준 · 은행·카드·증권·생보·손보·캐피탈 순"
-                badgeText={`지배순익 ${formatEok(raw.netIncomeAttrEok)}`}
-                items={metrics.subsidiaryShares.map((sub) => ({
-                  name: sub.name,
-                  detail: sub.note,
-                  valueLabel: formatEok(sub.profitEok),
-                  sharePct: sub.sharePct,
-                  color: sub.color,
-                }))}
-              />
+              <div className="space-y-2">
+                {selectedQuarter !== '2026-2Q' && (
+                  <div className="rounded-lg border border-[#FDE68A] bg-[#FFFBEB] px-3.5 py-2 text-[11.5px] text-[#92400E]">
+                    자회사별 당기순이익 및 비은행 이익 기여도는 <strong>2026년 상반기(2Q 누적)</strong> 별도 공시 기준 고정 데이터입니다 (현재 선택 분기: {selectedQuarter}).
+                  </div>
+                )}
+                <HorizontalBarList
+                  title={`${raw.name} 자회사별 당기순이익`}
+                  subtitle="2026년 상반기(6월 말) 별도 기준 · 은행·카드·증권·생보·손보·캐피탈 순"
+                  badgeText={`지배순익 ${formatEok(raw.netIncomeAttrEok)}`}
+                  items={metrics.subsidiaryShares.map((sub) => ({
+                    name: sub.name,
+                    detail: sub.note,
+                    valueLabel: formatEok(sub.profitEok),
+                    sharePct: sub.sharePct,
+                    color: sub.color,
+                  }))}
+                />
+              </div>
             </div>
           )}
 
@@ -425,34 +449,34 @@ export function App() {
                     <MetricItem
                       label={`보통주자본 (${selectedQuarter})`}
                       value={qoq.current?.cet1CapitalEok ? formatEok(qoq.current.cet1CapitalEok) : '미제공'}
-                      sub={qoq.cet1Pct !== null ? `CET1 비율 ${qoq.cet1Pct.toFixed(2)}%` : '-'}
+                      sub={qoq.cet1Pct !== null ? `CET1 비율 ${formatFixed(qoq.cet1Pct, 2)}%` : '-'}
                       positive
                     />
                     <MetricItem
                       label="기본자본 (Tier 1)"
                       value={qoq.current?.tier1CapitalEok ? formatEok(qoq.current.tier1CapitalEok) : '미제공'}
-                      sub={qoq.tier1Pct !== null ? `기본자본비율 ${qoq.tier1Pct.toFixed(2)}%` : '-'}
+                      sub={qoq.tier1Pct !== null ? `기본자본비율 ${formatFixed(qoq.tier1Pct, 2)}%` : '-'}
                     />
                     <MetricItem
                       label="총자본 (BIS)"
                       value={qoq.current?.bisCapitalEok ? formatEok(qoq.current.bisCapitalEok) : '미제공'}
-                      sub={qoq.bisPct !== null ? `총자본비율 ${qoq.bisPct.toFixed(2)}%` : '-'}
+                      sub={qoq.bisPct !== null ? `총자본비율 ${formatFixed(qoq.bisPct, 2)}%` : '-'}
                     />
                     <MetricItem
                       label="바젤Ⅲ 레버리지비율"
                       value={
                         qoq.current?.leverageRatioPct !== undefined && qoq.current?.leverageRatioPct !== null
-                          ? `${qoq.current.leverageRatioPct.toFixed(2)}%`
+                          ? `${formatFixed(qoq.current.leverageRatioPct, 2)}%`
                           : '미제공'
                       }
                       sub="기본자본 ÷ 총익스포저"
                     />
                     <MetricItem
                       label="RWA 밀도"
-                      value={qoq.rwaDensityPct !== null ? `${qoq.rwaDensityPct.toFixed(2)}%` : '미제공'}
+                      value={qoq.rwaDensityPct !== null ? `${formatFixed(qoq.rwaDensityPct, 2)}%` : '미제공'}
                       sub={
                         qoq.rwaDensityDiffQoQPp !== null
-                          ? `총RWA ÷ 연결총자산 (QoQ ${qoq.rwaDensityDiffQoQPp > 0 ? '+' : ''}${qoq.rwaDensityDiffQoQPp.toFixed(2)}%p)`
+                          ? `총RWA ÷ 연결총자산 (QoQ ${qoq.rwaDensityDiffQoQPp > 0 ? '+' : ''}${formatFixed(qoq.rwaDensityDiffQoQPp, 2)}%p)`
                           : '총RWA ÷ 연결총자산'
                       }
                     />
@@ -472,11 +496,11 @@ export function App() {
                       <HorizontalBarList
                         title={`${raw.shortName} 자기자본 계층 구성 (${selectedQuarter})`}
                         subtitle={`총자본 ${formatEok(qoq.current.bisCapitalEok)} · 보통주자본(CET1) · 기타기본자본(AT1) · 보완자본(Tier2)`}
-                        badgeText={qoq.bisPct !== null ? `BIS ${qoq.bisPct.toFixed(2)}%` : '바젤Ⅲ'}
+                        badgeText={qoq.bisPct !== null ? `BIS ${formatFixed(qoq.bisPct, 2)}%` : '바젤Ⅲ'}
                         items={[
                           {
                             name: '보통주자본 (CET1)',
-                            detail: qoq.cet1Pct !== null ? `CET1 비율 ${qoq.cet1Pct.toFixed(2)}%` : undefined,
+                            detail: qoq.cet1Pct !== null ? `CET1 비율 ${formatFixed(qoq.cet1Pct, 2)}%` : undefined,
                             valueLabel: formatEok(qoq.current.cet1CapitalEok),
                             sharePct:
                               Math.round((qoq.current.cet1CapitalEok / qoq.current.bisCapitalEok) * 1000) / 10,
@@ -525,7 +549,7 @@ export function App() {
                     {riskBarItems.length > 0 ? (
                       <HorizontalBarList
                         title={`리스크 유형별 RWA (${selectedQuarter})`}
-                        subtitle={`총 RWA ${formatEok(rwaTotalForShare)}${qoq.rwaDensityPct ? ` · 밀도 ${qoq.rwaDensityPct.toFixed(2)}%` : ''}`}
+                        subtitle={`총 RWA ${formatEok(rwaTotalForShare)}${qoq.rwaDensityPct ? ` · 밀도 ${formatFixed(qoq.rwaDensityPct, 2)}%` : ''}`}
                         badgeText="신용·시장·운영"
                         items={riskBarItems}
                       />
@@ -571,7 +595,9 @@ export function App() {
                             name: '특수금융',
                             detail:
                               qoq.current.cms2.realEstateEok > 0
-                                ? `수익창출·상업용 부동산 ${formatEok(qoq.current.cms2.realEstateEok)} 포함`
+                                ? qoq.current.cms2.realEstateEok > qoq.current.cms2.specialEok
+                                  ? `수익창출·상업용 부동산 ${formatEok(qoq.current.cms2.realEstateEok)} (원본 공시 기준 표기)`
+                                  : `수익창출·상업용 부동산 ${formatEok(qoq.current.cms2.realEstateEok)} 포함`
                                 : undefined,
                             valueLabel: formatEok(qoq.current.cms2.specialEok),
                             sharePct: Math.round((qoq.current.cms2.specialEok / qoq.current.cms2.totalEok) * 1000) / 10,
@@ -751,7 +777,7 @@ export function App() {
                               </span>
                             </div>
                             <span className="text-base font-bold tabular-nums text-[#131722]">
-                              {ins.ratioPct.toFixed(2)}%
+                              {formatFixed(ins.ratioPct, 2)}%
                             </span>
                           </div>
                           <div className="h-1.5 w-full rounded-full bg-[#E0E3EB]/70 overflow-hidden">
@@ -765,10 +791,10 @@ export function App() {
                             />
                           </div>
                           <div className="flex items-center justify-between text-[11px] tabular-nums text-[#6A6D78]">
-                            <span>권고(130%) 대비 {buffer >= 0 ? '+' : ''}{buffer.toFixed(1)}%p</span>
+                            <span>권고(130%) 대비 {buffer >= 0 ? '+' : ''}{formatFixed(buffer, 1)}%p</span>
                             {diff !== null && (
                               <span className={diff >= 0 ? 'text-[#089981] font-medium' : 'text-[#F23645] font-medium'}>
-                                QoQ {diff > 0 ? '+' : ''}{diff.toFixed(2)}%p
+                                QoQ {diff > 0 ? '+' : ''}{formatFixed(diff, 2)}%p
                               </span>
                             )}
                           </div>
@@ -790,7 +816,7 @@ export function App() {
                       label="유동성커버리지비율 (LCR)"
                       value={
                         qoq.current?.liquidity?.lcrPct !== undefined
-                          ? `${qoq.current.liquidity.lcrPct.toFixed(2)}%`
+                          ? `${formatFixed(qoq.current.liquidity.lcrPct, 2)}%`
                           : '미제공'
                       }
                       sub={(() => {
@@ -798,7 +824,7 @@ export function App() {
                         const prev = qoq.previous?.liquidity?.lcrPct;
                         if (cur !== undefined && prev !== undefined) {
                           const d = cur - prev;
-                          return `규제 100% · QoQ ${d > 0 ? '+' : ''}${d.toFixed(2)}%p`;
+                          return `규제 100% · QoQ ${d > 0 ? '+' : ''}${formatFixed(d, 2)}%p`;
                         }
                         return '고유동성자산 ÷ 순유출 (규제 100%)';
                       })()}
@@ -812,7 +838,7 @@ export function App() {
                       label="순안정자금조달비율 (NSFR)"
                       value={
                         qoq.current?.liquidity?.nsfrPct !== undefined
-                          ? `${qoq.current.liquidity.nsfrPct.toFixed(2)}%`
+                          ? `${formatFixed(qoq.current.liquidity.nsfrPct, 2)}%`
                           : '미제공'
                       }
                       sub={(() => {
@@ -820,7 +846,7 @@ export function App() {
                         const prev = qoq.previous?.liquidity?.nsfrPct;
                         if (cur !== undefined && prev !== undefined) {
                           const d = cur - prev;
-                          return `규제 100% · QoQ ${d > 0 ? '+' : ''}${d.toFixed(2)}%p`;
+                          return `규제 100% · QoQ ${d > 0 ? '+' : ''}${formatFixed(d, 2)}%p`;
                         }
                         return '안정자금가용 ÷ 조달필요 (규제 100%)';
                       })()}
@@ -835,7 +861,7 @@ export function App() {
                       value={(() => {
                         const bs = qoq.current?.balanceSheet;
                         if (bs?.depositsEok && bs.totalLiabilitiesEok > 0) {
-                          return `${((bs.depositsEok / bs.totalLiabilitiesEok) * 100).toFixed(1)}%`;
+                          return `${formatFixed((bs.depositsEok / bs.totalLiabilitiesEok) * 100, 1)}%`;
                         }
                         return '미제공';
                       })()}
@@ -850,7 +876,7 @@ export function App() {
                       value={(() => {
                         const dep = qoq.current?.balanceSheet?.depositsEok;
                         if (qoq.totalLoansEok && dep && dep > 0) {
-                          return `${((qoq.totalLoansEok / dep) * 100).toFixed(1)}%`;
+                          return `${formatFixed((qoq.totalLoansEok / dep) * 100, 1)}%`;
                         }
                         return '미제공';
                       })()}
@@ -870,7 +896,8 @@ export function App() {
                             title="유동성 · 조달 구조 안내"
                             items={[
                               '예수부채는 핵심 저원가·안정 조달원이며, 차입·사채는 시장성 자금조달 비중을 나타냅니다.',
-                              'LCR 잉여자산 = 고유동성자산 − 순현금유출액, NSFR 잉여액 = 안정자금가용(ASF) − 조달필요(RSF).',
+                              'LCR은 분기 중 일평균·월말 평균 산출 기준이 적용되어 표기된 고유동성자산 ÷ 순현금유출 단순 계산치와 소폭 차이가 날 수 있습니다.',
+                              '차입·사채가 별도 공시되지 않는 경우(우리금융 등) 보험계약·기타부채 항목에 합산 표기됩니다.',
                             ]}
                           />
                         </div>
@@ -898,7 +925,7 @@ export function App() {
                                 <div className="flex justify-between text-xs">
                                   <span className="text-[#6A6D78]">{item.label}</span>
                                   <span className="tabular-nums font-semibold text-[#131722]">
-                                    {item.val > 0 ? `${formatEok(item.val)} (${item.pct.toFixed(1)}%)` : '미제공'}
+                                    {item.val > 0 ? `${formatEok(item.val)} (${formatFixed(item.pct, 1)}%)` : '미제공'}
                                   </span>
                                 </div>
                                 <div className="h-2 w-full rounded-full bg-[#F0F3FA] overflow-hidden">
@@ -909,6 +936,12 @@ export function App() {
                                 </div>
                               </div>
                             ))}
+
+                            {bs && !bs.borrowingsAndBondsEok && (
+                              <p className="text-[11px] text-[#787B86]">
+                                ※ 차입부채·사채가 공시 요약표에 별도 구분되지 않아 보험계약·기타부채에 합산 표기되었습니다.
+                              </p>
+                            )}
 
                             <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#F0F3FA] text-xs">
                               <div>
@@ -964,10 +997,10 @@ export function App() {
                                 >
                                   <td className="py-1.5 tabular-nums">{q}</td>
                                   <td className="py-1.5 text-right tabular-nums">
-                                    {liq?.lcrPct !== undefined ? `${liq.lcrPct.toFixed(2)}%` : '-'}
+                                    {liq?.lcrPct !== undefined ? `${formatFixed(liq.lcrPct, 2)}%` : '-'}
                                   </td>
                                   <td className="py-1.5 text-right tabular-nums">
-                                    {liq?.nsfrPct !== undefined ? `${liq.nsfrPct.toFixed(2)}%` : '-'}
+                                    {liq?.nsfrPct !== undefined ? `${formatFixed(liq.nsfrPct, 2)}%` : '-'}
                                   </td>
                                   <td className="py-1.5 text-right tabular-nums">
                                     {liq?.hqlaEok ? formatEok(liq.hqlaEok) : '-'}
@@ -1004,13 +1037,13 @@ export function App() {
                       value={qoq.totalLoansEok !== null ? formatEok(qoq.totalLoansEok) : '미제공'}
                       sub={
                         qoq.totalLoansEok !== null && qoq.totalAssetsEok
-                          ? `총자산 대비 ${((qoq.totalLoansEok / qoq.totalAssetsEok) * 100).toFixed(1)}%`
+                          ? `총자산 대비 ${formatFixed((qoq.totalLoansEok / qoq.totalAssetsEok) * 100, 1)}%`
                           : '-'
                       }
                     />
                     <MetricItem
                       label="고정이하여신비율 (NPL)"
-                      value={qoq.nplPct !== null ? `${qoq.nplPct.toFixed(2)}%` : '미제공'}
+                      value={qoq.nplPct !== null ? `${formatFixed(qoq.nplPct, 2)}%` : '미제공'}
                       sub={
                         qoq.nplDiffQoQBp !== null
                           ? `전분기 대비 ${formatSignedBp(qoq.nplDiffQoQBp)}`
@@ -1020,7 +1053,7 @@ export function App() {
                     />
                     <MetricItem
                       label="대손충당금 적립률"
-                      value={qoq.nplCoveragePct !== null ? `${qoq.nplCoveragePct.toFixed(2)}%` : '미제공'}
+                      value={qoq.nplCoveragePct !== null ? `${formatFixed(qoq.nplCoveragePct, 2)}%` : '미제공'}
                       sub={qoq.current?.nplAmountEok ? `NPL ${formatEok(qoq.current.nplAmountEok)}` : '-'}
                       positive={qoq.nplCoveragePct !== null ? qoq.nplCoveragePct >= 100 : undefined}
                     />
@@ -1042,7 +1075,7 @@ export function App() {
                               : selectedQuarter.endsWith('-3Q')
                                 ? 4 / 3
                                 : 1;
-                          return `연환산 CCR ${(((prov * ann) / loans) * 10000).toFixed(1)} bp`;
+                          return `연환산 CCR ${formatFixed(((prov * ann) / loans) * 10000, 1)} bp`;
                         }
                         return '연결 누적 기준';
                       })()}
@@ -1072,7 +1105,7 @@ export function App() {
                           <div className="flex justify-between text-xs">
                             <span className="text-[#6A6D78]">그룹 연결 NPL 비율</span>
                             <span className="font-bold tabular-nums text-[#131722]">
-                              {qoq.nplPct !== null ? `${qoq.nplPct.toFixed(2)}%` : '미제공'}
+                              {qoq.nplPct !== null ? `${formatFixed(qoq.nplPct, 2)}%` : '미제공'}
                             </span>
                           </div>
                           <div className="h-2 w-full rounded-full bg-[#F0F3FA] overflow-hidden">
@@ -1090,7 +1123,7 @@ export function App() {
                             <span className="text-[#6A6D78]">주력 은행 별도 NPL 비율</span>
                             <span className="font-semibold tabular-nums text-[#089981]">
                               {qoq.current?.assetQualityDetail?.bankNplPct !== undefined
-                                ? `${qoq.current.assetQualityDetail.bankNplPct.toFixed(2)}%`
+                                ? `${formatFixed(qoq.current.assetQualityDetail.bankNplPct, 2)}%`
                                 : '미제공'}
                             </span>
                           </div>
@@ -1158,10 +1191,10 @@ export function App() {
                                 >
                                   <td className="py-1.5 tabular-nums">{q}</td>
                                   <td className="py-1.5 text-right tabular-nums">
-                                    {s?.nplPct !== undefined ? `${s.nplPct.toFixed(2)}%` : '-'}
+                                    {s?.nplPct !== undefined ? `${formatFixed(s.nplPct, 2)}%` : '-'}
                                   </td>
                                   <td className="py-1.5 text-right tabular-nums">
-                                    {s?.nplCoveragePct !== undefined ? `${s.nplCoveragePct.toFixed(1)}%` : '-'}
+                                    {s?.nplCoveragePct !== undefined ? `${formatFixed(s.nplCoveragePct, 1)}%` : '-'}
                                   </td>
                                   <td className="py-1.5 text-right tabular-nums">
                                     {s?.incomeStatement?.provisionEok !== undefined
@@ -1232,6 +1265,7 @@ export function App() {
                     section="subsidiaries"
                     rows={filteredList}
                     selectedId={raw.id}
+                    selectedQuarter={selectedQuarter}
                     onSelectHolding={handleSelectHolding}
                   />
                 </div>
@@ -1341,7 +1375,7 @@ export function App() {
 
         <MetricsGlossary activeTab={activeTab} />
 
-        <footer className="pt-4 pb-8 border-t border-[#E0E3EB] space-y-1.5 text-[11px] text-[#787B86]">
+        <footer className="pt-4 pb-24 border-t border-[#E0E3EB] space-y-1.5 text-[11px] text-[#787B86]">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span>출처: 각 금융지주회사 분기별 경영공시 및 DART 정기보고서 (2025.1Q ~ 2026.3Q)</span>
           </div>
@@ -1375,13 +1409,15 @@ interface MetricItemProps {
 
 function MetricItem({ label, value, sub, positive }: MetricItemProps) {
   return (
-    <div className="pr-3 sm:pr-0 md:px-5 first:md:pl-0 last:md:pr-0">
-      <div className="text-[11px] sm:text-xs font-medium text-[#6A6D78]">{label}</div>
-      <div className="mt-1 sm:mt-1.5 text-[18px] sm:text-[22px] font-bold tabular-nums text-[#131722] tracking-tight whitespace-nowrap">
+    <div className="flex flex-col justify-between h-full pr-3 sm:pr-0 md:px-4 lg:px-5 first:md:pl-0 last:md:pr-0">
+      <div className="text-[11px] sm:text-xs font-medium text-[#6A6D78] min-h-[2rem] flex items-end leading-snug">
+        {label}
+      </div>
+      <div className="mt-1.5 text-[18px] sm:text-[21px] lg:text-[22px] font-bold tabular-nums text-[#131722] tracking-tight whitespace-nowrap">
         {value}
       </div>
       <div
-        className={`mt-1 text-[11px] sm:text-xs font-medium tabular-nums ${
+        className={`mt-1 text-[11px] sm:text-xs font-medium tabular-nums leading-snug ${
           positive === true ? 'text-[#089981]' : positive === false ? 'text-[#F23645]' : 'text-[#787B86]'
         }`}
       >
@@ -1398,25 +1434,40 @@ interface SubTabBarProps {
 }
 
 function SubTabBar({ items, activeId, onChange }: SubTabBarProps) {
+  const btnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  useEffect(() => {
+    btnRefs.current[activeId]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }, [activeId]);
+
   return (
-    <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-3.5 px-3.5 sm:mx-0 sm:px-0">
-      {items.map((item) => {
-        const active = item.id === activeId;
-        return (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => onChange(item.id)}
-            className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-              active
-                ? 'bg-[#131722] text-white'
-                : 'bg-[#F0F3FA] text-[#434651] hover:bg-[#E0E3EB] hover:text-[#131722]'
-            }`}
-          >
-            {item.label}
-          </button>
-        );
-      })}
+    <div className="relative -mx-3.5 sm:mx-0">
+      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 px-3.5 pr-10 sm:px-0">
+        {items.map((item) => {
+          const active = item.id === activeId;
+          return (
+            <button
+              key={item.id}
+              ref={(el) => {
+                btnRefs.current[item.id] = el;
+              }}
+              type="button"
+              onClick={() => onChange(item.id)}
+              className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                active
+                  ? 'bg-[#131722] text-white'
+                  : 'bg-[#F0F3FA] text-[#434651] hover:bg-[#E0E3EB] hover:text-[#131722]'
+              }`}
+            >
+              {item.label}
+            </button>
+          );
+        })}
+      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 top-0 bottom-1 w-9 bg-gradient-to-l from-white via-white/80 to-transparent sm:hidden"
+      />
     </div>
   );
 }

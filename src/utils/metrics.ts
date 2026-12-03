@@ -34,10 +34,18 @@ const SERIES_DATA = quarterlySeriesJson as unknown as Record<
   Partial<Record<QuarterId, QuarterlySnapshot>>
 >;
 
-const roundTo = (value: number, decimals: number): number => {
+export function roundHalfUp(value: number, decimals: number): number {
+  if (!Number.isFinite(value)) return 0;
   const factor = 10 ** decimals;
-  return Math.round(value * factor) / factor;
-};
+  const sign = value < 0 ? -1 : 1;
+  return (sign * Math.round(Math.abs(value) * factor + 1e-9)) / factor;
+}
+
+export function formatFixed(value: number, decimals = 1): string {
+  return roundHalfUp(value, decimals).toFixed(decimals);
+}
+
+const roundTo = (value: number, decimals: number): number => roundHalfUp(value, decimals);
 
 export function getPreviousQuarter(quarter: QuarterId): QuarterId | null {
   const idx = QUARTER_ORDER.indexOf(quarter);
@@ -216,8 +224,17 @@ export function computeHoldingMetrics(raw: HoldingRawData): ComputedHoldingMetri
         : 0,
   }));
 
-  const bankSharePct = subsidiaryShares[0]?.sharePct ?? 0;
-  const nonBankProfitRatioPct = roundTo(100 - bankSharePct, 1);
+  const positiveBankSum = raw.subsidiaries.reduce(
+    (acc, item) =>
+      item.profitEok > 0 && item.name.includes('은행') && !item.name.includes('저축은행')
+        ? acc + item.profitEok
+        : acc,
+    0,
+  );
+  const nonBankProfitRatioPct =
+    positiveSubSum > 0
+      ? roundTo(((positiveSubSum - positiveBankSum) / positiveSubSum) * 100, 1)
+      : 0;
 
   return {
     cet1Pct,
@@ -252,7 +269,7 @@ export function formatEok(eok: number): string {
 }
 
 export function formatJo(eok: number, decimals = 1): string {
-  return `${(eok / 10000).toFixed(decimals)}조`;
+  return `${formatFixed(eok / 10000, decimals)}조`;
 }
 
 export function formatSignedBp(bp: number): string {

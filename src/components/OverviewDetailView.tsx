@@ -4,8 +4,9 @@ import type {
   HoldingRawData,
   OverviewDetailSection,
   QuarterComparisonMetrics,
+  QuarterId,
 } from '../types/holding';
-import { formatEok } from '../utils/metrics';
+import { formatEok, formatFixed } from '../utils/metrics';
 import { HoldingLogo } from './HoldingLogo';
 import { InfoPopover } from './InfoPopover';
 
@@ -19,6 +20,7 @@ interface OverviewDetailViewProps {
   section: OverviewDetailSection;
   rows: OverviewDetailRow[];
   selectedId: HoldingId;
+  selectedQuarter?: QuarterId;
   onSelectHolding: (id: HoldingId) => void;
 }
 
@@ -45,6 +47,7 @@ export function OverviewDetailView({
   section,
   rows,
   selectedId,
+  selectedQuarter,
   onSelectHolding,
 }: OverviewDetailViewProps) {
   return (
@@ -129,14 +132,14 @@ export function OverviewDetailView({
                         <td className="py-3 px-2.5 text-right tabular-nums font-semibold whitespace-nowrap">
                           {inc ? (
                             <span className={inc.cirPct <= 40 ? 'text-[#089981]' : 'text-[#131722]'}>
-                              {inc.cirPct.toFixed(1)}%
+                              {formatFixed(inc.cirPct, 1)}%
                             </span>
                           ) : (
                             '-'
                           )}
                         </td>
                         <td className="py-3 pl-2.5 text-right tabular-nums font-semibold text-[#2962FF] whitespace-nowrap">
-                          {inc ? `${inc.nonInterestSharePct.toFixed(1)}%` : '-'}
+                          {inc ? `${formatFixed(inc.nonInterestSharePct, 1)}%` : '-'}
                         </td>
                       </tr>
                     );
@@ -162,7 +165,7 @@ export function OverviewDetailView({
                       <div className="flex items-center justify-between text-xs">
                         <span className="font-medium text-[#131722]">{raw.shortName}</span>
                         <span className="tabular-nums font-semibold text-[#131722]">
-                          {cir !== null ? `${cir.toFixed(2)}%` : '미제공'}
+                          {cir !== null ? `${formatFixed(cir, 2)}%` : '미제공'}
                         </span>
                       </div>
                       <div className="h-1.5 w-full rounded-full bg-[#F0F3FA] overflow-hidden">
@@ -194,7 +197,7 @@ export function OverviewDetailView({
                       <div className="flex items-center justify-between text-xs">
                         <span className="font-medium text-[#131722]">{raw.shortName}</span>
                         <span className="tabular-nums font-semibold text-[#2962FF]">
-                          {share !== null ? `${share.toFixed(1)}%` : '미제공'}
+                          {share !== null ? `${formatFixed(share, 1)}%` : '미제공'}
                         </span>
                       </div>
                       <div className="h-1.5 w-full rounded-full bg-[#F0F3FA] overflow-hidden">
@@ -227,6 +230,7 @@ export function OverviewDetailView({
                         `${raw.shortName}: ${qoq.current?.sources?.balanceSheet ?? '해당 분기 미제공'}`,
                     ),
                     '자기자본비율 = 연결 자본총계 ÷ 연결 총자산, 부채비율 = 연결 총부채 ÷ 연결 자본총계 기준입니다.',
+                    '우리금융은 연결재무상태표 요약 공시에서 차입·사채가 별도 구분되지 않아 하이픈(-)으로 표기(기타부채 합산)됩니다.',
                   ]}
                 />
               </div>
@@ -293,10 +297,10 @@ export function OverviewDetailView({
                         {bs?.borrowingsAndBondsEok ? formatEok(bs.borrowingsAndBondsEok) : '-'}
                       </td>
                       <td className="py-3 px-2.5 text-right tabular-nums font-semibold text-[#089981] whitespace-nowrap">
-                        {eqRatio !== null ? `${eqRatio.toFixed(2)}%` : '-'}
+                        {eqRatio !== null ? `${formatFixed(eqRatio, 2)}%` : '-'}
                       </td>
                       <td className="py-3 pl-2.5 text-right tabular-nums text-[#131722] whitespace-nowrap">
-                        {debtRatio !== null ? `${debtRatio.toFixed(0)}%` : '-'}
+                        {debtRatio !== null ? `${formatFixed(debtRatio, 0)}%` : '-'}
                       </td>
                     </tr>
                   );
@@ -312,13 +316,20 @@ export function OverviewDetailView({
         <section>
           <div className="flex items-baseline justify-between mb-3">
             <div>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1.5 flex-wrap">
                 <h3 className="text-base font-bold text-[#131722]">5대 지주 업권별 핵심 자회사 순이익 비교</h3>
+                {selectedQuarter && selectedQuarter !== '2026-2Q' && (
+                  <span className="rounded bg-[#FFFBEB] border border-[#FDE68A] px-2 py-0.5 text-[11px] font-semibold text-[#B45309]">
+                    2026년 상반기 고정
+                  </span>
+                )}
                 <InfoPopover
                   title="업권별 집계 기준 안내"
                   items={[
+                    '신한금융 은행 열 및 비은행 기여도는 신한은행·제주은행 합산 기준입니다.',
                     '우리금융 생명보험은 동양생명·ABL생명 합산 기준입니다.',
                     'NH농협금융은 카드 부문이 NH농협은행 내 사업부로 포함되어 있어 카드 열이 하이픈(-)으로 표기됩니다.',
+                    '자회사별 별도 순이익은 2026년 상반기(2Q 누적) 공시 기준으로 고정 제공됩니다.',
                   ]}
                 />
               </div>
@@ -381,7 +392,7 @@ export function OverviewDetailView({
                         );
                       })}
                       <td className="py-3 px-2.5 text-right tabular-nums font-semibold text-[#2962FF] whitespace-nowrap">
-                        {metrics.nonBankProfitRatioPct.toFixed(1)}%
+                        {formatFixed(metrics.nonBankProfitRatioPct, 1)}%
                       </td>
                       <td className="py-3 pl-2.5 text-right tabular-nums font-bold text-[#131722] whitespace-nowrap">
                         {formatEok(raw.netIncomeAttrEok)}

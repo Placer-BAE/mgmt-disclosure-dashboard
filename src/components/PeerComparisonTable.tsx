@@ -1,5 +1,5 @@
 import type { HoldingId, HoldingRawData, QuarterComparisonMetrics } from '../types/holding';
-import { formatEok, formatJo, formatSignedBp } from '../utils/metrics';
+import { formatEok, formatFixed, formatJo, formatSignedBp } from '../utils/metrics';
 import { HoldingLogo } from './HoldingLogo';
 
 interface PeerRow {
@@ -73,7 +73,7 @@ export function PeerComparisonTable({ rows, selectedId, onSelect }: PeerComparis
                     )}
                   </td>
                   <td className="py-3.5 px-3 text-right tabular-nums font-bold text-[#131722] whitespace-nowrap">
-                    {qoq.cet1Pct !== null ? `${qoq.cet1Pct.toFixed(2)}%` : '-'}
+                    {qoq.cet1Pct !== null ? `${formatFixed(qoq.cet1Pct, 2)}%` : '-'}
                   </td>
                   <td className="py-3.5 px-3 text-right tabular-nums font-semibold whitespace-nowrap">
                     {qoq.cet1DiffQoQBp !== null ? (
@@ -85,7 +85,7 @@ export function PeerComparisonTable({ rows, selectedId, onSelect }: PeerComparis
                     )}
                   </td>
                   <td className="py-3.5 px-3 text-right tabular-nums text-[#131722] whitespace-nowrap">
-                    {qoq.bisPct !== null ? `${qoq.bisPct.toFixed(2)}%` : '-'}
+                    {qoq.bisPct !== null ? `${formatFixed(qoq.bisPct, 2)}%` : '-'}
                   </td>
                   <td className="py-3.5 px-3 text-right tabular-nums whitespace-nowrap">
                     <div className="text-[#131722] font-medium">
@@ -94,19 +94,19 @@ export function PeerComparisonTable({ rows, selectedId, onSelect }: PeerComparis
                     {qoq.rwaGrowthQoQPct !== null && (
                       <div className="text-[11px] text-[#787B86]">
                         {qoq.rwaGrowthQoQPct > 0 ? '+' : ''}
-                        {qoq.rwaGrowthQoQPct.toFixed(2)}%
+                        {formatFixed(qoq.rwaGrowthQoQPct, 2)}%
                       </div>
                     )}
                   </td>
                   <td className="py-3.5 px-3 text-right tabular-nums text-[#131722] whitespace-nowrap">
-                    {qoq.rwaDensityPct !== null ? `${qoq.rwaDensityPct.toFixed(1)}%` : '-'}
+                    {qoq.rwaDensityPct !== null ? `${formatFixed(qoq.rwaDensityPct, 1)}%` : '-'}
                   </td>
                   <td className="py-3.5 px-3 text-right tabular-nums font-semibold text-[#131722] whitespace-nowrap">
-                    {qoq.roePct !== null ? `${qoq.roePct.toFixed(2)}%` : '-'}
+                    {qoq.roePct !== null ? `${formatFixed(qoq.roePct, 2)}%` : '-'}
                   </td>
                   <td className="py-3.5 pl-3 text-right tabular-nums whitespace-nowrap">
                     <div className="text-[#131722] font-medium">
-                      {qoq.nplPct !== null ? `${qoq.nplPct.toFixed(2)}%` : '-'}
+                      {qoq.nplPct !== null ? `${formatFixed(qoq.nplPct, 2)}%` : '-'}
                     </div>
                     {qoq.nplDiffQoQBp !== null && (
                       <div

@@ -8,7 +8,7 @@ import type {
   QuarterId,
   QuarterlySnapshot,
 } from '../types/holding';
-import { formatEok, formatSignedBp, QUARTER_LABELS, QUARTER_ORDER } from '../utils/metrics';
+import { formatEok, formatFixed, formatSignedBp, QUARTER_LABELS, QUARTER_ORDER } from '../utils/metrics';
 import { HoldingLogo } from './HoldingLogo';
 import { InfoPopover } from './InfoPopover';
 
@@ -112,11 +112,11 @@ export function HoldingReportView({
               value={
                 inc ? `${formatEok(inc.netInterestEok)} / ${formatEok(inc.nonInterestEok)}` : '미제공'
               }
-              sub={inc ? `비이자 비중 ${inc.nonInterestSharePct.toFixed(1)}%` : undefined}
+              sub={inc ? `비이자 비중 ${formatFixed(inc.nonInterestSharePct, 1)}%` : undefined}
             />
             <ReportRow
               label="일반관리비 (CIR)"
-              value={inc ? `${formatEok(inc.gnaEok)} (${inc.cirPct.toFixed(1)}%)` : '미제공'}
+              value={inc ? `${formatEok(inc.gnaEok)} (${formatFixed(inc.cirPct, 1)}%)` : '미제공'}
             />
             <ReportRow
               label="영업이익"
@@ -124,12 +124,12 @@ export function HoldingReportView({
             />
             <ReportRow
               label="ROE / ROA (연환산)"
-              value={`${qoq.roePct !== null ? `${qoq.roePct.toFixed(2)}%` : '-'} / ${qoq.roaPct !== null ? `${qoq.roaPct.toFixed(2)}%` : '-'}`}
+              value={`${qoq.roePct !== null ? `${formatFixed(qoq.roePct, 2)}%` : '-'} / ${qoq.roaPct !== null ? `${formatFixed(qoq.roaPct, 2)}%` : '-'}`}
             />
             <ReportRow
               label="비은행 이익 기여도"
-              value={`${metrics.nonBankProfitRatioPct.toFixed(1)}%`}
-              sub="2026년 상반기 기준"
+              value={`${formatFixed(metrics.nonBankProfitRatioPct, 1)}%`}
+              sub={selectedQuarter === '2026-2Q' ? '2026년 상반기 기준' : '2026년 상반기(2Q) 고정'}
             />
           </dl>
         </section>
@@ -166,7 +166,7 @@ export function HoldingReportView({
               label="자기자본비율 / 부채비율"
               value={
                 eqRatio !== null && debtRatio !== null
-                  ? `${eqRatio.toFixed(2)}% / ${debtRatio.toFixed(0)}%`
+                  ? `${formatFixed(eqRatio, 2)}% / ${formatFixed(debtRatio, 0)}%`
                   : '미제공'
               }
             />
@@ -182,20 +182,20 @@ export function HoldingReportView({
           <dl className="divide-y divide-[#F0F3FA] text-[13px]">
             <ReportRow
               label="보통주자본비율 (CET1)"
-              value={qoq.cet1Pct !== null ? `${qoq.cet1Pct.toFixed(2)}%` : '미제공'}
+              value={qoq.cet1Pct !== null ? `${formatFixed(qoq.cet1Pct, 2)}%` : '미제공'}
               sub={qoq.cet1DiffQoQBp !== null ? `QoQ ${formatSignedBp(qoq.cet1DiffQoQBp)}` : undefined}
               highlight={qoq.cet1Pct !== null && qoq.cet1Pct >= 13}
               bold
             />
             <ReportRow
               label="기본자본 (Tier1) / 총자본 (BIS)"
-              value={`${qoq.tier1Pct !== null ? `${qoq.tier1Pct.toFixed(2)}%` : '-'} / ${qoq.bisPct !== null ? `${qoq.bisPct.toFixed(2)}%` : '-'}`}
+              value={`${qoq.tier1Pct !== null ? `${formatFixed(qoq.tier1Pct, 2)}%` : '-'} / ${qoq.bisPct !== null ? `${formatFixed(qoq.bisPct, 2)}%` : '-'}`}
             />
             <ReportRow
               label="바젤Ⅲ 레버리지비율"
               value={
                 cur?.leverageRatioPct !== undefined && cur?.leverageRatioPct !== null
-                  ? `${cur.leverageRatioPct.toFixed(2)}%`
+                  ? `${formatFixed(cur.leverageRatioPct, 2)}%`
                   : '미제공'
               }
             />
@@ -203,18 +203,18 @@ export function HoldingReportView({
               label="총 위험가중자산 (RWA) / 밀도"
               value={
                 qoq.totalRwaEok !== null
-                  ? `${formatEok(qoq.totalRwaEok)}${qoq.rwaDensityPct !== null ? ` (${qoq.rwaDensityPct.toFixed(1)}%)` : ''}`
+                  ? `${formatEok(qoq.totalRwaEok)}${qoq.rwaDensityPct !== null ? ` (${formatFixed(qoq.rwaDensityPct, 1)}%)` : ''}`
                   : '미제공'
               }
             />
             <ReportRow
               label="유동성커버리지비율 (LCR)"
-              value={liq?.lcrPct !== undefined ? `${liq.lcrPct.toFixed(2)}%` : '미제공'}
+              value={liq?.lcrPct !== undefined ? `${formatFixed(liq.lcrPct, 2)}%` : '미제공'}
               sub="규제 하한 100%"
             />
             <ReportRow
               label="순안정자금조달비율 (NSFR)"
-              value={liq?.nsfrPct !== undefined ? `${liq.nsfrPct.toFixed(2)}%` : '미제공'}
+              value={liq?.nsfrPct !== undefined ? `${formatFixed(liq.nsfrPct, 2)}%` : '미제공'}
               sub="규제 하한 100%"
             />
           </dl>
@@ -242,7 +242,7 @@ export function HoldingReportView({
             />
             <ReportRow
               label="고정이하여신비율 (그룹 / 주력 은행)"
-              value={`${qoq.nplPct !== null ? `${qoq.nplPct.toFixed(2)}%` : '-'} / ${aq?.bankNplPct !== undefined ? `${aq.bankNplPct.toFixed(2)}%` : '-'}`}
+              value={`${qoq.nplPct !== null ? `${formatFixed(qoq.nplPct, 2)}%` : '-'} / ${aq?.bankNplPct !== undefined ? `${formatFixed(aq.bankNplPct, 2)}%` : '-'}`}
               sub={qoq.nplDiffQoQBp !== null ? `QoQ ${formatSignedBp(qoq.nplDiffQoQBp)}` : undefined}
               bold
             />
@@ -252,14 +252,14 @@ export function HoldingReportView({
             />
             <ReportRow
               label="대손충당금 적립률"
-              value={qoq.nplCoveragePct !== null ? `${qoq.nplCoveragePct.toFixed(2)}%` : '미제공'}
+              value={qoq.nplCoveragePct !== null ? `${formatFixed(qoq.nplCoveragePct, 2)}%` : '미제공'}
               highlight={qoq.nplCoveragePct !== null && qoq.nplCoveragePct >= 120}
             />
             <ReportRow
               label="신용손실충당금전입액 (연환산 CCR)"
               value={
                 inc?.provisionEok !== undefined
-                  ? `${formatEok(inc.provisionEok)}${ccrBp !== null ? ` (${ccrBp.toFixed(1)} bp)` : ''}`
+                  ? `${formatEok(inc.provisionEok)}${ccrBp !== null ? ` (${formatFixed(ccrBp, 1)} bp)` : ''}`
                   : '미제공'
               }
             />
@@ -280,15 +280,15 @@ export function HoldingReportView({
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto table-scroll">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-[#E0E3EB] text-[11px] font-medium text-[#787B86]">
-                <th className="py-2.5 pr-4">구분</th>
+                <th className="py-2.5 pr-3 whitespace-nowrap">구분</th>
                 {QUARTER_ORDER.map((q) => (
                   <th
                     key={q}
-                    className={`py-2.5 px-2.5 text-right whitespace-nowrap ${
+                    className={`py-2.5 px-2 text-right whitespace-nowrap ${
                       q === selectedQuarter ? 'text-[#2962FF] font-bold bg-[#F0F3FA]/70' : ''
                     }`}
                   >
@@ -297,7 +297,7 @@ export function HoldingReportView({
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#F0F3FA] text-[12.5px]">
+            <tbody className="divide-y divide-[#F0F3FA] text-[12px]">
               {[
                 {
                   label: '지배순이익 (누적)',
@@ -307,12 +307,12 @@ export function HoldingReportView({
                 {
                   label: 'ROE (연환산)',
                   render: (s?: QuarterlySnapshot) =>
-                    s?.roePct !== undefined ? `${s.roePct.toFixed(2)}%` : '-',
+                    s?.roePct !== undefined ? `${formatFixed(s.roePct, 2)}%` : '-',
                 },
                 {
                   label: 'CET1 비율',
                   render: (s?: QuarterlySnapshot) =>
-                    s?.cet1Pct !== undefined ? `${s.cet1Pct.toFixed(2)}%` : '-',
+                    s?.cet1Pct !== undefined ? `${formatFixed(s.cet1Pct, 2)}%` : '-',
                 },
                 {
                   label: '총 RWA',
@@ -323,36 +323,36 @@ export function HoldingReportView({
                   label: '레버리지비율',
                   render: (s?: QuarterlySnapshot) =>
                     s?.leverageRatioPct !== undefined && s?.leverageRatioPct !== null
-                      ? `${s.leverageRatioPct.toFixed(2)}%`
+                      ? `${formatFixed(s.leverageRatioPct, 2)}%`
                       : '-',
                 },
                 {
                   label: 'LCR / NSFR',
                   render: (s?: QuarterlySnapshot) =>
                     s?.liquidity?.lcrPct !== undefined && s?.liquidity?.nsfrPct !== undefined
-                      ? `${s.liquidity.lcrPct.toFixed(1)} / ${s.liquidity.nsfrPct.toFixed(1)}%`
+                      ? `${formatFixed(s.liquidity.lcrPct, 1)} / ${formatFixed(s.liquidity.nsfrPct, 1)}%`
                       : '-',
                 },
                 {
                   label: '고정이하여신 (NPL)',
                   render: (s?: QuarterlySnapshot) =>
-                    s?.nplPct !== undefined ? `${s.nplPct.toFixed(2)}%` : '-',
+                    s?.nplPct !== undefined ? `${formatFixed(s.nplPct, 2)}%` : '-',
                 },
                 {
                   label: '대손충당금 적립률',
                   render: (s?: QuarterlySnapshot) =>
-                    s?.nplCoveragePct !== undefined ? `${s.nplCoveragePct.toFixed(1)}%` : '-',
+                    s?.nplCoveragePct !== undefined ? `${formatFixed(s.nplCoveragePct, 1)}%` : '-',
                 },
               ].map((row) => (
                 <tr key={row.label} className="hover:bg-[#F8F9FD]">
-                  <td className="py-2.5 pr-4 font-medium text-[#131722] whitespace-nowrap">{row.label}</td>
+                  <td className="py-2.5 pr-3 font-medium text-[#131722] whitespace-nowrap">{row.label}</td>
                   {QUARTER_ORDER.map((q) => {
                     const snap = QUARTERLY_SERIES[raw.id]?.[q];
                     const isSel = q === selectedQuarter;
                     return (
                       <td
                         key={q}
-                        className={`py-2.5 px-2.5 text-right tabular-nums whitespace-nowrap ${
+                        className={`py-2.5 px-2 text-right tabular-nums whitespace-nowrap ${
                           isSel ? 'font-bold bg-[#F0F3FA]/70 text-[#131722]' : 'text-[#434651]'
                         }`}
                       >
