@@ -41,7 +41,7 @@ export function CapitalDetailView({
         <section className="space-y-8">
           {/* 1) 바젤Ⅲ 자본비율 · 레버리지비율 · 평균 RW 비교 */}
           <div>
-            <div className="flex items-baseline justify-between mb-3">
+            <div className="flex flex-wrap items-start sm:items-end justify-between gap-2 mb-3">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="text-base font-bold text-[#131722]">바젤Ⅲ 자본비율 및 레버리지비율 비교</h3>
@@ -64,6 +64,9 @@ export function CapitalDetailView({
                   보통주자본비율(CET1) · 기본자본비율(Tier 1) · 총자본비율(BIS) · 레버리지비율 · 평균 RW 5대 지주 비교
                 </p>
               </div>
+              <span className="shrink-0 rounded-full border border-[#E0E3EB] bg-[#F8F9FD] px-2.5 py-1 text-[11px] font-medium text-[#6A6D78]">
+                상단: 당기 비율(%) · 하단: 전분기 대비(QoQ)
+              </span>
             </div>
 
             {(() => {
@@ -173,7 +176,7 @@ export function CapitalDetailView({
 
           {/* 2) 바젤Ⅲ 자기자본 계층 구성 비교 (금액 및 CET1 구성비) */}
           <div>
-            <div className="flex items-baseline justify-between mb-3">
+            <div className="flex flex-wrap items-start sm:items-end justify-between gap-2 mb-3">
               <div>
                 <div className="flex items-center gap-1.5">
                   <h3 className="text-base font-bold text-[#131722]">바젤Ⅲ 자기자본 계층 구성 비교</h3>
@@ -190,6 +193,9 @@ export function CapitalDetailView({
                   보통주자본(CET1) · 기타기본자본(AT1 = Tier1 − CET1) · 보완자본(Tier2 = BIS − Tier1) · 총자본(BIS)
                 </p>
               </div>
+              <span className="shrink-0 rounded-full border border-[#E0E3EB] bg-[#F8F9FD] px-2.5 py-1 text-[11px] font-medium text-[#6A6D78]">
+                CET1 구성비 = 보통주자본 ÷ 총자본(BIS)
+              </span>
             </div>
 
             <div className="overflow-x-auto">
@@ -258,7 +264,7 @@ export function CapitalDetailView({
         <section className="space-y-8">
           {/* 1) 상단 총괄표: 신용 · 시장 · 운영 RWA */}
           <div>
-            <div className="flex items-baseline justify-between mb-3">
+            <div className="flex flex-wrap items-start sm:items-end justify-between gap-2 mb-3">
               <div>
                 <div className="flex items-center gap-1.5">
                   <h3 className="text-base font-bold text-[#131722]">리스크 유형별 RWA 총괄 비교</h3>
@@ -273,6 +279,9 @@ export function CapitalDetailView({
                   신용 · 시장 · 운영 리스크별 위험가중자산 규모 및 총 RWA 대비 비중
                 </p>
               </div>
+              <span className="shrink-0 rounded-full border border-[#E0E3EB] bg-[#F8F9FD] px-2.5 py-1 text-[11px] font-medium text-[#6A6D78]">
+                상단: 금액 · 하단: 총 RWA 대비 비중(%) · 합계열 QoQ
+              </span>
             </div>
 
             <div className="overflow-x-auto">
@@ -345,7 +354,7 @@ export function CapitalDetailView({
 
           {/* 2) 하단 세부표: 신용 RWA 세부 항목 (신용리스크 표준방법과 내부등급법의 비교) */}
           <div>
-            <div className="flex items-baseline justify-between mb-3">
+            <div className="flex flex-wrap items-start sm:items-end justify-between gap-2 mb-3">
               <div>
                 <div className="flex items-center gap-1.5">
                   <h3 className="text-base font-bold text-[#131722]">신용 RWA 세부 산출 내역</h3>
@@ -362,6 +371,9 @@ export function CapitalDetailView({
                   신용리스크 표준방법과 내부등급법의 비교 기준 · 정부 · 은행/기타금융 · 주식 · 적격매출채권 · 기업 · 소매 · 특수금융(부동산) · 기타
                 </p>
               </div>
+              <span className="shrink-0 rounded-full border border-[#E0E3EB] bg-[#F8F9FD] px-2.5 py-1 text-[11px] font-medium text-[#6A6D78]">
+                상단: 금액 · 하단: 신용 RWA 합계 대비 비중(%)
+              </span>
             </div>
 
             <div className="overflow-x-auto table-scroll">

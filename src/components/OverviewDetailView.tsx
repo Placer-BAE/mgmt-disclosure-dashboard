@@ -420,7 +420,7 @@ export function OverviewDetailView({
       {/* Section 2: 연결 재무상태표 · 자산·부채·자본 구조 비교 */}
       {section === 'balance' && (
         <section>
-          <div className="flex items-baseline justify-between mb-3">
+          <div className="flex flex-wrap items-start sm:items-end justify-between gap-2 mb-3">
             <div>
               <div className="flex items-center gap-1.5">
                 <h3 className="text-base font-bold text-[#131722]">연결 재무상태표 및 자본구조 비교</h3>
@@ -436,9 +436,12 @@ export function OverviewDetailView({
                 />
               </div>
               <p className="text-xs text-[#6A6D78] mt-0.5">
-                연결재무상태표 기말 기준 (자기자본비율 = 자본총계 ÷ 자산총계)
+                연결재무상태표 기말 기준 자산·부채·자본 규모 비교
               </p>
             </div>
+            <span className="shrink-0 rounded-full border border-[#E0E3EB] bg-[#F8F9FD] px-2.5 py-1 text-[11px] font-medium text-[#6A6D78]">
+              자기자본비율 = 연결 자본총계 ÷ 연결 총자산
+            </span>
           </div>
 
           <div className="overflow-x-auto">

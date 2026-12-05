@@ -39,7 +39,7 @@ export function LiquidityDetailView({
       {/* Section 1: 바젤Ⅲ 유동성 비율 비교 (LCR · NSFR) */}
       {section === 'ratios' && (
         <section>
-          <div className="flex items-baseline justify-between mb-3">
+          <div className="flex flex-wrap items-start sm:items-end justify-between gap-2 mb-3">
             <div>
               <div className="flex items-center gap-1.5">
                 <h3 className="text-base font-bold text-[#131722]">바젤Ⅲ 유동성 비율 비교 (LCR · NSFR)</h3>
@@ -59,6 +59,9 @@ export function LiquidityDetailView({
                 고유동성자산 · 순현금유출 · LCR · 안정자금가용(ASF) · 조달필요(RSF) · NSFR 5대 지주 비교
               </p>
             </div>
+            <span className="shrink-0 rounded-full border border-[#E0E3EB] bg-[#F8F9FD] px-2.5 py-1 text-[11px] font-medium text-[#6A6D78]">
+              상단: 당기 비율(%) · 하단: 전분기 대비(QoQ, %p)
+            </span>
           </div>
 
           <div className="overflow-x-auto">
@@ -158,7 +161,7 @@ export function LiquidityDetailView({
       {section === 'funding' && (
         <section className="space-y-6">
           <div>
-            <div className="flex items-baseline justify-between mb-3">
+            <div className="flex flex-wrap items-start sm:items-end justify-between gap-2 mb-3">
               <div>
                 <div className="flex items-center gap-1.5">
                   <h3 className="text-base font-bold text-[#131722]">자금조달 구조 및 연결 예대비율 비교</h3>
@@ -175,6 +178,9 @@ export function LiquidityDetailView({
                   연결재무상태표 기말 기준 · 예수부채 · 차입/사채 · 예수금 조달 비중 · 연결 예대비율 비교
                 </p>
               </div>
+              <span className="shrink-0 rounded-full border border-[#E0E3EB] bg-[#F8F9FD] px-2.5 py-1 text-[11px] font-medium text-[#6A6D78]">
+                비중(%) = 연결 총부채 대비 · 예대비율 = 총여신 ÷ 예수부채
+              </span>
             </div>
 
             <div className="overflow-x-auto">

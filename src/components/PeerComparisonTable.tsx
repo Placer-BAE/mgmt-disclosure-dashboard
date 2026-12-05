@@ -19,7 +19,7 @@ export function PeerComparisonTable({ rows, selectedId, onSelect }: PeerComparis
 
   return (
     <section>
-      <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[#E0E3EB]">
+      <div className="flex flex-wrap items-start sm:items-end justify-between gap-2 pb-3 border-b border-[#E0E3EB]">
         <div>
           <h3 className="text-lg font-bold text-[#131722] tracking-tight">
             5대 금융지주 비교 · {quarterLabel}
@@ -28,6 +28,9 @@ export function PeerComparisonTable({ rows, selectedId, onSelect }: PeerComparis
             {prevLabel ? `직전 분기(${prevLabel}) 대비 변동폭(QoQ) 기준 · 행 클릭 시 전환` : '행 클릭 시 전환'}
           </p>
         </div>
+        <span className="shrink-0 rounded-full border border-[#E0E3EB] bg-[#F8F9FD] px-2.5 py-1 text-[11px] font-medium text-[#6A6D78]">
+          상단: 누적·기말 수치 · 하단: 당분기 순증 / 전분기 대비(QoQ)
+        </span>
       </div>
 
       <div className="overflow-x-auto">

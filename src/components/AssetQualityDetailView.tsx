@@ -57,7 +57,7 @@ export function AssetQualityDetailView({
       {section === 'npl' && (
         <section className="space-y-6">
           <div>
-            <div className="flex items-baseline justify-between mb-3">
+            <div className="flex flex-wrap items-start sm:items-end justify-between gap-2 mb-3">
               <div>
                 <div className="flex items-center gap-1.5">
                   <h3 className="text-base font-bold text-[#131722]">고정이하여신(NPL) · 무수익여신 · 주력 은행 비교</h3>
@@ -73,6 +73,9 @@ export function AssetQualityDetailView({
                   연결 총여신 대비 고정이하여신·무수익여신 규모 및 주력 은행(별도) 대비 그룹 NPL 격차 비교
                 </p>
               </div>
+              <span className="shrink-0 rounded-full border border-[#E0E3EB] bg-[#F8F9FD] px-2.5 py-1 text-[11px] font-medium text-[#6A6D78]">
+                비율(%) = 연결 총여신 대비 · 격차 = 그룹 − 은행(%p)
+              </span>
             </div>
 
             <div className="overflow-x-auto">
@@ -207,7 +210,7 @@ export function AssetQualityDetailView({
       {/* Section 2: 대손충당금 적립률 · 대손비용률(CCR) 비교 */}
       {section === 'creditCost' && (
         <section>
-          <div className="flex items-baseline justify-between mb-3">
+          <div className="flex flex-wrap items-start sm:items-end justify-between gap-2 mb-3">
             <div>
               <div className="flex items-center gap-1.5">
                 <h3 className="text-base font-bold text-[#131722]">대손충당금 적립 및 연환산 대손비용률 (CCR) 비교</h3>
@@ -224,6 +227,9 @@ export function AssetQualityDetailView({
                 연환산 대손비용률(CCR) = (누적 신용손실충당금전입액 × 연환산배수) ÷ 연결 총여신 (bp)
               </p>
             </div>
+            <span className="shrink-0 rounded-full border border-[#E0E3EB] bg-[#F8F9FD] px-2.5 py-1 text-[11px] font-medium text-[#6A6D78]">
+              적립률 = 총충당금 ÷ NPL · 1bp = 0.01%p
+            </span>
           </div>
 
           <div className="overflow-x-auto">
