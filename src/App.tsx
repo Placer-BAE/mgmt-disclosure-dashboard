@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Calendar } from 'lucide-react';
 import { AssetQualityDetailView } from './components/AssetQualityDetailView';
 import { CapitalDetailView } from './components/CapitalDetailView';
@@ -51,6 +51,14 @@ const TABS: { id: DashboardTab; label: string }[] = [
 
 const QUARTER_OPTIONS = [...QUARTER_ORDER].reverse();
 
+const MOBILE_HOLDING_LABEL: Record<HoldingId, string> = {
+  KB: 'KB',
+  SHINHAN: '신한',
+  HANA: '하나',
+  WOORI: '우리',
+  NH: 'NH',
+};
+
 export function App() {
   const [holdings, setHoldings] = useState<HoldingRawData[]>(HOLDINGS_RAW);
   const [selectedQuarter, setSelectedQuarter] = useState<QuarterId>(
@@ -61,8 +69,6 @@ export function App() {
   const [comparisonSection, setComparisonSection] = useState<ComparisonSection>('summary');
   const [subsidiaryBasis, setSubsidiaryBasis] = useState<SubsidiaryBasis>('standalone');
   const [cet1DetailIdx, setCet1DetailIdx] = useState<number | null>(null);
-  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const holdingRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   useEffect(() => {
     let active = true;
@@ -74,14 +80,6 @@ export function App() {
       active = false;
     };
   }, []);
-
-  useEffect(() => {
-    tabRefs.current[activeTab]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-  }, [activeTab]);
-
-  useEffect(() => {
-    holdingRefs.current[selectedId]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-  }, [selectedId]);
 
   const computedList = useMemo(
     () =>
@@ -185,95 +183,74 @@ export function App() {
         </div>
       </header>
 
-      <div className="mx-auto max-w-[1400px] px-3.5 sm:px-6 xl:px-8 py-5 sm:py-8 space-y-6 sm:space-y-8">
-        {/* Editorial Hero Title + Tab Pill Navigation */}
-        <section className="space-y-3 sm:space-y-4">
-          <div className="text-[11px] sm:text-xs font-medium text-[#787B86]">
+      <div className="mx-auto max-w-[1400px] px-3.5 sm:px-6 xl:px-8 py-3.5 sm:py-8 space-y-4 sm:space-y-8">
+        {/* Editorial Hero Title + Tab Navigation */}
+        <section className="space-y-2.5 sm:space-y-4">
+          <div className="hidden sm:block text-xs font-medium text-[#787B86]">
             경영공시 <span className="mx-1">/</span> 5대 금융지주 <span className="mx-1">/</span> {QUARTER_LABELS[selectedQuarter]}
           </div>
 
-          <div className="flex flex-wrap items-end justify-between gap-3 sm:gap-4">
-            <h1 className="text-[24px] sm:text-[34px] font-bold tracking-tight text-[#131722] leading-tight">
+          <div className="flex flex-wrap items-end justify-between gap-2 sm:gap-4">
+            <h1 className="text-[20px] sm:text-[34px] font-bold tracking-tight text-[#131722] leading-tight">
               국내 금융지주 경영공시
             </h1>
-            <HoldingSearchInput
-              holdings={holdings}
-              onSelectHolding={handleSelectHolding}
-              className="md:hidden w-full"
-              inputClassName="py-2"
-            />
           </div>
 
-          <div className="relative -mx-3.5 sm:mx-0">
-            <nav className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 px-3.5 pr-10 sm:px-0">
-              {TABS.map((tab) => {
-                const active = activeTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    ref={(el) => {
-                      tabRefs.current[tab.id] = el;
-                    }}
-                    type="button"
-                    onClick={() => handleSelectTab(tab.id)}
-                    className={`shrink-0 rounded-full px-3.5 sm:px-4 py-1.5 text-[13px] font-semibold transition-colors cursor-pointer ${
-                      active ? 'bg-[#131722] text-white' : 'text-[#131722] hover:bg-[#F0F3FA]'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </nav>
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute right-0 top-0 bottom-1 w-9 bg-gradient-to-l from-white via-white/80 to-transparent sm:hidden"
-            />
-          </div>
+          <nav aria-label="주요 메뉴" className="grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap sm:items-center sm:gap-1.5">
+            {TABS.map((tab) => {
+              const active = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => handleSelectTab(tab.id)}
+                  className={`rounded-lg sm:rounded-full px-2 sm:px-4 py-2 sm:py-1.5 text-[12px] sm:text-[13px] font-semibold text-center whitespace-nowrap transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-[#131722] text-white'
+                      : 'bg-[#F8F9FD] sm:bg-transparent border border-[#E0E3EB] sm:border-0 text-[#131722] hover:bg-[#F0F3FA]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </nav>
         </section>
 
         {/* Compact 5-Holding Selector Buttons (공통 선택 바) */}
         <section className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div className="relative -mx-3.5 sm:mx-0">
-            <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto no-scrollbar px-3.5 pr-10 sm:px-0 pb-0.5 sm:pb-0">
-              {filteredList.map((item) => {
-                const selected = item.raw.id === raw.id;
-                const showCet1 = activeTab === 'capital' && item.qoq.cet1Pct !== null;
-                return (
-                  <button
-                    key={item.raw.id}
-                    ref={(el) => {
-                      holdingRefs.current[item.raw.id] = el;
-                    }}
-                    type="button"
-                    onClick={() => handleSelectHolding(item.raw.id)}
-                    className={`shrink-0 inline-flex items-center gap-2 rounded-lg border px-3 sm:px-3.5 py-2 text-[13px] font-semibold transition-colors cursor-pointer ${
-                      selected
-                        ? 'border-[#131722] bg-[#F0F3FA] text-[#131722]'
-                        : 'border-[#E0E3EB] bg-white text-[#434651] hover:border-[#B2B5BE] hover:bg-[#F8F9FD]'
-                    }`}
-                  >
-                    <HoldingLogo
-                      id={item.raw.id}
-                      name={item.raw.shortName}
-                      ticker={item.raw.ticker}
-                      brandColor={item.raw.brandColor}
-                      size="sm"
-                    />
-                    <span className="whitespace-nowrap">{item.raw.shortName}</span>
-                    {showCet1 && (
-                      <span className="ml-0.5 tabular-nums text-xs font-bold text-[#2962FF]">
-                        {formatFixed(item.qoq.cet1Pct!, 2)}%
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute right-0 top-0 bottom-0.5 w-9 bg-gradient-to-l from-white via-white/80 to-transparent sm:hidden"
-            />
+          <div className="grid grid-cols-5 gap-1.5 sm:flex sm:flex-wrap sm:items-center sm:gap-2">
+            {filteredList.map((item) => {
+              const selected = item.raw.id === raw.id;
+              const showCet1 = activeTab === 'capital' && item.qoq.cet1Pct !== null;
+              return (
+                <button
+                  key={item.raw.id}
+                  type="button"
+                  onClick={() => handleSelectHolding(item.raw.id)}
+                  className={`flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 rounded-lg border px-1.5 sm:px-3.5 py-2 text-[11px] sm:text-[13px] font-semibold transition-colors cursor-pointer ${
+                    selected
+                      ? 'border-[#131722] bg-[#F0F3FA] text-[#131722]'
+                      : 'border-[#E0E3EB] bg-white text-[#434651] hover:border-[#B2B5BE] hover:bg-[#F8F9FD]'
+                  }`}
+                >
+                  <HoldingLogo
+                    id={item.raw.id}
+                    name={item.raw.shortName}
+                    ticker={item.raw.ticker}
+                    brandColor={item.raw.brandColor}
+                    size="sm"
+                  />
+                  <span className="whitespace-nowrap sm:hidden">{MOBILE_HOLDING_LABEL[item.raw.id]}</span>
+                  <span className="whitespace-nowrap hidden sm:inline">{item.raw.shortName}</span>
+                  {showCet1 && (
+                    <span className="sm:ml-0.5 tabular-nums text-[10px] sm:text-xs font-bold text-[#2962FF]">
+                      {formatFixed(item.qoq.cet1Pct!, 2)}%
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
           {activeTab === 'capital' && (
             <span className="text-[11px] font-medium text-[#787B86] shrink-0">
@@ -1487,40 +1464,25 @@ interface SubTabBarProps {
 }
 
 function SubTabBar({ items, activeId, onChange }: SubTabBarProps) {
-  const btnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-
-  useEffect(() => {
-    btnRefs.current[activeId]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-  }, [activeId]);
-
   return (
-    <div className="relative -mx-3.5 sm:mx-0">
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 px-3.5 pr-10 sm:px-0">
-        {items.map((item) => {
-          const active = item.id === activeId;
-          return (
-            <button
-              key={item.id}
-              ref={(el) => {
-                btnRefs.current[item.id] = el;
-              }}
-              type="button"
-              onClick={() => onChange(item.id)}
-              className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                active
-                  ? 'bg-[#131722] text-white'
-                  : 'bg-[#F0F3FA] text-[#434651] hover:bg-[#E0E3EB] hover:text-[#131722]'
-              }`}
-            >
-              {item.label}
-            </button>
-          );
-        })}
-      </div>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-0 bottom-1 w-9 bg-gradient-to-l from-white via-white/80 to-transparent sm:hidden"
-      />
+    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+      {items.map((item) => {
+        const active = item.id === activeId;
+        return (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => onChange(item.id)}
+            className={`rounded-full px-3 sm:px-3.5 py-1.5 text-[11.5px] sm:text-xs font-semibold transition-colors cursor-pointer ${
+              active
+                ? 'bg-[#131722] text-white'
+                : 'bg-[#F0F3FA] text-[#434651] hover:bg-[#E0E3EB] hover:text-[#131722]'
+            }`}
+          >
+            {item.label}
+          </button>
+        );
+      })}
     </div>
   );
 }
