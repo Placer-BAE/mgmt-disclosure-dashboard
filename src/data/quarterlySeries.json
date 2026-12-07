@@ -1384,7 +1384,7 @@
     "2025-1Q": {
       "group": "SHINHAN",
       "quarter": "2025-1Q",
-      "netIncomeTotalCumEok": 9316,
+      "netIncomeTotalCumEok": 15170,
       "netIncomeAttrCumEok": 14884,
       "cet1CapitalEok": 457330,
       "tier1CapitalEok": 517893,
@@ -1592,7 +1592,7 @@
     "2025-2Q": {
       "group": "SHINHAN",
       "quarter": "2025-2Q",
-      "netIncomeTotalCumEok": 19742,
+      "netIncomeTotalCumEok": 30943,
       "netIncomeAttrCumEok": 30374,
       "cet1CapitalEok": 463125,
       "tier1CapitalEok": 523236,
@@ -1800,7 +1800,7 @@
     "2025-3Q": {
       "group": "SHINHAN",
       "quarter": "2025-3Q",
-      "netIncomeTotalCumEok": 28928,
+      "netIncomeTotalCumEok": 45465,
       "netIncomeAttrCumEok": 44609,
       "cet1CapitalEok": 472029,
       "tier1CapitalEok": 531764,
@@ -2008,7 +2008,7 @@
     "2025-4Q": {
       "group": "SHINHAN",
       "quarter": "2025-4Q",
-      "netIncomeTotalCumEok": 31850,
+      "netIncomeTotalCumEok": 50845,
       "netIncomeAttrCumEok": 49716,
       "cet1CapitalEok": 471153,
       "tier1CapitalEok": 530063,
@@ -2216,7 +2216,7 @@
     "2026-1Q": {
       "group": "SHINHAN",
       "quarter": "2026-1Q",
-      "netIncomeTotalCumEok": 9651,
+      "netIncomeTotalCumEok": 16491,
       "netIncomeAttrCumEok": 16226,
       "cet1CapitalEok": 481047,
       "tier1CapitalEok": 539700,
@@ -2424,7 +2424,7 @@
     "2026-2Q": {
       "group": "SHINHAN",
       "quarter": "2026-2Q",
-      "netIncomeTotalCumEok": 20879,
+      "netIncomeTotalCumEok": 34958,
       "netIncomeAttrCumEok": 34427,
       "cet1CapitalEok": 493613,
       "tier1CapitalEok": 546433,
@@ -2632,7 +2632,7 @@
     "2026-3Q": {
       "group": "SHINHAN",
       "quarter": "2026-3Q",
-      "netIncomeTotalCumEok": 32750,
+      "netIncomeTotalCumEok": 51056,
       "netIncomeAttrCumEok": 50274,
       "cet1CapitalEok": 490307,
       "tier1CapitalEok": 546857,
@@ -4934,7 +4934,7 @@
     "2025-4Q": {
       "group": "WOORI",
       "quarter": "2025-4Q",
-      "netIncomeTotalCumEok": 100,
+      "netIncomeTotalCumEok": 32275,
       "netIncomeAttrCumEok": 31243,
       "cet1CapitalEok": 302227,
       "tier1CapitalEok": 347790,
