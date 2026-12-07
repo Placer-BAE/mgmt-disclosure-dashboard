@@ -61,6 +61,27 @@ function localChatApiPlugin(): Plugin {
   };
 }
 
+const isOfflineBuild = process.env.VITE_OFFLINE === 'true';
+
 export default defineConfig({
   plugins: [react(), tailwindcss(), localChatApiPlugin()],
+  ...(isOfflineBuild
+    ? {
+        base: './',
+        build: {
+          outDir: 'dist-offline-tmp',
+          emptyOutDir: true,
+          cssCodeSplit: false,
+          assetsInlineLimit: 100_000_000,
+          rollupOptions: {
+            output: {
+              format: 'iife',
+              inlineDynamicImports: true,
+              entryFileNames: 'assets/app.js',
+              assetFileNames: 'assets/[name][extname]',
+            },
+          },
+        },
+      }
+    : {}),
 });
