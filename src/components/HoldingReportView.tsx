@@ -134,7 +134,7 @@ export function HoldingReportView({
                   ? `${formatFixed(qoq.nonBankProfitRatioPct, 1)}%`
                   : `${formatFixed(metrics.nonBankProfitRatioPct, 1)}%`
               }
-              sub={`${selectedQuarter} · ${subsidiaryBasis === 'ownership' ? '지분율 반영' : '별도 100%'}`}
+              sub={`${selectedQuarter} · ${subsidiaryBasis === 'ownership' ? '연결·지분율 반영' : '연결 100%'}`}
             />
           </dl>
         </section>

@@ -308,7 +308,7 @@ export function App() {
                       ? `${formatFixed(qoq.nonBankProfitRatioPct, 1)}%`
                       : '미제공'
                   }
-                  sub={`${selectedQuarter} · ${subsidiaryBasis === 'ownership' ? '지분율 반영' : '별도 100%'}`}
+                  sub={`${selectedQuarter} · ${subsidiaryBasis === 'ownership' ? '연결·지분율 반영' : '연결 100%'}`}
                 />
               </div>
 
@@ -397,7 +397,7 @@ export function App() {
               <HorizontalBarList
                 title={`${raw.name} 자회사별 당기순이익 (${selectedQuarter})`}
                 subtitle={`${QUARTER_LABELS[selectedQuarter]} 누적 · ${
-                  subsidiaryBasis === 'ownership' ? '지주 보유 지분율 반영' : '자회사 별도 100% 기준'
+                  subsidiaryBasis === 'ownership' ? '자회사 연결(지분율 반영)' : '자회사 연결 100% 기준'
                 }`}
                 badgeText={
                   qoq.netIncomeCumEok !== null
@@ -430,7 +430,7 @@ export function App() {
                           : 'text-[#6A6D78] hover:text-[#131722]'
                       }`}
                     >
-                      별도 100%
+                      연결 100%
                     </button>
                   </div>
                 }

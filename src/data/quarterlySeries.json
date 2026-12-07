@@ -56,49 +56,49 @@
       "subsidiaries": [
         {
           "name": "KB국민은행",
-          "profitEok": 9608,
+          "profitEok": 10264,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "KB국민카드",
-          "profitEok": 864,
+          "profitEok": 845,
           "note": "카드",
           "color": "#F59E0B"
         },
         {
           "name": "KB증권",
-          "profitEok": 1762,
+          "profitEok": 1799,
           "note": "증권",
           "color": "#8B5CF6"
         },
         {
           "name": "KB라이프생명",
-          "profitEok": 903,
+          "profitEok": 607,
           "note": "생명보험",
           "color": "#EC4899"
         },
         {
           "name": "KB손해보험",
-          "profitEok": 3198,
+          "profitEok": 3135,
           "note": "손해보험",
           "color": "#10B981"
         },
         {
           "name": "KB캐피탈",
-          "profitEok": 697,
+          "profitEok": 694,
           "note": "캐피탈",
           "color": "#0EA5E9"
         },
         {
           "name": "KB자산운용",
-          "profitEok": 180,
+          "profitEok": 157,
           "note": "자산운용",
           "color": "#6366F1"
         },
         {
           "name": "KB인베스트먼트",
-          "profitEok": 50,
+          "profitEok": 60,
           "note": "벤처투자",
           "color": "#64748B"
         },
@@ -253,49 +253,49 @@
       "subsidiaries": [
         {
           "name": "KB국민은행",
-          "profitEok": 22272,
+          "profitEok": 21876,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "KB국민카드",
-          "profitEok": 1754,
+          "profitEok": 1813,
           "note": "카드",
           "color": "#F59E0B"
         },
         {
           "name": "KB증권",
-          "profitEok": 3295,
+          "profitEok": 3389,
           "note": "증권",
           "color": "#8B5CF6"
         },
         {
           "name": "KB라이프생명",
-          "profitEok": 2002,
+          "profitEok": 1165,
           "note": "생명보험",
           "color": "#EC4899"
         },
         {
           "name": "KB손해보험",
-          "profitEok": 5661,
+          "profitEok": 5581,
           "note": "손해보험",
           "color": "#10B981"
         },
         {
           "name": "KB캐피탈",
-          "profitEok": 1251,
+          "profitEok": 1241,
           "note": "캐피탈",
           "color": "#0EA5E9"
         },
         {
           "name": "KB자산운용",
-          "profitEok": 744,
+          "profitEok": 715,
           "note": "자산운용",
           "color": "#6366F1"
         },
         {
           "name": "KB인베스트먼트",
-          "profitEok": 50,
+          "profitEok": 30,
           "note": "벤처투자",
           "color": "#64748B"
         },
@@ -450,55 +450,55 @@
       "subsidiaries": [
         {
           "name": "KB국민은행",
-          "profitEok": 35510,
+          "profitEok": 33645,
           "note": "은행 · DART 종속기업 요약",
           "color": "#2563EB"
         },
         {
           "name": "KB국민카드",
-          "profitEok": 2724,
+          "profitEok": 2806,
           "note": "카드 · DART 종속기업 요약",
           "color": "#F59E0B"
         },
         {
           "name": "KB증권",
-          "profitEok": 4722,
+          "profitEok": 4967,
           "note": "증권 · DART 종속기업 요약",
           "color": "#8B5CF6"
         },
         {
           "name": "KB라이프생명",
-          "profitEok": 2673,
+          "profitEok": 1705,
           "note": "생명보험 · DART 종속기업 요약",
           "color": "#EC4899"
         },
         {
           "name": "KB손해보험",
-          "profitEok": 7762,
+          "profitEok": 7669,
           "note": "손해보험 · DART 종속기업 요약",
           "color": "#10B981"
         },
         {
           "name": "KB캐피탈",
-          "profitEok": 1962,
+          "profitEok": 1945,
           "note": "캐피탈 · DART 종속기업 요약",
           "color": "#0EA5E9"
         },
         {
           "name": "KB자산운용",
-          "profitEok": 978,
+          "profitEok": 967,
           "note": "자산운용 · DART 종속기업 요약",
           "color": "#6366F1"
         },
         {
           "name": "KB인베스트먼트",
-          "profitEok": 78,
+          "profitEok": 112,
           "note": "벤처투자 · DART 종속기업 요약",
           "color": "#64748B"
         },
         {
           "name": "KB데이타시스템",
-          "profitEok": 69,
+          "profitEok": 71,
           "note": "IT서비스 · DART 종속기업 요약",
           "color": "#64748B"
         },
@@ -697,55 +697,55 @@
       "subsidiaries": [
         {
           "name": "KB국민은행",
-          "profitEok": 42241,
+          "profitEok": 38522,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "KB국민카드",
-          "profitEok": 3418,
+          "profitEok": 3302,
           "note": "카드",
           "color": "#F59E0B"
         },
         {
           "name": "KB증권",
-          "profitEok": 6134,
+          "profitEok": 6739,
           "note": "증권",
           "color": "#8B5CF6"
         },
         {
           "name": "KB라이프생명",
-          "profitEok": 2659,
+          "profitEok": 1393,
           "note": "생명보험",
           "color": "#EC4899"
         },
         {
           "name": "KB손해보험",
-          "profitEok": 7811,
+          "profitEok": 7782,
           "note": "손해보험",
           "color": "#10B981"
         },
         {
           "name": "KB캐피탈",
-          "profitEok": 2411,
+          "profitEok": 2352,
           "note": "캐피탈",
           "color": "#0EA5E9"
         },
         {
           "name": "KB자산운용",
-          "profitEok": 1150,
+          "profitEok": 1202,
           "note": "자산운용",
           "color": "#6366F1"
         },
         {
           "name": "KB인베스트먼트",
-          "profitEok": 107,
+          "profitEok": 579,
           "note": "벤처투자",
           "color": "#64748B"
         },
         {
           "name": "KB데이타시스템",
-          "profitEok": 74,
+          "profitEok": 76,
           "note": "IT서비스",
           "color": "#64748B"
         },
@@ -918,55 +918,55 @@
       "subsidiaries": [
         {
           "name": "KB국민은행",
-          "profitEok": 8494,
+          "profitEok": 11010,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "KB국민카드",
-          "profitEok": 1084,
+          "profitEok": 1075,
           "note": "카드",
           "color": "#F59E0B"
         },
         {
           "name": "KB증권",
-          "profitEok": 3429,
+          "profitEok": 3478,
           "note": "증권",
           "color": "#8B5CF6"
         },
         {
           "name": "KB라이프생명",
-          "profitEok": 837,
+          "profitEok": 753,
           "note": "생명보험",
           "color": "#EC4899"
         },
         {
           "name": "KB손해보험",
-          "profitEok": 2140,
+          "profitEok": 2007,
           "note": "손해보험",
           "color": "#10B981"
         },
         {
           "name": "KB캐피탈",
-          "profitEok": 731,
+          "profitEok": 728,
           "note": "캐피탈",
           "color": "#0EA5E9"
         },
         {
           "name": "KB자산운용",
-          "profitEok": 337,
+          "profitEok": 332,
           "note": "자산운용",
           "color": "#6366F1"
         },
         {
           "name": "KB인베스트먼트",
-          "profitEok": -22,
+          "profitEok": 53,
           "note": "벤처투자",
           "color": "#64748B"
         },
         {
           "name": "KB데이타시스템",
-          "profitEok": 12,
+          "profitEok": 10,
           "note": "IT서비스",
           "color": "#64748B"
         },
@@ -1115,49 +1115,49 @@
       "subsidiaries": [
         {
           "name": "KB국민은행",
-          "profitEok": 17550,
+          "profitEok": 22254,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "KB국민카드",
-          "profitEok": 2117,
+          "profitEok": 2189,
           "note": "카드",
           "color": "#F59E0B"
         },
         {
           "name": "KB증권",
-          "profitEok": 7899,
+          "profitEok": 7963,
           "note": "증권",
           "color": "#8B5CF6"
         },
         {
           "name": "KB라이프생명",
-          "profitEok": 1581,
+          "profitEok": 1416,
           "note": "생명보험",
           "color": "#EC4899"
         },
         {
           "name": "KB손해보험",
-          "profitEok": 4990,
+          "profitEok": 4788,
           "note": "손해보험",
           "color": "#10B981"
         },
         {
           "name": "KB캐피탈",
-          "profitEok": 1406,
+          "profitEok": 1381,
           "note": "캐피탈",
           "color": "#0EA5E9"
         },
         {
           "name": "KB자산운용",
-          "profitEok": 783,
+          "profitEok": 831,
           "note": "자산운용",
           "color": "#6366F1"
         },
         {
           "name": "KB인베스트먼트",
-          "profitEok": 27,
+          "profitEok": 228,
           "note": "벤처투자",
           "color": "#64748B"
         },
@@ -1312,55 +1312,55 @@
       "subsidiaries": [
         {
           "name": "KB국민은행",
-          "profitEok": 32404,
+          "profitEok": 37599,
           "note": "은행 · DART 종속기업 요약",
           "color": "#2563EB"
         },
         {
           "name": "KB국민카드",
-          "profitEok": 2350,
+          "profitEok": 3317,
           "note": "카드 · DART 종속기업 요약",
           "color": "#F59E0B"
         },
         {
           "name": "KB증권",
-          "profitEok": 7061,
+          "profitEok": 7353,
           "note": "증권 · DART 종속기업 요약",
           "color": "#8B5CF6"
         },
         {
           "name": "KB라이프생명",
-          "profitEok": 2187,
+          "profitEok": 1540,
           "note": "생명보험 · DART 종속기업 요약",
           "color": "#EC4899"
         },
         {
           "name": "KB손해보험",
-          "profitEok": 7008,
+          "profitEok": 6811,
           "note": "손해보험 · DART 종속기업 요약",
           "color": "#10B981"
         },
         {
           "name": "KB캐피탈",
-          "profitEok": 2052,
+          "profitEok": 2028,
           "note": "캐피탈 · DART 종속기업 요약",
           "color": "#0EA5E9"
         },
         {
           "name": "KB자산운용",
-          "profitEok": 1066,
+          "profitEok": 1053,
           "note": "자산운용 · DART 종속기업 요약",
           "color": "#6366F1"
         },
         {
           "name": "KB인베스트먼트",
-          "profitEok": 21,
+          "profitEok": 109,
           "note": "벤처투자 · DART 종속기업 요약",
           "color": "#64748B"
         },
         {
           "name": "KB데이타시스템",
-          "profitEok": 54,
+          "profitEok": 56,
           "note": "IT서비스 · DART 종속기업 요약",
           "color": "#64748B"
         },
@@ -1480,25 +1480,25 @@
       "subsidiaries": [
         {
           "name": "신한은행",
-          "profitEok": 9316,
+          "profitEok": 11283,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "신한카드",
-          "profitEok": 1298,
+          "profitEok": 1369,
           "note": "카드",
           "color": "#F59E0B"
         },
         {
           "name": "신한투자증권",
-          "profitEok": 873,
+          "profitEok": 1079,
           "note": "증권",
           "color": "#8B5CF6"
         },
         {
           "name": "신한라이프",
-          "profitEok": 1656,
+          "profitEok": 1652,
           "note": "생명보험",
           "color": "#EC4899"
         },
@@ -1510,7 +1510,7 @@
         },
         {
           "name": "신한캐피탈",
-          "profitEok": 369,
+          "profitEok": 313,
           "note": "캐피탈",
           "color": "#0EA5E9"
         },
@@ -1724,25 +1724,25 @@
       "subsidiaries": [
         {
           "name": "신한은행",
-          "profitEok": 19742,
+          "profitEok": 22672,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "신한카드",
-          "profitEok": 2373,
+          "profitEok": 2493,
           "note": "카드",
           "color": "#F59E0B"
         },
         {
           "name": "신한투자증권",
-          "profitEok": 2329,
+          "profitEok": 2589,
           "note": "증권",
           "color": "#8B5CF6"
         },
         {
           "name": "신한라이프",
-          "profitEok": 3453,
+          "profitEok": 3443,
           "note": "생명보험",
           "color": "#EC4899"
         },
@@ -1754,13 +1754,13 @@
         },
         {
           "name": "신한캐피탈",
-          "profitEok": 483,
+          "profitEok": 639,
           "note": "캐피탈",
           "color": "#0EA5E9"
         },
         {
           "name": "신한자산운용",
-          "profitEok": 206,
+          "profitEok": 228,
           "note": "자산운용",
           "color": "#6366F1"
         },
@@ -1932,25 +1932,25 @@
       "subsidiaries": [
         {
           "name": "신한은행",
-          "profitEok": 28928,
+          "profitEok": 33567,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "신한카드",
-          "profitEok": 3640,
+          "profitEok": 3834,
           "note": "카드",
           "color": "#F59E0B"
         },
         {
           "name": "신한투자증권",
-          "profitEok": 3407,
+          "profitEok": 3594,
           "note": "증권",
           "color": "#8B5CF6"
         },
         {
           "name": "신한라이프",
-          "profitEok": 5193,
+          "profitEok": 5145,
           "note": "생명보험",
           "color": "#EC4899"
         },
@@ -1962,13 +1962,13 @@
         },
         {
           "name": "신한캐피탈",
-          "profitEok": 818,
+          "profitEok": 920,
           "note": "캐피탈",
           "color": "#0EA5E9"
         },
         {
           "name": "신한자산운용",
-          "profitEok": 331,
+          "profitEok": 365,
           "note": "자산운용",
           "color": "#6366F1"
         },
@@ -2096,25 +2096,25 @@
       "subsidiaries": [
         {
           "name": "신한은행",
-          "profitEok": 31850,
+          "profitEok": 37758,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "신한카드",
-          "profitEok": 4407,
+          "profitEok": 4802,
           "note": "카드",
           "color": "#F59E0B"
         },
         {
           "name": "신한투자증권",
-          "profitEok": 3590,
+          "profitEok": 3816,
           "note": "증권",
           "color": "#8B5CF6"
         },
         {
           "name": "신한라이프",
-          "profitEok": 5159,
+          "profitEok": 5077,
           "note": "생명보험",
           "color": "#EC4899"
         },
@@ -2126,13 +2126,13 @@
         },
         {
           "name": "신한캐피탈",
-          "profitEok": 652,
+          "profitEok": 1083,
           "note": "캐피탈",
           "color": "#0EA5E9"
         },
         {
           "name": "신한자산운용",
-          "profitEok": 500,
+          "profitEok": 560,
           "note": "자산운용",
           "color": "#6366F1"
         },
@@ -2348,25 +2348,25 @@
       "subsidiaries": [
         {
           "name": "신한은행",
-          "profitEok": 9651,
+          "profitEok": 11576,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "신한카드",
-          "profitEok": 1048,
+          "profitEok": 1167,
           "note": "카드",
           "color": "#F59E0B"
         },
         {
           "name": "신한투자증권",
-          "profitEok": 2937,
+          "profitEok": 2884,
           "note": "증권",
           "color": "#8B5CF6"
         },
         {
           "name": "신한라이프",
-          "profitEok": 1120,
+          "profitEok": 1031,
           "note": "생명보험",
           "color": "#EC4899"
         },
@@ -2378,13 +2378,13 @@
         },
         {
           "name": "신한캐피탈",
-          "profitEok": 605,
+          "profitEok": 618,
           "note": "캐피탈",
           "color": "#0EA5E9"
         },
         {
           "name": "신한자산운용",
-          "profitEok": 189,
+          "profitEok": 183,
           "note": "자산운용",
           "color": "#6366F1"
         },
@@ -2556,25 +2556,25 @@
       "subsidiaries": [
         {
           "name": "신한은행",
-          "profitEok": 20879,
+          "profitEok": 24592,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "신한카드",
-          "profitEok": 2360,
+          "profitEok": 2558,
           "note": "카드",
           "color": "#F59E0B"
         },
         {
           "name": "신한투자증권",
-          "profitEok": 5571,
+          "profitEok": 5776,
           "note": "증권",
           "color": "#8B5CF6"
         },
         {
           "name": "신한라이프",
-          "profitEok": 3040,
+          "profitEok": 2906,
           "note": "생명보험",
           "color": "#EC4899"
         },
@@ -2586,13 +2586,13 @@
         },
         {
           "name": "신한캐피탈",
-          "profitEok": 1030,
+          "profitEok": 947,
           "note": "캐피탈",
           "color": "#0EA5E9"
         },
         {
           "name": "신한자산운용",
-          "profitEok": 474,
+          "profitEok": 536,
           "note": "자산운용",
           "color": "#6366F1"
         },
@@ -2764,25 +2764,25 @@
       "subsidiaries": [
         {
           "name": "신한은행",
-          "profitEok": 32750,
+          "profitEok": 36848,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "신한카드",
-          "profitEok": 4550,
+          "profitEok": 4876,
           "note": "카드",
           "color": "#F59E0B"
         },
         {
           "name": "신한투자증권",
-          "profitEok": 6108,
+          "profitEok": 6429,
           "note": "증권",
           "color": "#8B5CF6"
         },
         {
           "name": "신한라이프",
-          "profitEok": 4163,
+          "profitEok": 4194,
           "note": "생명보험",
           "color": "#EC4899"
         },
@@ -2794,13 +2794,13 @@
         },
         {
           "name": "신한캐피탈",
-          "profitEok": 1223,
+          "profitEok": 1178,
           "note": "캐피탈",
           "color": "#0EA5E9"
         },
         {
           "name": "신한자산운용",
-          "profitEok": 662,
+          "profitEok": 666,
           "note": "자산운용",
           "color": "#6366F1"
         },
@@ -2970,19 +2970,19 @@
       "subsidiaries": [
         {
           "name": "하나은행",
-          "profitEok": 9671,
+          "profitEok": 9970,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "하나카드",
-          "profitEok": 550,
+          "profitEok": 546,
           "note": "카드",
           "color": "#F59E0B"
         },
         {
           "name": "하나증권",
-          "profitEok": 728,
+          "profitEok": 747,
           "note": "증권",
           "color": "#8B5CF6"
         },
@@ -2994,25 +2994,25 @@
         },
         {
           "name": "하나손해보험",
-          "profitEok": -72,
+          "profitEok": -77,
           "note": "손해보험",
           "color": "#10B981"
         },
         {
           "name": "하나캐피탈",
-          "profitEok": 319,
+          "profitEok": 315,
           "note": "캐피탈",
           "color": "#0EA5E9"
         },
         {
           "name": "하나대체투자자산운용",
-          "profitEok": 54,
+          "profitEok": 56,
           "note": "자산운용",
           "color": "#6366F1"
         },
         {
           "name": "하나에프앤아이",
-          "profitEok": 66,
+          "profitEok": 168,
           "note": "NPL 투자",
           "color": "#64748B"
         },
@@ -3036,7 +3036,7 @@
         },
         {
           "name": "하나금융티아이",
-          "profitEok": 9,
+          "profitEok": 11,
           "note": "IT서비스",
           "color": "#94A3B8"
         },
@@ -3186,49 +3186,49 @@
       "subsidiaries": [
         {
           "name": "하나은행",
-          "profitEok": 20127,
+          "profitEok": 20936,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "하나카드",
-          "profitEok": 1118,
+          "profitEok": 1102,
           "note": "카드",
           "color": "#F59E0B"
         },
         {
           "name": "하나증권",
-          "profitEok": 1229,
+          "profitEok": 1058,
           "note": "증권",
           "color": "#8B5CF6"
         },
         {
           "name": "하나생명보험",
-          "profitEok": 148,
+          "profitEok": 143,
           "note": "생명보험",
           "color": "#EC4899"
         },
         {
           "name": "하나손해보험",
-          "profitEok": -162,
+          "profitEok": -194,
           "note": "손해보험",
           "color": "#10B981"
         },
         {
           "name": "하나캐피탈",
-          "profitEok": 155,
+          "profitEok": 150,
           "note": "캐피탈",
           "color": "#0EA5E9"
         },
         {
           "name": "하나대체투자자산운용",
-          "profitEok": 122,
+          "profitEok": 125,
           "note": "자산운용",
           "color": "#6366F1"
         },
         {
           "name": "하나에프앤아이",
-          "profitEok": -178,
+          "profitEok": 307,
           "note": "NPL 투자",
           "color": "#64748B"
         },
@@ -3252,7 +3252,7 @@
         },
         {
           "name": "하나금융티아이",
-          "profitEok": 18,
+          "profitEok": 21,
           "note": "IT서비스",
           "color": "#94A3B8"
         },
@@ -3402,7 +3402,7 @@
       "subsidiaries": [
         {
           "name": "하나은행",
-          "profitEok": 29654,
+          "profitEok": 31456,
           "note": "은행",
           "color": "#2563EB"
         },
@@ -3414,37 +3414,37 @@
         },
         {
           "name": "하나증권",
-          "profitEok": 2005,
+          "profitEok": 1682,
           "note": "증권",
           "color": "#8B5CF6"
         },
         {
           "name": "하나생명보험",
-          "profitEok": 183,
+          "profitEok": 177,
           "note": "생명보험",
           "color": "#EC4899"
         },
         {
           "name": "하나손해보험",
-          "profitEok": -278,
+          "profitEok": -324,
           "note": "손해보험",
           "color": "#10B981"
         },
         {
           "name": "하나캐피탈",
-          "profitEok": 654,
+          "profitEok": 644,
           "note": "캐피탈",
           "color": "#0EA5E9"
         },
         {
           "name": "하나대체투자자산운용",
-          "profitEok": 215,
+          "profitEok": 220,
           "note": "자산운용",
           "color": "#6366F1"
         },
         {
           "name": "하나에프앤아이",
-          "profitEok": -131,
+          "profitEok": 361,
           "note": "NPL 투자",
           "color": "#64748B"
         },
@@ -3468,7 +3468,7 @@
         },
         {
           "name": "하나금융티아이",
-          "profitEok": 23,
+          "profitEok": 27,
           "note": "IT서비스",
           "color": "#94A3B8"
         },
@@ -3618,49 +3618,49 @@
       "subsidiaries": [
         {
           "name": "하나은행",
-          "profitEok": 35536,
+          "profitEok": 37630,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "하나카드",
-          "profitEok": 2175,
+          "profitEok": 2177,
           "note": "카드",
           "color": "#F59E0B"
         },
         {
           "name": "하나증권",
-          "profitEok": 2153,
+          "profitEok": 2060,
           "note": "증권",
           "color": "#8B5CF6"
         },
         {
           "name": "하나생명보험",
-          "profitEok": 161,
+          "profitEok": 152,
           "note": "생명보험",
           "color": "#EC4899"
         },
         {
           "name": "하나손해보험",
-          "profitEok": -350,
+          "profitEok": -470,
           "note": "손해보험",
           "color": "#10B981"
         },
         {
           "name": "하나캐피탈",
-          "profitEok": 522,
+          "profitEok": 543,
           "note": "캐피탈",
           "color": "#0EA5E9"
         },
         {
           "name": "하나대체투자자산운용",
-          "profitEok": 258,
+          "profitEok": 264,
           "note": "자산운용",
           "color": "#6366F1"
         },
         {
           "name": "하나에프앤아이",
-          "profitEok": -108,
+          "profitEok": 371,
           "note": "NPL 투자",
           "color": "#64748B"
         },
@@ -3684,7 +3684,7 @@
         },
         {
           "name": "하나금융티아이",
-          "profitEok": 26,
+          "profitEok": 27,
           "note": "IT서비스",
           "color": "#94A3B8"
         },
@@ -3834,49 +3834,49 @@
       "subsidiaries": [
         {
           "name": "하나은행",
-          "profitEok": 10121,
+          "profitEok": 11095,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "하나카드",
-          "profitEok": 594,
+          "profitEok": 575,
           "note": "카드",
           "color": "#F59E0B"
         },
         {
           "name": "하나증권",
-          "profitEok": 1067,
+          "profitEok": 1028,
           "note": "증권",
           "color": "#8B5CF6"
         },
         {
           "name": "하나생명보험",
-          "profitEok": 81,
+          "profitEok": 79,
           "note": "생명보험",
           "color": "#EC4899"
         },
         {
           "name": "하나손해보험",
-          "profitEok": -75,
+          "profitEok": -79,
           "note": "손해보험",
           "color": "#10B981"
         },
         {
           "name": "하나캐피탈",
-          "profitEok": 510,
+          "profitEok": 543,
           "note": "캐피탈",
           "color": "#0EA5E9"
         },
         {
           "name": "하나대체투자자산운용",
-          "profitEok": 57,
+          "profitEok": 58,
           "note": "자산운용",
           "color": "#6366F1"
         },
         {
           "name": "하나에프앤아이",
-          "profitEok": 70,
+          "profitEok": 101,
           "note": "NPL 투자",
           "color": "#64748B"
         },
@@ -3900,7 +3900,7 @@
         },
         {
           "name": "하나금융티아이",
-          "profitEok": 14,
+          "profitEok": 9,
           "note": "IT서비스",
           "color": "#94A3B8"
         },
@@ -4050,49 +4050,49 @@
       "subsidiaries": [
         {
           "name": "하나은행",
-          "profitEok": 19345,
+          "profitEok": 21308,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "하나카드",
-          "profitEok": 1272,
+          "profitEok": 1259,
           "note": "카드",
           "color": "#F59E0B"
         },
         {
           "name": "하나증권",
-          "profitEok": 2233,
+          "profitEok": 2716,
           "note": "증권",
           "color": "#8B5CF6"
         },
         {
           "name": "하나생명보험",
-          "profitEok": 150,
+          "profitEok": 146,
           "note": "생명보험",
           "color": "#EC4899"
         },
         {
           "name": "하나손해보험",
-          "profitEok": -712,
+          "profitEok": -711,
           "note": "손해보험",
           "color": "#10B981"
         },
         {
           "name": "하나캐피탈",
-          "profitEok": 989,
+          "profitEok": 1061,
           "note": "캐피탈",
           "color": "#0EA5E9"
         },
         {
           "name": "하나대체투자자산운용",
-          "profitEok": 145,
+          "profitEok": 152,
           "note": "자산운용",
           "color": "#6366F1"
         },
         {
           "name": "하나에프앤아이",
-          "profitEok": 103,
+          "profitEok": 108,
           "note": "NPL 투자",
           "color": "#64748B"
         },
@@ -4110,13 +4110,13 @@
         },
         {
           "name": "하나저축은행",
-          "profitEok": 44,
+          "profitEok": 43,
           "note": "저축은행",
           "color": "#64748B"
         },
         {
           "name": "하나금융티아이",
-          "profitEok": 23,
+          "profitEok": 16,
           "note": "IT서비스",
           "color": "#94A3B8"
         },
@@ -4266,49 +4266,49 @@
       "subsidiaries": [
         {
           "name": "하나은행",
-          "profitEok": 30266,
+          "profitEok": 33299,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "하나카드",
-          "profitEok": 1781,
+          "profitEok": 1753,
           "note": "카드",
           "color": "#F59E0B"
         },
         {
           "name": "하나증권",
-          "profitEok": 3163,
+          "profitEok": 2816,
           "note": "증권",
           "color": "#8B5CF6"
         },
         {
           "name": "하나생명보험",
-          "profitEok": -31,
+          "profitEok": -36,
           "note": "생명보험",
           "color": "#EC4899"
         },
         {
           "name": "하나손해보험",
-          "profitEok": -843,
+          "profitEok": -846,
           "note": "손해보험",
           "color": "#10B981"
         },
         {
           "name": "하나캐피탈",
-          "profitEok": 1274,
+          "profitEok": 1469,
           "note": "캐피탈",
           "color": "#0EA5E9"
         },
         {
           "name": "하나대체투자자산운용",
-          "profitEok": 242,
+          "profitEok": 251,
           "note": "자산운용",
           "color": "#6366F1"
         },
         {
           "name": "하나에프앤아이",
-          "profitEok": 7,
+          "profitEok": 14,
           "note": "NPL 투자",
           "color": "#64748B"
         },
@@ -4320,7 +4320,7 @@
         },
         {
           "name": "하나펀드서비스",
-          "profitEok": 105,
+          "profitEok": 104,
           "note": "사무관리",
           "color": "#64748B"
         },
@@ -4332,7 +4332,7 @@
         },
         {
           "name": "하나금융티아이",
-          "profitEok": 352,
+          "profitEok": 342,
           "note": "IT서비스",
           "color": "#94A3B8"
         },
@@ -4375,13 +4375,13 @@
       "subsidiaries": [
         {
           "name": "우리은행",
-          "profitEok": 5826,
+          "profitEok": 6341,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "우리카드",
-          "profitEok": 324,
+          "profitEok": 328,
           "note": "카드",
           "color": "#F59E0B"
         },
@@ -4393,19 +4393,19 @@
         },
         {
           "name": "우리금융캐피탈",
-          "profitEok": 309,
+          "profitEok": 306,
           "note": "캐피탈",
           "color": "#0EA5E9"
         },
         {
           "name": "우리벤처파트너스",
-          "profitEok": 2,
+          "profitEok": 0,
           "note": "벤처투자",
           "color": "#6366F1"
         },
         {
           "name": "우리자산운용",
-          "profitEok": 39,
+          "profitEok": 38,
           "note": "자산운용",
           "color": "#6366F1"
         },
@@ -4435,7 +4435,7 @@
         },
         {
           "name": "우리금융에프앤아이",
-          "profitEok": 5,
+          "profitEok": 32,
           "note": "NPL 투자",
           "color": "#94A3B8"
         }
@@ -4655,31 +4655,31 @@
       "subsidiaries": [
         {
           "name": "우리은행",
-          "profitEok": 15571,
+          "profitEok": 15577,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "우리카드",
-          "profitEok": 755,
+          "profitEok": 761,
           "note": "카드",
           "color": "#F59E0B"
         },
         {
           "name": "우리투자증권",
-          "profitEok": 172,
+          "profitEok": 171,
           "note": "증권",
           "color": "#8B5CF6"
         },
         {
           "name": "우리금융캐피탈",
-          "profitEok": 676,
+          "profitEok": 674,
           "note": "캐피탈",
           "color": "#0EA5E9"
         },
         {
           "name": "우리벤처파트너스",
-          "profitEok": 218,
+          "profitEok": 214,
           "note": "벤처투자",
           "color": "#6366F1"
         },
@@ -4715,7 +4715,7 @@
         },
         {
           "name": "우리금융에프앤아이",
-          "profitEok": 38,
+          "profitEok": 21,
           "note": "NPL 투자",
           "color": "#94A3B8"
         }
@@ -4852,13 +4852,13 @@
       "subsidiaries": [
         {
           "name": "우리은행",
-          "profitEok": 22253,
+          "profitEok": 22933,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "우리카드",
-          "profitEok": 1059,
+          "profitEok": 1061,
           "note": "카드",
           "color": "#F59E0B"
         },
@@ -4870,31 +4870,31 @@
         },
         {
           "name": "동양생명보험",
-          "profitEok": 1132,
+          "profitEok": 140,
           "note": "생명보험",
           "color": "#EC4899"
         },
         {
           "name": "에이비엘생명보험",
-          "profitEok": 803,
+          "profitEok": 388,
           "note": "생명보험",
           "color": "#F472B6"
         },
         {
           "name": "우리금융캐피탈",
-          "profitEok": 1156,
+          "profitEok": 1153,
           "note": "캐피탈",
           "color": "#0EA5E9"
         },
         {
           "name": "우리벤처파트너스",
-          "profitEok": 315,
+          "profitEok": 306,
           "note": "벤처투자",
           "color": "#6366F1"
         },
         {
           "name": "우리자산운용",
-          "profitEok": 151,
+          "profitEok": 152,
           "note": "자산운용",
           "color": "#6366F1"
         },
@@ -4924,7 +4924,7 @@
         },
         {
           "name": "우리금융에프앤아이",
-          "profitEok": 128,
+          "profitEok": 19,
           "note": "NPL 투자",
           "color": "#94A3B8"
         }
@@ -5061,37 +5061,37 @@
       "subsidiaries": [
         {
           "name": "우리은행",
-          "profitEok": 25589,
+          "profitEok": 25896,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "우리카드",
-          "profitEok": 1471,
+          "profitEok": 1500,
           "note": "카드",
           "color": "#F59E0B"
         },
         {
           "name": "우리투자증권",
-          "profitEok": 281,
+          "profitEok": 274,
           "note": "증권",
           "color": "#8B5CF6"
         },
         {
           "name": "동양생명보험",
-          "profitEok": 658,
+          "profitEok": 436,
           "note": "생명보험",
           "color": "#EC4899"
         },
         {
           "name": "에이비엘생명보험",
-          "profitEok": 300,
+          "profitEok": 560,
           "note": "생명보험",
           "color": "#F472B6"
         },
         {
           "name": "우리금융캐피탈",
-          "profitEok": 1490,
+          "profitEok": 1487,
           "note": "캐피탈",
           "color": "#0EA5E9"
         },
@@ -5127,13 +5127,13 @@
         },
         {
           "name": "우리펀드서비스",
-          "profitEok": 42,
+          "profitEok": 43,
           "note": "사무관리",
           "color": "#94A3B8"
         },
         {
           "name": "우리금융에프앤아이",
-          "profitEok": 154,
+          "profitEok": 36,
           "note": "NPL 투자",
           "color": "#94A3B8"
         }
@@ -5270,37 +5270,37 @@
       "subsidiaries": [
         {
           "name": "우리은행",
-          "profitEok": 5726,
+          "profitEok": 5309,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "우리카드",
-          "profitEok": 423,
+          "profitEok": 446,
           "note": "카드",
           "color": "#F59E0B"
         },
         {
           "name": "우리투자증권",
-          "profitEok": 138,
+          "profitEok": 140,
           "note": "증권",
           "color": "#8B5CF6"
         },
         {
           "name": "동양생명보험",
-          "profitEok": 267,
+          "profitEok": 428,
           "note": "생명보험",
           "color": "#EC4899"
         },
         {
           "name": "에이비엘생명보험",
-          "profitEok": 298,
+          "profitEok": 121,
           "note": "생명보험",
           "color": "#F472B6"
         },
         {
           "name": "우리금융캐피탈",
-          "profitEok": 401,
+          "profitEok": 398,
           "note": "캐피탈",
           "color": "#0EA5E9"
         },
@@ -5342,7 +5342,7 @@
         },
         {
           "name": "우리금융에프앤아이",
-          "profitEok": -27,
+          "profitEok": -37,
           "note": "NPL 투자",
           "color": "#94A3B8"
         }
@@ -5479,49 +5479,49 @@
       "subsidiaries": [
         {
           "name": "우리은행",
-          "profitEok": 13627,
+          "profitEok": 13730,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "우리카드",
-          "profitEok": 900,
+          "profitEok": 945,
           "note": "카드",
           "color": "#F59E0B"
         },
         {
           "name": "우리투자증권",
-          "profitEok": 242,
+          "profitEok": 247,
           "note": "증권",
           "color": "#8B5CF6"
         },
         {
           "name": "동양생명보험",
-          "profitEok": 958,
+          "profitEok": 981,
           "note": "생명보험",
           "color": "#EC4899"
         },
         {
           "name": "에이비엘생명보험",
-          "profitEok": 375,
+          "profitEok": 167,
           "note": "생명보험",
           "color": "#F472B6"
         },
         {
           "name": "우리금융캐피탈",
-          "profitEok": 772,
+          "profitEok": 769,
           "note": "캐피탈",
           "color": "#0EA5E9"
         },
         {
           "name": "우리벤처파트너스",
-          "profitEok": 301,
+          "profitEok": 300,
           "note": "벤처투자",
           "color": "#6366F1"
         },
         {
           "name": "우리자산운용",
-          "profitEok": 185,
+          "profitEok": 186,
           "note": "자산운용",
           "color": "#6366F1"
         },
@@ -5545,13 +5545,13 @@
         },
         {
           "name": "우리펀드서비스",
-          "profitEok": 22,
+          "profitEok": 23,
           "note": "사무관리",
           "color": "#94A3B8"
         },
         {
           "name": "우리금융에프앤아이",
-          "profitEok": -39,
+          "profitEok": -44,
           "note": "NPL 투자",
           "color": "#94A3B8"
         }
@@ -5688,37 +5688,37 @@
       "subsidiaries": [
         {
           "name": "우리은행",
-          "profitEok": 24430,
+          "profitEok": 24006,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "우리카드",
-          "profitEok": 1287,
+          "profitEok": 1337,
           "note": "카드",
           "color": "#F59E0B"
         },
         {
           "name": "우리투자증권",
-          "profitEok": 260,
+          "profitEok": 281,
           "note": "증권",
           "color": "#8B5CF6"
         },
         {
           "name": "동양생명보험",
-          "profitEok": 1117,
+          "profitEok": 1216,
           "note": "생명보험",
           "color": "#EC4899"
         },
         {
           "name": "에이비엘생명보험",
-          "profitEok": -286,
+          "profitEok": -356,
           "note": "생명보험",
           "color": "#F472B6"
         },
         {
           "name": "우리금융캐피탈",
-          "profitEok": 1149,
+          "profitEok": 1146,
           "note": "캐피탈",
           "color": "#0EA5E9"
         },
@@ -5730,7 +5730,7 @@
         },
         {
           "name": "우리자산운용",
-          "profitEok": 253,
+          "profitEok": 254,
           "note": "자산운용",
           "color": "#6366F1"
         },
@@ -5754,13 +5754,13 @@
         },
         {
           "name": "우리펀드서비스",
-          "profitEok": 33,
+          "profitEok": 34,
           "note": "사무관리",
           "color": "#94A3B8"
         },
         {
           "name": "우리금융에프앤아이",
-          "profitEok": -52,
+          "profitEok": 2,
           "note": "NPL 투자",
           "color": "#94A3B8"
         }
@@ -5887,13 +5887,13 @@
       "subsidiaries": [
         {
           "name": "NH농협은행",
-          "profitEok": 5361,
+          "profitEok": 5544,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "NH투자증권",
-          "profitEok": 1872,
+          "profitEok": 2082,
           "note": "증권",
           "color": "#8B5CF6"
         },
@@ -6084,13 +6084,13 @@
       "subsidiaries": [
         {
           "name": "NH농협은행",
-          "profitEok": 11681,
+          "profitEok": 11879,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "NH투자증권",
-          "profitEok": 4292,
+          "profitEok": 4650,
           "note": "증권",
           "color": "#8B5CF6"
         },
@@ -6269,13 +6269,13 @@
       "subsidiaries": [
         {
           "name": "NH농협은행",
-          "profitEok": 15650,
+          "profitEok": 15796,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "NH투자증권",
-          "profitEok": 6586,
+          "profitEok": 7481,
           "note": "증권",
           "color": "#8B5CF6"
         },
@@ -6311,7 +6311,7 @@
         },
         {
           "name": "NH농협리츠운용",
-          "profitEok": 59,
+          "profitEok": 60,
           "note": "리츠운용",
           "color": "#94A3B8"
         },
@@ -6449,19 +6449,19 @@
       "subsidiaries": [
         {
           "name": "NH농협은행",
-          "profitEok": 18158,
+          "profitEok": 18140,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "NH투자증권",
-          "profitEok": 9083,
+          "profitEok": 10316,
           "note": "증권",
           "color": "#8B5CF6"
         },
         {
           "name": "NH농협생명",
-          "profitEok": 2155,
+          "profitEok": 2156,
           "note": "생명보험",
           "color": "#EC4899"
         },
@@ -6634,13 +6634,13 @@
       "subsidiaries": [
         {
           "name": "NH농협은행",
-          "profitEok": 5727,
+          "profitEok": 5577,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "NH투자증권",
-          "profitEok": 4136,
+          "profitEok": 4757,
           "note": "증권",
           "color": "#8B5CF6"
         },
@@ -6670,7 +6670,7 @@
         },
         {
           "name": "NH저축은행",
-          "profitEok": -42,
+          "profitEok": -43,
           "note": "저축은행",
           "color": "#64748B"
         },
@@ -6819,13 +6819,13 @@
       "subsidiaries": [
         {
           "name": "NH농협은행",
-          "profitEok": 11808,
+          "profitEok": 11629,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "NH투자증권",
-          "profitEok": 8444,
+          "profitEok": 9652,
           "note": "증권",
           "color": "#8B5CF6"
         },
@@ -7004,13 +7004,13 @@
       "subsidiaries": [
         {
           "name": "NH농협은행",
-          "profitEok": 17810,
+          "profitEok": 17523,
           "note": "은행",
           "color": "#2563EB"
         },
         {
           "name": "NH투자증권",
-          "profitEok": 11852,
+          "profitEok": 13489,
           "note": "증권",
           "color": "#8B5CF6"
         },
