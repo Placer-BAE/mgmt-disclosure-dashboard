@@ -67,7 +67,7 @@ export function App() {
   const [selectedId, setSelectedId] = useState<HoldingId>('KB');
   const [activeTab, setActiveTab] = useState<DashboardTab>('overview');
   const [comparisonSection, setComparisonSection] = useState<ComparisonSection>('summary');
-  const [subsidiaryBasis, setSubsidiaryBasis] = useState<SubsidiaryBasis>('standalone');
+  const [subsidiaryBasis, setSubsidiaryBasis] = useState<SubsidiaryBasis>('ownership');
   const [cet1DetailIdx, setCet1DetailIdx] = useState<number | null>(null);
 
   useEffect(() => {
@@ -408,17 +408,6 @@ export function App() {
                   >
                     <button
                       type="button"
-                      onClick={() => setSubsidiaryBasis('standalone')}
-                      className={`rounded-full px-2.5 py-1 transition-colors cursor-pointer ${
-                        subsidiaryBasis === 'standalone'
-                          ? 'bg-[#131722] text-white'
-                          : 'text-[#6A6D78] hover:text-[#131722]'
-                      }`}
-                    >
-                      별도 100%
-                    </button>
-                    <button
-                      type="button"
                       onClick={() => setSubsidiaryBasis('ownership')}
                       className={`rounded-full px-2.5 py-1 transition-colors cursor-pointer ${
                         subsidiaryBasis === 'ownership'
@@ -427,6 +416,17 @@ export function App() {
                       }`}
                     >
                       지분율 반영
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSubsidiaryBasis('standalone')}
+                      className={`rounded-full px-2.5 py-1 transition-colors cursor-pointer ${
+                        subsidiaryBasis === 'standalone'
+                          ? 'bg-[#131722] text-white'
+                          : 'text-[#6A6D78] hover:text-[#131722]'
+                      }`}
+                    >
+                      별도 100%
                     </button>
                   </div>
                 }

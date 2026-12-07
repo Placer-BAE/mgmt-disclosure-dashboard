@@ -71,7 +71,7 @@ export function OverviewDetailView({
   rows,
   selectedId,
   selectedQuarter,
-  subsidiaryBasis = 'standalone',
+  subsidiaryBasis = 'ownership',
   onChangeSubsidiaryBasis,
   onSelectHolding,
 }: OverviewDetailViewProps) {
@@ -546,17 +546,6 @@ export function OverviewDetailView({
               >
                 <button
                   type="button"
-                  onClick={() => onChangeSubsidiaryBasis('standalone')}
-                  className={`rounded-full px-3 py-1 transition-colors cursor-pointer ${
-                    subsidiaryBasis === 'standalone'
-                      ? 'bg-[#131722] text-white'
-                      : 'text-[#6A6D78] hover:text-[#131722]'
-                  }`}
-                >
-                  별도 100%
-                </button>
-                <button
-                  type="button"
                   onClick={() => onChangeSubsidiaryBasis('ownership')}
                   className={`rounded-full px-3 py-1 transition-colors cursor-pointer ${
                     subsidiaryBasis === 'ownership'
@@ -565,6 +554,17 @@ export function OverviewDetailView({
                   }`}
                 >
                   지분율 반영
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onChangeSubsidiaryBasis('standalone')}
+                  className={`rounded-full px-3 py-1 transition-colors cursor-pointer ${
+                    subsidiaryBasis === 'standalone'
+                      ? 'bg-[#131722] text-white'
+                      : 'text-[#6A6D78] hover:text-[#131722]'
+                  }`}
+                >
+                  별도 100%
                 </button>
               </div>
             )}

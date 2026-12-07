@@ -83,7 +83,7 @@ export function getSubsidiaryOwnershipPct(
 export function computeQuarterComparison(
   holdingId: HoldingId,
   quarter: QuarterId,
-  subsidiaryBasis: SubsidiaryBasis = 'standalone',
+  subsidiaryBasis: SubsidiaryBasis = 'ownership',
 ): QuarterComparisonMetrics {
   const groupSeries = SERIES_DATA[holdingId] ?? {};
   const prevQuarter = getPreviousQuarter(quarter);

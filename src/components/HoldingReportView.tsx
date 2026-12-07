@@ -36,7 +36,7 @@ export function HoldingReportView({
   metrics,
   qoq,
   selectedQuarter,
-  subsidiaryBasis = 'standalone',
+  subsidiaryBasis = 'ownership',
 }: HoldingReportViewProps) {
   const cur = qoq.current;
   const inc = cur?.incomeStatement;
